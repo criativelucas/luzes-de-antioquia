@@ -8,6 +8,10 @@ Cozy game 3D sobre a igreja de Antioquia da Síria, a cidade de Atos 11 onde os 
 - Painel Atividades com todos os mini-games, horários e onde ganhar moedas, mais 3 missões diárias com recompensa
 - História em 5 capítulos (Atos 11–15) com a despedida de Barnabé e Saulo no cais, cartas da viagem, volta e epílogo
 - Relíquias: 40 objetos em 9 coleções, modelados em 3D para girar e ler. Chegam com a história e as cartas da viagem, nos embrulhos do mascate do cais (moedas, sem repetidas) e em achados que brilham pela cidade. A cada ágape um irmão conta a memória de uma relíquia; memórias relacionadas revelam conexões. Cada memória indica se vem do relato bíblico, do contexto histórico ou se é reconstituição ficcional
+- Livro 2: a separação de Paulo e Barnabé, a segunda viagem com Silas e Timóteo, cartas de Listra, Trôade, Filipos e Corinto
+- Relíquias com 20 mini-puzzles, linha do tempo, mapas, fotos reais, leitura em voz alta e cartão para compartilhar
+- Igrejas irmãs para sustentar pelo píer, marcos de comunhão a cada 100 ✦, sequência de missões que rende um embrulho, mestria nos mini-games
+- Instalável como app (PWA) e jogável offline depois da primeira visita
 - Selos de conquista, calendário da estação, rebanho no monte Sílpio, crianças correndo atrás das pombas e save exportável por código
 - Iluminação de época: lamparinas de óleo de barro, sem lâmpadas nem sinos de igreja
 - Ciclo de dia e noite, quatro estações com chuva, cores próprias e uma festa por estação

@@ -1,0 +1,16 @@
+{
+  "name": "A Luz de Antioquia",
+  "short_name": "Antioquia",
+  "description": "Cozy game 3D na Antioquia de Atos 11: cuide da primeira comunidade chamada cristã.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0d1526",
+  "theme_color": "#1f2d2c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -463,6 +463,13 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .bk-fig img,.bk-fig svg{display:block;width:190px;height:112px;object-fit:cover}
 .spread{overflow:auto}
 @media (max-width:760px){.bk-fig{grid-template-columns:120px minmax(0,1fr)}.bk-fig img,.bk-fig svg{width:120px;height:84px}}
+#mfade{position:fixed;inset:0;z-index:30;background:#0b1416;opacity:0;pointer-events:none;transition:opacity .5s ease}
+#mfade.on{opacity:1}
+.card.museum{--acc:var(--gold);display:flex;flex-direction:column;width:min(1240px,calc(100vw - 32px));height:calc(100vh - 40px);text-align:left;padding:20px 22px;overflow:hidden}
+.museum .mu-h h2{margin-bottom:6px}.museum .mu-h h2::after{margin-left:0}.museum .mu-h .hint{margin-bottom:10px;text-align:left}
+.museum .mu-box{flex:1;min-height:0;cursor:pointer;background:radial-gradient(ellipse at 50% 30%,rgba(201,168,106,.2),transparent 65%),linear-gradient(180deg,#16292b,#0c1719)}
+.mu-cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:99px;background:rgba(17,31,33,.9);border:1px solid var(--gold);font:700 15px var(--serif);color:#f6ebd0;white-space:nowrap;pointer-events:none}
+.mu-cap:empty{display:none}
 /* relic puzzles */
 .pz h3{margin-bottom:6px}
 .pz .pz-q{font:500 17px/1.45 var(--serif);margin:0 0 12px}
@@ -490,7 +497,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .rq-side h2::after{margin-left:0}
 .rq-prog{font-size:12.5px;color:var(--ink-dim);margin-bottom:10px}
 .rq-prog b{color:var(--gold-hi);font-size:15px}
-.rq-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}
+.rq-tabs{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;margin-bottom:4px}
 .rq-tabs button{padding:7px 0;border-radius:4px;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink-dim)}
 .rq-tabs button.on{background:var(--cream);color:var(--cream-ink);border-color:var(--gold)}
 .rq-list{flex:1;overflow:auto;padding:0 6px 4px 0}
@@ -532,6 +539,13 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .rq-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .rq-tag{font:700 11px var(--sans);padding:3px 8px;border-radius:4px;background:rgba(44,80,84,.55);border:1px solid var(--line)}
 .rq-tag.b{border-color:#79c0bf;color:#a8dedd}.rq-tag.h{border-color:#c9a86a;color:#ead096}.rq-tag.f{border-color:#9a74b8;color:#c9aee0}
+.rq-tl{padding:9px 0 11px 12px;border-left:2px solid var(--gold);margin-left:4px}
+.rq-tl b{font:800 12px var(--sans);letter-spacing:.08em;color:var(--gold-hi)}
+.rq-tl p{margin:1px 0 7px;font:500 15px/1.35 var(--serif)}
+.rq-tl .rq-grid{grid-template-columns:repeat(6,1fr)}
+.rq-note{font-size:11.5px;color:var(--ink-dim);margin:10px 0 0}
+.rq-acts{display:flex;gap:8px;margin-top:8px}
+.rq-acts .ghost{margin:0;font-size:13px;padding:6px 11px}
 .rq-link{margin-top:10px;font-size:12.5px;color:var(--ink-dim)}
 .rq-link b{color:var(--ink)}
 .card.rq-new{--acc:var(--rc);width:min(470px,calc(100vw - 32px))}
@@ -558,7 +572,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
   <div id="labels"></div>
   <div id="tl" class="glass">
     <div class="row"><span class="spark">✦</span><span id="comm">0</span><span class="lbl">Comunhão</span></div>
-    <div class="bar" title="Progresso até o próximo irmão chegar"><i id="commBar"></i></div>
+    <div class="bar" title="Progresso até o próximo irmão chegar; depois, até o próximo marco de 100 ✦"><i id="commBar"></i></div>
     <div class="row"><span id="clock">Dia 1 · 07:00</span></div>
     <div id="members">7 irmãos na comunidade</div>
     <div id="event" hidden></div>
@@ -623,6 +637,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
   </div>
 </div>
 <div id="toasts" aria-live="polite"></div>
+<div id="mfade"></div>
 <div id="tip" hidden></div>
 <div id="pop" class="glass" hidden></div>
 <div id="modal" hidden></div>
@@ -734,6 +749,12 @@ const CODEX = [
     { u: ['convert', 3], hint: 'Acolha 3 curiosos até se tornarem irmãos.', text: 'Já não dava para saber quem tinha trazido quem. O mercador trouxe o sócio, a viúva trouxe a vizinha, o escravo trouxe o filho do patrão. A mesa crescia, e a cidade começava a chamá-los por um nome novo.', verse: 'E o Senhor lhes acrescentava todos os dias os que iam sendo salvos.', ref: 'Atos 2:47' },
     { u: ['evHelp', 3], hint: 'Ajude em 3 eventos da cidade: caravana, legião, casamento ou incêndio.', text: 'Antioquia nunca parava: caravanas do deserto, soldados de passagem, festas de casamento, fogo nos telhados. Os irmãos aprenderam que a igreja não ficava só dentro da casa de Cloé. Estava no balde passado de mão em mão, no pão levado à festa, na água oferecida a quem marchava.', verse: 'Enquanto temos oportunidade, façamos o bem a todos.', ref: 'Gálatas 6:10' },
   ] },
+  { title: 'A segunda viagem', glyph: '🧭', color: '#3f6a6a', pages: [
+    { u: ['sister', 1], hint: 'Sustente uma igreja irmã pelo píer.', text: 'Paulo quis voltar às cidades da primeira viagem para ver como estavam os irmãos. Barnabé queria levar João Marcos; Paulo não. Separaram-se: Barnabé navegou com Marcos para Chipre, e Paulo escolheu Silas e partiu por terra, recomendado pelos irmãos à graça do Senhor.', verse: 'Paulo escolheu Silas e partiu, recomendado pelos irmãos à graça do Senhor.', ref: 'Atos 15:40' },
+    { u: ['letters', 5], hint: 'Leia a carta de Listra.', text: 'Em Listra havia um rapaz chamado Timóteo. A mãe e a avó lhe tinham ensinado as Escrituras desde pequeno. Paulo viu nele um filho na fé e o levou consigo. As igrejas eram fortalecidas e cresciam em número a cada dia.', verse: 'Assim as igrejas eram fortalecidas na fé e cresciam em número a cada dia.', ref: 'Atos 16:5' },
+    { u: ['letters', 7], hint: 'Leia a carta de Filipos.', text: 'Uma visão à noite mudou o mapa: um homem da Macedônia pedia ajuda. Atravessaram o mar e chegaram a Filipos. A primeira pessoa a crer foi uma mulher, Lídia, vendedora de púrpura, e a igreja passou a se reunir na casa dela.', verse: 'O Senhor lhe abriu o coração para acolher o que Paulo dizia.', ref: 'Atos 16:14' },
+    { u: ['letters', 8], hint: 'Leia a carta de Corinto.', text: 'Depois de um ano e meio em Corinto, Paulo embarcou de volta. Passou por Éfeso, desceu em Cesareia, saudou a igreja e voltou para Antioquia. A casa de onde tinha saído ainda estava lá, com as lamparinas acesas.', verse: 'Desembarcando em Cesareia, subiu, saudou a igreja e depois desceu para Antioquia.', ref: 'Atos 18:22' },
+  ] },
 ];
 const VERSES = [
   ['Em Antioquia, os discípulos foram chamados cristãos pela primeira vez.', 'Atos 11:26'],
@@ -830,6 +851,10 @@ const LETTERS = [
   { title: 'De Pafos', ref: 'cf. Atos 13:6–12', text: 'O procônsul Sérgio Paulo quis nos ouvir. Um mago chamado Elimas tentou afastá-lo da fé, mas a mão do Senhor estava conosco, e o procônsul creu. Aqui começaram a me chamar de Paulo. Saudações a Lúcio, a Simeão e a todas as mesas da casa.' },
   { title: 'De Antioquia da Pisídia', ref: 'cf. Atos 13:44–52', text: 'Existe outra Antioquia, irmãos, no alto das montanhas. Falamos na sinagoga, e no sábado seguinte quase a cidade inteira veio ouvir. Muitos gentios se alegraram. Fomos expulsos da região, mas saímos cheios de alegria e do Espírito Santo.' },
   { title: 'De Listra e Derbe', ref: 'cf. Atos 14:19–23', text: 'Em Listra me apedrejaram e me deixaram como morto. Os discípulos fizeram uma roda à minha volta, e eu me levantei. Em Derbe muitos creram. Agora voltamos pelas mesmas cidades, fortalecendo os irmãos. Logo estaremos em casa. Acendam as lamparinas.' },
+  { by: 'Paulo e Silas', title: 'De Listra, outra vez', ref: 'cf. Atos 16:1–5', text: 'Irmãos, voltamos a Listra, onde um dia me apedrejaram. Encontramos aqui um discípulo jovem, Timóteo, filho de mãe judia e pai grego, de quem todos falam bem. Ele segue viagem conosco. Entregamos às igrejas a carta de Jerusalém, e elas crescem a cada dia.' },
+  { by: 'Paulo e Silas', title: 'De Trôade', ref: 'cf. Atos 16:6–10', text: 'Quisemos ir para a Ásia e depois para a Bitínia, e o Espírito não permitiu. Descemos até o mar, em Trôade, sem saber para onde ir. Esta noite vi um homem da Macedônia que pedia: “Passe para cá e ajude-nos.” Embarcamos amanhã. Orem por nós.' },
+  { by: 'Paulo e Silas', title: 'De Filipos', ref: 'cf. Atos 16:11–40', text: 'Na beira do rio, uma vendedora de púrpura chamada Lídia abriu o coração e depois a casa. Fomos açoitados e presos; à meia-noite cantávamos quando a terra tremeu e as portas se abriram. O carcereiro perguntou o que devia fazer para ser salvo. Naquela mesma noite ele e toda a sua casa foram batizados.' },
+  { by: 'Paulo', title: 'De Corinto', ref: 'cf. Atos 18:1–11, 22', text: 'Passei por Tessalônica, Bereia e Atenas. Em Corinto encontrei Áquila e Priscila, expulsos de Roma por Cláudio; fazemos tendas juntos e ensinamos todo sábado. O Senhor me disse numa visão: “Não tenha medo, tenho muita gente nesta cidade.” Fico aqui um tempo e depois volto para casa, para Antioquia.' },
 ];
 const LISTENERS = [ // passers-by on the colonnaded street; the best answer depends on who is listening (1 Cor 9:22)
   { role: 'mercador de seda', names: ['Lídio', 'Nicanor', 'Fílon'], robe: 0x8a3a5a, cloth: 0xd9b45a, skin: 0xc99068,
@@ -841,7 +866,8 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['E se eu perder fregueses por andar com judeus e gregos misturados?', [
       ['De que adianta ganhar o mundo inteiro e perder a própria alma?', 2, 'Marcos 8:36'],
       ['Muitos mercadores já vêm ao ágape.', 1],
-      ['Então é melhor nem tentar.', 0]]]] },
+      ['Então é melhor nem tentar.', 0]]],
+    ["Meu sócio diz que vocês dão comida de graça aos pobres. Quem paga essa conta?", [["Cada um reparte o que tem. Quem dá ao pobre empresta a Deus.", 2, "Provérbios 19:17"], ["Os irmãos mais ricos ajudam.", 1], ["Isso não é da sua conta.", 0]]]] },
   { role: 'ancião da sinagoga', names: ['Eliú', 'Jairo', 'Natã'], robe: 0x3e4a6a, cloth: 0xe9e1cf, skin: 0xb57d55,
     ask: 'Reli o profeta Isaías esta noite. O servo ferido… será ele?', after: 'Li os profetas a vida toda. Agora eles falam comigo de outro jeito.',
     qs: [['Como um homem crucificado pode ser o Messias de Israel?', [
@@ -851,7 +877,8 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['E por que vocês comem à mesma mesa que os gentios?', [
       ['Deus prometeu a Abraão: “Em você serão abençoadas todas as famílias da terra.”', 2, 'Gênesis 12:3'],
       ['Até Pedro come com eles.', 1],
-      ['Os costumes de vocês são coisa do passado.', 0]]]] },
+      ['Os costumes de vocês são coisa do passado.', 0]]],
+    ["Dizem que vocês não exigem a circuncisão dos gregos. Com que autoridade?", [["Abraão creu em Deus antes de ser circuncidado, e isso lhe foi contado como justiça.", 2, "Gênesis 15:6"], ["Os apóstolos em Jerusalém estão tratando disso.", 1], ["A circuncisão é uma bobagem.", 0]]]] },
   { role: 'soldado da legião', names: ['Galo', 'Tércio', 'Póstumo'], robe: 0xa4493a, cloth: 0x8a6a4a, skin: 0xd4a27c,
     ask: 'Um Senhor que serve… nunca vi isso no quartel.', after: 'Ainda guardo o portão com a espada. Mas agora sei a quem sirvo.',
     qs: [['Meu senhor é César. Quem é o senhor de vocês?', [
@@ -861,7 +888,8 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['Já fiz coisas de que me envergonho. O seu Deus aceitaria um soldado?', [
       ['Jesus elogiou a fé de um centurião mais do que a de qualquer outro em Israel.', 2, 'Lucas 7:9'],
       ['Talvez, se você largar a espada primeiro.', 1],
-      ['Soldados não entram no reino.', 0]]]] },
+      ['Soldados não entram no reino.', 0]]],
+    ["Se eu entrasse para o grupo de vocês, o que teria de fazer com o meu soldo?", [["Um profeta disse a soldados como você: não extorquir ninguém e contentar-se com o soldo.", 2, "Lucas 3:14"], ["Reparta um pouco com quem precisa.", 1], ["Entregue tudo para a igreja.", 0]]]] },
   { role: 'filósofo estoico', names: ['Teófilo', 'Calístenes', 'Zenão'], robe: 0xd8cfb8, cloth: 0x6a7a44, skin: 0xe2b48e,
     ask: '“Nele vivemos, nos movemos e existimos.” Preciso ouvir mais sobre isso.', after: 'Procurei a verdade em todos os pórticos. Achei numa mesa simples.',
     qs: [['Que doutrina nova é essa que vocês espalham pela cidade?', [
@@ -871,7 +899,8 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['Ressurreição dos mortos? Isso parece fábula de criança.', [
       ['Há testemunhas vivas: mais de quinhentos o viram de uma só vez.', 2, '1 Coríntios 15:6'],
       ['É um mistério. Mas eu vi o que ele fez na minha vida.', 1],
-      ['Não discuta, apenas acredite.', 0]]]] },
+      ['Não discuta, apenas acredite.', 0]]],
+    ["Os estoicos ensinam a suportar a dor sem queixa. O que vocês têm de melhor?", [["Uma esperança: a tribulação produz perseverança, e a esperança não decepciona.", 2, "Romanos 5:3–5"], ["Nós choramos juntos, e isso ajuda.", 1], ["Vocês, filósofos, não sentem nada mesmo.", 0]]]] },
   { role: 'viúva do bairro do rio', f: true, names: ['Melânia', 'Dóris', 'Sira'], robe: 0x5a4a7a, cloth: 0x4a4038, skin: 0xc08658,
     ask: 'Vocês disseram que lá ninguém come sozinho. É verdade mesmo?', after: 'Achei que ia envelhecer sozinha. Agora tenho uma mesa cheia.',
     qs: [['Meu marido morreu no inverno. Quem vai cuidar de mim agora?', [
@@ -881,7 +910,8 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['Mas eu não tenho nada para levar à mesa.', [
       ['Lá ninguém chama de seu o que tem. Tudo é repartido.', 2, 'Atos 4:32'],
       ['Leve só um pouco de azeite.', 1],
-      ['Então espere até ter alguma coisa.', 0]]]] },
+      ['Então espere até ter alguma coisa.', 0]]],
+    ["E os meus filhos pequenos? Fazem barulho, vão atrapalhar a reunião.", [["Jesus disse: deixem vir a mim as crianças. Lá elas correm pelo pátio.", 2, "Marcos 10:14"], ["Alguém pode olhar por elas enquanto você come.", 1], ["Melhor deixá-las em casa.", 0]]]] },
   { role: 'escravo de uma casa rica', names: ['Onésimo', 'Fortunato', 'Tíquico'], robe: 0x9c6b4e, cloth: 0xeee4cf, skin: 0x6e4329,
     ask: 'Um escravo à mesa, ao lado de homens livres… será verdade?', after: 'No trabalho ainda sou escravo. À mesa, sou irmão.',
     qs: [['Um escravo pode sentar à mesa com vocês?', [
@@ -891,9 +921,10 @@ const LISTENERS = [ // passers-by on the colonnaded street; the best answer depe
     ['E se o meu senhor descobrir?', [
       ['Sirva de coração, como quem serve a Deus. E venha à noite, depois do trabalho.', 2, 'Colossenses 3:23'],
       ['Quem sabe ele queira vir também.', 1],
-      ['Fuja da casa dele.', 0]]]] },
+      ['Fuja da casa dele.', 0]]],
+    ["Não sei ler. Como vou aprender as coisas que vocês ensinam?", [["A fé vem pelo ouvir. Lemos em voz alta para todos, e você guarda no coração.", 2, "Romanos 10:17"], ["Alguém pode ensinar você a ler.", 1], ["Sem ler fica difícil mesmo.", 0]]]] },
 ];
-const REPLY = {"Juntamos tesouros no céu, onde a traça não come e o ladrão não rouba.": "Traça já me comeu um carregamento inteiro de seda. Um tesouro que ela não alcança… disso eu quero saber mais.", "Venha jantar conosco e veja com os próprios olhos.": "Jantar de graça sempre tem um preço escondido. Mas confesso que fiquei curioso.", "Quem segue Jesus fica rico, pode apostar.": "Rico? Olhe as sandálias de vocês. Não me venda mercadoria que você não tem.", "De que adianta ganhar o mundo inteiro e perder a própria alma?": "Faço contas o dia todo e nunca pus a alma na balança. Essa conta eu não sei fechar.", "Muitos mercadores já vêm ao ágape.": "Mercadores? Quais? Se o Hermes da banca de vidro vai, talvez eu apareça.", "Então é melhor nem tentar.": "Pois é o que eu pensava. Bom dia para você.", "Isaías escreveu: “Ele foi ferido por causa das nossas transgressões.”": "O servo sofredor… Li esse rolo a vida inteira e nunca pensei que falasse de um homem assim. Preciso reler esta noite.", "Muitos o viram vivo depois da cruz.": "Testemunhas contam muita coisa. Mostre-me nas Escrituras, e então conversamos.", "Esqueça a Lei, ela não importa mais.": "Esquecer a Lei de Moisés? Foi isso mesmo que eu ouvi? Com licença.", "Deus prometeu a Abraão: “Em você serão abençoadas todas as famílias da terra.”": "Todas as famílias da terra… Está escrito, é verdade. Recitei isso mil vezes sem olhar para o grego ao meu lado.", "Até Pedro come com eles.": "Pedro é um pescador da Galileia. Admiro a coragem dele, mas isso não me basta.", "Os costumes de vocês são coisa do passado.": "Esses costumes guardaram o meu povo no exílio, rapaz. Meça as palavras.", "Jesus, que não veio para ser servido, mas para servir e dar a vida.": "Um senhor que serve os seus homens? No quartel, quem manda come primeiro. Eu seguiria um comandante assim.", "Damos a César o que é de César, e a Deus o que é de Deus.": "Então vocês pagam imposto e não fazem motim. Bom saber. Mas e esse Deus, o que ele cobra?", "César é um tirano e vai cair.": "Cuidado. Já prendi gente por menos do que isso.", "Jesus elogiou a fé de um centurião mais do que a de qualquer outro em Israel.": "De um centurião? Um dos nossos? Achei que para vocês eu fosse só a espada de Roma.", "Talvez, se você largar a espada primeiro.": "Largar a espada é desertar, e desertor morre. Não existe outro caminho?", "Soldados não entram no reino.": "Foi o que imaginei. Volto para o meu posto.", "O Deus que fez o mundo não mora em templos. Nele vivemos, nos movemos e existimos.": "Os nossos poetas disseram quase o mesmo! Mas vocês falam desse Deus como quem o conhece pelo nome.", "É a história de um mestre da Galileia.": "Mais um mestre. Já ouvi tantos nos pórticos… O que este ensinou que Zenão não ensinou?", "Filosofia é perda de tempo.": "Quem despreza a razão não tem nada a me dizer. Passe bem.", "Há testemunhas vivas: mais de quinhentos o viram de uma só vez.": "Quinhentas testemunhas, e ainda vivas? Isso se pode investigar. Diga-me onde encontro uma delas.", "É um mistério. Mas eu vi o que ele fez na minha vida.": "Uma vida mudada é um argumento, admito. Não é uma prova, mas é um começo.", "Não discuta, apenas acredite.": "Crer sem examinar? Isso é para crianças. Eu vim atrás de razões.", "Na igreja cuidamos das viúvas. Venha comer conosco no ágape.": "Cuidam das viúvas? Desde o inverno ninguém bateu à minha porta. Você está mesmo me convidando?", "Deus vê a sua dor. Vou orar por você.": "Obrigada, de coração. Mas oração não põe azeite na minha lamparina, não é?", "Procure os sacerdotes do templo de Apolo.": "Já procurei. Pediram uma oferta que eu não tenho.", "Lá ninguém chama de seu o que tem. Tudo é repartido.": "Tudo repartido… Então eu não chegaria como pedinte, e sim como gente da casa?", "Leve só um pouco de azeite.": "Um pouco de azeite eu arranjo. Fico com vergonha, mas levo.", "Então espere até ter alguma coisa.": "Então vou esperar a vida inteira. Deixe para lá.", "Em Cristo não há escravo nem livre: todos são um.": "Nem escravo nem livre… Ninguém nunca falou comigo assim. Na casa do meu senhor eu nem tenho nome.", "Pode, se o seu senhor deixar.": "Se o meu senhor deixar. Tudo na minha vida depende disso.", "Primeiro compre a sua liberdade.": "Com que dinheiro? Você sabe quanto custa um homem?", "Sirva de coração, como quem serve a Deus. E venha à noite, depois do trabalho.": "Servir como quem serve a Deus, e não a ele… Assim até o balde pesa menos. À noite eu consigo sair.", "Quem sabe ele queira vir também.": "O meu senhor, à mesa comigo? Você não conhece o meu senhor. Mas seria bonito de ver.", "Fuja da casa dele.": "Escravo fugido é marcado a ferro na testa. Não me dê um conselho desses."}; // what each listener says back to each answer
+const REPLY = {"Cada um reparte o que tem. Quem dá ao pobre empresta a Deus.": "Emprestar a Deus… É o único devedor que não dá calote, imagino. Gostei dessa conta.", "Os irmãos mais ricos ajudam.": "Então há ricos entre vocês. E eles não reclamam do prejuízo?", "Isso não é da sua conta.": "Conta é exatamente o meu ofício. Se não posso ver os livros, não entro no negócio.", "Abraão creu em Deus antes de ser circuncidado, e isso lhe foi contado como justiça.": "Antes da circuncisão… É verdade, a ordem do texto é essa. Nunca tinha reparado na ordem.", "Os apóstolos em Jerusalém estão tratando disso.": "Então nem vocês decidiram ainda. Espero para ouvir o que Jerusalém disser.", "A circuncisão é uma bobagem.": "É o sinal da aliança com os nossos pais. Não fale do que não entende.", "Um profeta disse a soldados como você: não extorquir ninguém e contentar-se com o soldo.": "Só isso? Parece pouco, mas no meu posto quase ninguém consegue. Um Deus que entende de quartel.", "Reparta um pouco com quem precisa.": "Repartir eu sei. Já dividi ração com companheiro ferido. Continue.", "Entregue tudo para a igreja.": "Sabia que tinha um preço. Vocês são como os cobradores de imposto.", "Uma esperança: a tribulação produz perseverança, e a esperança não decepciona.": "Suportar eu sei. Suportar com esperança… isso a minha escola não promete. Fale mais.", "Nós choramos juntos, e isso ajuda.": "Chorar acompanhado. Epicteto não aprovaria, mas confesso que soa humano.", "Vocês, filósofos, não sentem nada mesmo.": "Sentimos, e dominamos o que sentimos. Você devia tentar.", "Jesus disse: deixem vir a mim as crianças. Lá elas correm pelo pátio.": "Deixem vir as crianças… Em todo lugar mandam os meus se calarem. Eles iam gostar desse pátio.", "Alguém pode olhar por elas enquanto você come.": "Seria um descanso. Faz tempo que não como sentada.", "Melhor deixá-las em casa.": "Sozinhas? Então eu também fico.", "A fé vem pelo ouvir. Lemos em voz alta para todos, e você guarda no coração.": "Pelo ouvir? Ouvir eu sei: passo o dia escutando ordens. Uma palavra boa, para variar, eu guardaria.", "Alguém pode ensinar você a ler.": "Quem ensinaria letras a um escravo? Mas, se ensinarem, eu aprendo depressa.", "Sem ler fica difícil mesmo.": "Foi o que pensei. Essas coisas não são para gente como eu.", "Juntamos tesouros no céu, onde a traça não come e o ladrão não rouba.": "Traça já me comeu um carregamento inteiro de seda. Um tesouro que ela não alcança… disso eu quero saber mais.", "Venha jantar conosco e veja com os próprios olhos.": "Jantar de graça sempre tem um preço escondido. Mas confesso que fiquei curioso.", "Quem segue Jesus fica rico, pode apostar.": "Rico? Olhe as sandálias de vocês. Não me venda mercadoria que você não tem.", "De que adianta ganhar o mundo inteiro e perder a própria alma?": "Faço contas o dia todo e nunca pus a alma na balança. Essa conta eu não sei fechar.", "Muitos mercadores já vêm ao ágape.": "Mercadores? Quais? Se o Hermes da banca de vidro vai, talvez eu apareça.", "Então é melhor nem tentar.": "Pois é o que eu pensava. Bom dia para você.", "Isaías escreveu: “Ele foi ferido por causa das nossas transgressões.”": "O servo sofredor… Li esse rolo a vida inteira e nunca pensei que falasse de um homem assim. Preciso reler esta noite.", "Muitos o viram vivo depois da cruz.": "Testemunhas contam muita coisa. Mostre-me nas Escrituras, e então conversamos.", "Esqueça a Lei, ela não importa mais.": "Esquecer a Lei de Moisés? Foi isso mesmo que eu ouvi? Com licença.", "Deus prometeu a Abraão: “Em você serão abençoadas todas as famílias da terra.”": "Todas as famílias da terra… Está escrito, é verdade. Recitei isso mil vezes sem olhar para o grego ao meu lado.", "Até Pedro come com eles.": "Pedro é um pescador da Galileia. Admiro a coragem dele, mas isso não me basta.", "Os costumes de vocês são coisa do passado.": "Esses costumes guardaram o meu povo no exílio, rapaz. Meça as palavras.", "Jesus, que não veio para ser servido, mas para servir e dar a vida.": "Um senhor que serve os seus homens? No quartel, quem manda come primeiro. Eu seguiria um comandante assim.", "Damos a César o que é de César, e a Deus o que é de Deus.": "Então vocês pagam imposto e não fazem motim. Bom saber. Mas e esse Deus, o que ele cobra?", "César é um tirano e vai cair.": "Cuidado. Já prendi gente por menos do que isso.", "Jesus elogiou a fé de um centurião mais do que a de qualquer outro em Israel.": "De um centurião? Um dos nossos? Achei que para vocês eu fosse só a espada de Roma.", "Talvez, se você largar a espada primeiro.": "Largar a espada é desertar, e desertor morre. Não existe outro caminho?", "Soldados não entram no reino.": "Foi o que imaginei. Volto para o meu posto.", "O Deus que fez o mundo não mora em templos. Nele vivemos, nos movemos e existimos.": "Os nossos poetas disseram quase o mesmo! Mas vocês falam desse Deus como quem o conhece pelo nome.", "É a história de um mestre da Galileia.": "Mais um mestre. Já ouvi tantos nos pórticos… O que este ensinou que Zenão não ensinou?", "Filosofia é perda de tempo.": "Quem despreza a razão não tem nada a me dizer. Passe bem.", "Há testemunhas vivas: mais de quinhentos o viram de uma só vez.": "Quinhentas testemunhas, e ainda vivas? Isso se pode investigar. Diga-me onde encontro uma delas.", "É um mistério. Mas eu vi o que ele fez na minha vida.": "Uma vida mudada é um argumento, admito. Não é uma prova, mas é um começo.", "Não discuta, apenas acredite.": "Crer sem examinar? Isso é para crianças. Eu vim atrás de razões.", "Na igreja cuidamos das viúvas. Venha comer conosco no ágape.": "Cuidam das viúvas? Desde o inverno ninguém bateu à minha porta. Você está mesmo me convidando?", "Deus vê a sua dor. Vou orar por você.": "Obrigada, de coração. Mas oração não põe azeite na minha lamparina, não é?", "Procure os sacerdotes do templo de Apolo.": "Já procurei. Pediram uma oferta que eu não tenho.", "Lá ninguém chama de seu o que tem. Tudo é repartido.": "Tudo repartido… Então eu não chegaria como pedinte, e sim como gente da casa?", "Leve só um pouco de azeite.": "Um pouco de azeite eu arranjo. Fico com vergonha, mas levo.", "Então espere até ter alguma coisa.": "Então vou esperar a vida inteira. Deixe para lá.", "Em Cristo não há escravo nem livre: todos são um.": "Nem escravo nem livre… Ninguém nunca falou comigo assim. Na casa do meu senhor eu nem tenho nome.", "Pode, se o seu senhor deixar.": "Se o meu senhor deixar. Tudo na minha vida depende disso.", "Primeiro compre a sua liberdade.": "Com que dinheiro? Você sabe quanto custa um homem?", "Sirva de coração, como quem serve a Deus. E venha à noite, depois do trabalho.": "Servir como quem serve a Deus, e não a ele… Assim até o balde pesa menos. À noite eu consigo sair.", "Quem sabe ele queira vir também.": "O meu senhor, à mesa comigo? Você não conhece o meu senhor. Mas seria bonito de ver.", "Fuja da casa dele.": "Escravo fugido é marcado a ferro na testa. Não me dê um conselho desses."}; // what each listener says back to each answer
 const REACT = [
   ['Não foi isso que eu perguntei.', 'Hum. Isso não me convence.', 'Vocês são estranhos mesmo.'],
   ['Pode ser… Não sei bem.', 'Hum. Vou pensar nisso.', 'Talvez.'],
@@ -933,6 +964,9 @@ const NEWS_TIMED = [ // [tag, headline, unlocked?] roughly following Acts 11–1
   ['Missão', 'Em Listra, Paulo foi apedrejado e deixado como morto. Mas se levantou!', s => s.letters >= 4],
   ['Igreja', 'Debate na igreja: os gentios precisam ser circuncidados? Uma comitiva vai a Jerusalém.', s => s.d >= 12],
   ['Igreja', 'Carta de Jerusalém: nenhum peso a mais sobre os gentios que creem.', s => s.d >= 14 && s.agape >= 5],
+  ['Missão', 'Em Listra, um jovem chamado Timóteo juntou-se a Paulo e Silas.', s => s.letters >= 5],
+  ['Missão', 'Paulo atravessou o mar: o evangelho chegou à Macedônia.', s => s.letters >= 6],
+  ['Missão', 'De Filipos: um carcereiro e toda a sua casa foram batizados numa noite.', s => s.letters >= 7],
   ['Império', 'Cláudio expulsa os judeus de Roma por causa de agitações “por um tal Cresto”.', s => s.d >= 16],
 ];
 const RES1 = { moeda: 'moeda', pao: 'pão', peixe: 'peixe', azeite: 'azeite', perg: 'pergaminho' };
@@ -942,10 +976,10 @@ const costTxt = c => Object.entries(c).map(([k, n]) => qty(n, k)).join(' + ');
 
 /* ========================= state ========================= */
 const KEY = 'luzes-de-antioquia-v1';
-const SAVE_KEYS = ['time', 'clock', 'res', 'comm', 'stats', 'built', 'lanterns', 'cd', 'pages', 'copied', 'joined', 'duskDay', 'dawnDay', 'lit', 'lampMul', 'speedIdx', 'seenIntro', 'vol', 'muted', 'rain', 'story', 'helped', 'visits', 'letters', 'lettersRead', 'nextLetter', 'loom', 'peds', 'quality', 'church', 'churchBuild', 'curious', 'converts', 'ev', 'tut', 'mis', 'seals', 'chap', 'chapShown', 'chapBase', 'rel', 'relNew', 'relConn', 'relSets', 'relBuys', 'relPity', 'relTell', 'relFind', 'relPz'];
+const SAVE_KEYS = ['time', 'clock', 'res', 'comm', 'stats', 'built', 'lanterns', 'cd', 'pages', 'copied', 'joined', 'duskDay', 'dawnDay', 'lit', 'lampMul', 'speedIdx', 'seenIntro', 'vol', 'muted', 'rain', 'story', 'helped', 'visits', 'letters', 'lettersRead', 'nextLetter', 'loom', 'peds', 'quality', 'church', 'churchBuild', 'curious', 'converts', 'ev', 'tut', 'mis', 'seals', 'chap', 'chapShown', 'chapBase', 'rel', 'relNew', 'relConn', 'relSets', 'relBuys', 'relPity', 'relTell', 'relFind', 'relPz', 'misStreak', 'relGift', 'commMark'];
 const DEF = () => ({ time: 31, clock: 0, res: { moeda: 10, pao: 6, peixe: 0, azeite: 6, perg: 2 }, comm: 0,
-  stats: { fish: 0, olive: 0, copy: 0, help: 0, teach: 0, lantern: 0, agape: 0, vigil: 0, dawnPier: 0, relief: 0, build: 0, house: 0, bake: 0, weave: 0, load: 0, festival: 0, pentecost: 0, autumnOlive: 0, summerAgape: 0, rainAgape: 0, talk: 0, convert: 0, evHelp: 0, sold: 0, lamps: 0, hymn: 0, misDone: 0, finds: 0, relMem: 0, relPz: 0, relBuy: 0 },
-  built: [], lanterns: 0, cd: {}, pages: [], copied: [], joined: 0, duskDay: -1, dawnDay: -1, lit: 1, lampMul: 1, speedIdx: 0, seenIntro: false, vol: { music: 0.7, amb: 0.7, sfx: 0.8 }, muted: false, rain: null, story: {}, helped: {}, visits: {}, letters: 0, lettersRead: 0, nextLetter: 0, loom: [], peds: null, quality: '', church: 1, churchBuild: 0, curious: [], converts: [], ev: null, tut: 0, mis: null, seals: [], chap: 0, chapShown: -1, chapBase: 0, rel: {}, relNew: [], relConn: [], relSets: [], relBuys: 0, relPity: 0, relTell: -1, relFind: null, relPz: [] });
+  stats: { fish: 0, olive: 0, copy: 0, help: 0, teach: 0, lantern: 0, agape: 0, vigil: 0, dawnPier: 0, relief: 0, build: 0, house: 0, bake: 0, weave: 0, load: 0, festival: 0, pentecost: 0, autumnOlive: 0, summerAgape: 0, rainAgape: 0, talk: 0, convert: 0, evHelp: 0, sold: 0, lamps: 0, hymn: 0, misDone: 0, finds: 0, relMem: 0, relPz: 0, relBuy: 0, sister: 0 },
+  built: [], lanterns: 0, cd: {}, pages: [], copied: [], joined: 0, duskDay: -1, dawnDay: -1, lit: 1, lampMul: 1, speedIdx: 0, seenIntro: false, vol: { music: 0.7, amb: 0.7, sfx: 0.8 }, muted: false, rain: null, story: {}, helped: {}, visits: {}, letters: 0, lettersRead: 0, nextLetter: 0, loom: [], peds: null, quality: '', church: 1, churchBuild: 0, curious: [], converts: [], ev: null, tut: 0, mis: null, seals: [], chap: 0, chapShown: -1, chapBase: 0, rel: {}, relNew: [], relConn: [], relSets: [], relBuys: 0, relPity: 0, relTell: -1, relFind: null, relPz: [], misStreak: 0, relGift: 0, commMark: 0 });
 function makeState(s) {
   const d = DEF();
   if (!s || typeof s !== 'object') return d;
@@ -953,6 +987,7 @@ function makeState(s) {
   d.res = { ...DEF().res, ...(s.res || {}) }; d.stats = { ...DEF().stats, ...(s.stats || {}) }; d.vol = { ...DEF().vol, ...(s.vol || {}) };
   for (const k of ['built', 'pages', 'copied', 'loom', 'curious', 'converts', 'seals', 'relNew', 'relConn', 'relSets', 'relPz']) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.rel || Array.isArray(d.rel)) d.rel = {};
+  if (s.commMark === undefined) d.commMark = Math.floor(d.comm / 100); // older saves do not get every past milestone at once
   if (d.relFind && typeof d.relFind.i !== 'number') d.relFind = null;
   d.curious = d.curious.filter(c => c && LISTENERS[c.t] && typeof c.name === 'string').slice(0, 3); d.converts = d.converts.filter(c => c && LISTENERS[c.t] && typeof c.name === 'string');
   if (s.church === undefined) d.church = 3; // saves from before the levels already had the full courtyard
@@ -1629,9 +1664,10 @@ const HIT = new THREE.CircleGeometry(1.45, 20); HIT.rotateX(-Math.PI / 2);
 const GOLD = new THREE.Color(2.3, 1.5, 0.55), GREY = new THREE.Color(0.55, 0.5, 0.46);
 const HOT = [
   { id: 'pier', name: 'Píer do Orontes', pos: [8, 0.13, 18.4], actions: () => [
-    { label: 'Pescar', sub: 'Mini-game · rende peixes', ok: () => inHours(5, 19.5), why: 'Os barcos só saem de dia (5h–19h)', cd: 'fish', run: () => playFishing(r => { if (r && seasonIdx() === 1) r++; addRes('peixe', r); G.stats.fish++; setCd('fish', 2); toast(r ? `<b>${qty(r, 'peixe')}</b> para a mesa do ágape.` : 'Hoje o rio não quis. Amanhã tem mais.'); addComm(1); }) },
+    { label: 'Pescar', sub: 'Mini-game · rende peixes' + MASTER[mastery('fish')], ok: () => inHours(5, 19.5), why: 'Os barcos só saem de dia (5h–19h)', cd: 'fish', run: () => playFishing(r => { if (r && seasonIdx() === 1) r++; if (r) r += Math.floor(mastery('fish') / 2 + 0.5); addRes('peixe', r); G.stats.fish++; setCd('fish', 2); toast(r ? `<b>${qty(r, 'peixe')}</b> para a mesa do ágape.` : 'Hoje o rio não quis. Amanhã tem mais.'); addComm(1); }) },
     { label: 'Carregar a oferta para a Judeia', sub: 'Mini-game · gasta 8 pães + 4 azeite', ok: () => G.res.pao >= 8 && G.res.azeite >= 4 && !boat.userData.away, why: 'Precisa de 8 pães e 4 azeite', cd: 'relief', run: () => playLoad(sendRelief) },
     ...(G.letters > G.lettersRead ? [{ label: 'Ler a carta da viagem', sub: `${LETTERS[G.lettersRead].title} · +3 ✦`, ok: () => true, why: '', cd: null, run: readLetter }] : []),
+    { label: `Sustentar a igreja de ${SISTERS[G.stats.sister % SISTERS.length][0]}`, sub: '−25 moedas e 4 pães · +6 ✦ · o barco leva a ajuda', ok: () => G.res.moeda >= 25 && G.res.pao >= 4, why: 'Precisa de 25 moedas e 4 pães', cd: 'sister', run: sendSister },
     { label: 'Acender uma lamparina no píer', sub: '1 azeite · oração pelos que partem', ok: () => isNight() && G.res.azeite >= 1, why: 'À noite, com 1 azeite', cd: null, run: releaseLantern },
   ], onOpen: () => { if (inHours(5, 8)) { G.stats.dawnPier++; checkUnlocks(); } } },
   { id: 'grove', name: 'Olival', pos: [21.2, 0.09, -10.2], actions: () => [
@@ -1641,7 +1677,7 @@ const HOT = [
     { label: 'Copiar um versículo', sub: 'Mini-game · rende pergaminhos', ok: () => true, why: '', cd: 'copy', run: () => playCopy((r, idx) => { addRes('perg', r); G.stats.copy++; setCd('copy', 2); const fresh = !G.copied.includes(idx); if (fresh) G.copied.push(idx); toast(`+${qty(r, 'perg')}${fresh ? ' · versículo guardado nas Cartas' : ''}`); addComm(2); }) },
   ] },
   { id: 'bakery', name: 'Forno da Cloé', pos: [7.8, 0.09, -1.5], actions: () => [
-    { label: 'Assar pães', sub: 'Mini-game · rende pães', ok: () => inHours(4, 14), why: 'O forno acende de madrugada (4h–14h)', cd: 'bake', run: () => playBake(r => { addRes('pao', r); G.stats.bake++; setCd('bake', 3); toast(`Cloé sorriu: <b>${qty(r, 'pao')}</b> quentinhos para a mesa comum.`); addComm(1); }) },
+    { label: 'Assar pães', sub: 'Mini-game · rende pães' + MASTER[mastery('bake')], ok: () => inHours(4, 14), why: 'O forno acende de madrugada (4h–14h)', cd: 'bake', run: () => playBake(r => { if (r) r += Math.floor(mastery('bake') / 2 + 0.5); addRes('pao', r); G.stats.bake++; setCd('bake', 3); toast(`Cloé sorriu: <b>${qty(r, 'pao')}</b> quentinhos para a mesa comum.`); addComm(1); }) },
   ] },
   { id: 'loom', name: 'Tear da Irene', pos: [-4, 0.09, -2.5], actions: () => [
     { label: 'Tecer um toldo', sub: 'Mini-game de memória · rende comunhão', ok: () => inHours(7, 20), why: 'As tecelãs trabalham de 7h a 20h', cd: 'weave', run: () => playWeave(r => { G.stats.weave++; setCd('weave', 3); toast(r ? `Você teceu ${r} ${r === 1 ? 'faixa' : 'faixas'} com as irmãs. <span class="dim">+${r * 2} ✦</span>` : 'Os fios se embaraçaram. Tente de novo mais tarde.'); addComm(r * 2); }) },
@@ -1656,14 +1692,15 @@ const HOT = [
     { label: 'Encher as lamparinas', sub: 'Mini-game · acende a rua esta noite', ok: () => inHours(15, 21), why: 'No fim da tarde (15h–21h)', cd: 'lamps', run: () => playLamps(r => { setCd('lamps', 10); G.stats.lamps++; const g = r + (r === 5 ? 3 : 0); toast(r ? `${r} ${r === 1 ? 'lamparina vai' : 'lamparinas vão'} arder esta noite na rua das colunas. <span class="dim">+${g} ✦</span>` : 'Nenhuma lamparina acendeu. Tente amanhã.'); addComm(g); }) },
   ] },
   { id: 'event', get name() { return evNow()?.name || 'Evento'; }, pos: [0, 0.09, 40], actions: () => evNow()?.actions() || [] },
+  { id: 'museum', name: 'Museu da igreja', pos: [-15.3, 0.09, 2.4], actions: () => [{ label: 'Entrar no museu', sub: `${relCount()} de ${RELICS.length} relíquias expostas · veja de perto e leia`, ok: () => true, why: '', cd: null, run: enterMuseum }] },
   { id: 'church', get name() { return LEVELS[G.church].name; }, pos: [-12, 0.09, -2.7], actions: () => [
     ...(G.church < 4 ? [churchUpgrade()] : []),
     { label: 'Reunir a igreja para o ágape', sub: 'Avança até o entardecer (19h)', ok: () => inHours(5, 18.9) && !ff, why: 'A igreja se reúne todo entardecer', cd: null, run: phaseAction },
     { label: 'Vigília de oração', sub: '1 azeite · entre 0h e 4h · +6 ✦', ok: () => inHours(0, 4) && G.res.azeite >= 1, why: 'Só de madrugada (0h–4h), com 1 azeite', cd: 'vigil', run: doVigil },
-    { label: 'Cantar hinos no pátio', sub: 'Mini-game de ritmo · rende comunhão', ok: () => inHours(19, 1), why: 'À noite (19h–1h)', cd: 'hymn', run: () => playHymn(sc => { setCd('hymn', 6); G.stats.hymn++; const g = Math.round(sc / 3); toast(`O pátio cantou junto. <span class="dim">+${g} ✦</span>`); addComm(g); }) },
+    { label: 'Cantar hinos no pátio', sub: 'Mini-game de ritmo · rende comunhão' + MASTER[mastery('hymn')], ok: () => inHours(19, 1), why: 'À noite (19h–1h)', cd: 'hymn', run: () => playHymn(sc => { setCd('hymn', 6); G.stats.hymn++; const g = Math.round(sc / 3) + mastery('hymn'); toast(`O pátio cantou junto. <span class="dim">+${g} ✦</span>`); addComm(g); }) },
   ] },
 ];
-const HOT_ICON = { pier: '🎣', grove: '🫒', scroll: '📜', bakery: '🍞', loom: '🧵', market: '⚖️', street: '🪔', event: '📣', church: '🏠' };
+const HOT_ICON = { pier: '🎣', grove: '🫒', scroll: '📜', bakery: '🍞', loom: '🧵', market: '⚖️', street: '🪔', museum: '🏺', event: '📣', church: '🏠' };
 for (const h of HOT) {
   h.lab = document.createElement('button'); h.lab.className = 'plab'; h.lab.innerHTML = `<i>${HOT_ICON[h.id]}</i><span></span>`; h.lab.hidden = true; $('#labels').append(h.lab);
   h.lab.onclick = e => { audio.sfx('click'); openHotspot(h, e.clientX, e.clientY); };
@@ -2525,6 +2562,12 @@ function sendRelief(kept) {
   const gain = 4 + kept; news('Os discípulos de Antioquia enviaram pães e azeite aos irmãos da Judeia.', 'Porto');
   toast(`O barco desce o Orontes com a oferta para a Judeia: ${kept} de 8 cargas a bordo. <span class="dim">+${gain} ✦</span>`); addComm(gain);
 }
+const SISTERS = [['Derbe', 'Os irmãos de Derbe mandam dizer que o trigo chegou antes do inverno.'], ['Listra', 'Em Listra, a avó Loide e a mãe Eunice repartiram a ajuda com as viúvas.'], ['Icônio', 'A igreja de Icônio comprou rolos novos e lê as Escrituras em voz alta.'], ['Antioquia da Pisídia', 'Na outra Antioquia, os presbíteros abriram uma casa para os viajantes.'], ['Salamina', 'De Chipre, os primos de Barnabé mandam figos secos e muita saudade.'], ['Jerusalém', 'Tiago e os presbíteros de Jerusalém agradecem: os pobres comeram.'], ['Tarso', 'Em Tarso, os fabricantes de tendas costuraram um toldo para a reunião.'], ['Damasco', 'A casa de Ananias, em Damasco, acendeu uma lamparina por Antioquia.']];
+function sendSister() { // a standing use for coins once the workshops are built
+  const [name, thanks] = SISTERS[G.stats.sister % SISTERS.length];
+  addRes('moeda', -25); addRes('pao', -4); G.stats.sister++; setCd('sister', 20); audio.sfx('strum');
+  news(`Antioquia enviou ajuda aos irmãos de ${name}.`, 'Porto'); toast(`<b>Ajuda enviada a ${name}.</b> <span class="sum">${thanks}</span><span class="dim">+6 ✦</span>`, 8000); addComm(6);
+}
 function releaseLantern() {
   addRes('azeite', -1); audio.sfx('splash'); G.lanterns++; G.stats.lantern++; spawnLantern(Math.min(G.lanterns, 40) - 1);
   toast('Uma lamparina fica acesa no píer, com uma oração pelos que partem.'); addComm(1);
@@ -2740,7 +2783,7 @@ function updateNeeds(dh) {
 
 /* ========================= codex ========================= */
 function checkUnlocks(silent = false) {
-  const s = { ...G.stats, comm: G.comm, days: dayN(), church: G.church };
+  const s = { ...G.stats, comm: G.comm, days: dayN(), church: G.church, letters: G.lettersRead };
   CODEX.forEach((ch, ci) => ch.pages.forEach((p, pi) => {
     const id = ci + '-' + pi;
     if (G.pages.includes(id) || (p.u && !(s[p.u[0]] >= p.u[1]))) return;
@@ -2750,7 +2793,7 @@ function checkUnlocks(silent = false) {
 }
 function chapters() {
   const list = CODEX.map((ch, ci) => ({ ...ch, pages: ch.pages.map((p, pi) => ({ ...p, open: G.pages.includes(ci + '-' + pi) })) }));
-  list.push({ title: 'Cartas da viagem', glyph: '📨', color: '#6a5a3a', pages: LETTERS.map((l, i) => ({ title: l.title, text: l.text, verse: '', ref: `Paulo e Barnabé · ${l.ref}`, open: i < G.lettersRead, hint: i < G.letters ? 'Esta carta espera por você no píer.' : 'Depois da despedida de Barnabé e Saulo, cartas da viagem chegam pelo porto.' })) });
+  list.push({ title: 'Cartas da viagem', glyph: '📨', color: '#6a5a3a', pages: LETTERS.map((l, i) => ({ title: l.title, text: l.text, verse: '', ref: `${l.by || 'Paulo e Barnabé'} · ${l.ref}`, open: i < G.lettersRead, hint: i < G.letters ? 'Esta carta espera por você no píer.' : 'Depois da despedida de Barnabé e Saulo, cartas da viagem chegam pelo porto.' })) });
   list.push({ title: 'Rolos do Copista', glyph: '✒️', color: '#4a5a6a', pages: VERSES.map((v, i) => ({ verse: v[0], ref: v[1], open: G.copied.includes(i), hint: 'Copie versículos na Casa do Copista.' })) });
   return list;
 }
@@ -2771,14 +2814,17 @@ function renderBook(el) {
   el.innerHTML = `<button class="x" aria-label="Fechar">✕</button>
     <div><h2>Cartas</h2><div class="chlist">${chs.map((c, i) => { const n = c.pages.filter(p => p.open).length, t = c.pages.length; return `<button class="ch ${i === bookCh ? 'sel' : ''} ${n ? '' : 'locked'}" data-i="${i}"><span class="cover" style="--c:${c.color}">${c.glyph}</span><span class="meta"><b>${c.title}</b><small><span>${n === 0 ? 'Bloqueado' : n === t ? 'Completo' : 'Ativo'}</span><span>${n} / ${t}</span></small></span></button>`; }).join('')}</div></div>
     <div class="spread"><h3>${ch.title}</h3>${ch.pages.some(p => p.open) ? relFig(BOOK_FIG[bookCh], 'bk-fig') : ''}<div class="pages">${pages.join('')}</div>
-    <div class="bnav"><button class="pv" aria-label="Página anterior" ${bookPg === 0 ? 'disabled' : ''}>‹</button><span>${bookPg + 1}${per > 1 && ch.pages.length > bookPg + 1 ? '–' + Math.min(ch.pages.length, bookPg + per) : ''} de ${ch.pages.length}</span><button class="nx" aria-label="Próxima página" ${bookPg + per >= ch.pages.length ? 'disabled' : ''}>›</button></div></div>`;
+    <div class="bnav"><button class="ghost say" style="margin:0 8px 0 0;width:auto;height:auto;border-radius:4px;font-size:13px;padding:6px 10px;color:var(--paper-ink);border-color:rgba(90,70,40,.4);background:none">🔊 Ouvir</button><button class="pv" aria-label="Página anterior" ${bookPg === 0 ? 'disabled' : ''}>‹</button><span>${bookPg + 1}${per > 1 && ch.pages.length > bookPg + 1 ? '–' + Math.min(ch.pages.length, bookPg + per) : ''} de ${ch.pages.length}</span><button class="nx" aria-label="Próxima página" ${bookPg + per >= ch.pages.length ? 'disabled' : ''}>›</button></div></div>`;
   el.querySelector('.x').onclick = closeModal; el.querySelector('.chlist').scrollTo(keep[1], keep[0]);
   el.querySelectorAll('.ch').forEach(b => b.onclick = () => { bookCh = +b.dataset.i; bookPg = 0; renderBook(el); });
+  el.querySelector('.say').onclick = e => speak([...el.querySelectorAll('.page:not(.locked) .pgb')].map(n => n.textContent).join(' ') || 'Página ainda não revelada.', e.currentTarget);
   el.querySelector('.pv').onclick = () => { bookPg = Math.max(0, bookPg - per); renderBook(el); };
   el.querySelector('.nx').onclick = () => { bookPg += per; renderBook(el); };
 }
 
 /* ========================= mini-games ========================= */
+const mastery = k => Math.min(3, Math.floor((G.stats[k] || 0) / 6)); // 0–3: every 6 plays the game tightens and pays +1
+const MASTER = ['', ' · Mestria I', ' · Mestria II', ' · Mestria III'];
 function arcPath(a0, len, r) {
   const p = a => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)];
   const [x0, y0] = p(a0), [x1, y1] = p(a0 + len);
@@ -2789,7 +2835,7 @@ function resultScreen(el, title, big, text) {
   const b = el.querySelector('.go'); b.onclick = closeModal; b.focus();
 }
 function playFishing(done) {
-  let over = false, hits = 0, miss = 0, wait = rand(2.2, 3.6), bite = 0, win = 0.8, lt = performance.now();
+  let over = false, hits = 0, miss = 0, wait = rand(2.2, 3.6), bite = 0, win = 0.8 - 0.1 * mastery('fish'), lt = performance.now();
   const key = e => { if (e.code === 'Space') { e.preventDefault(); strike(); } };
   const el = openModal(`<div class="card"><button class="x" aria-label="Fechar">✕</button>
     <h2>Pesca no Orontes</h2><p class="hint">Olhe a boia vermelha. Quando ela afundar, clique (na cena ou aqui) ou aperte Espaço. Três peixes enchem o cesto.</p>
@@ -2897,7 +2943,7 @@ function playBake(done) {
   const loafEl = el.querySelector('.loaf'), zone = el.querySelector('.zone'), mark = el.querySelector('.mark'), pips = el.querySelector('.pips'), msg = el.querySelector('.msg');
   const COLORS = [[0, [241, 227, 196]], [0.45, [231, 194, 122]], [0.6, [201, 138, 69]], [0.78, [122, 68, 32]], [1, [46, 26, 14]]];
   const colorAt = v => { let i = 0; while (i < COLORS.length - 2 && COLORS[i + 1][0] < v) i++; const [a, ca] = COLORS[i], [b, cb] = COLORS[i + 1], t = clamp((v - a) / (b - a), 0, 1); return `rgb(${ca.map((c, k) => Math.round(c + (cb[k] - c) * t)).join(',')})`; };
-  let loaf = 0, p = 0, speed = 0.3, z0 = rand(0.42, 0.44), z1 = z0 + 0.18, score = 0, pause = 0, lt = performance.now();
+  let loaf = 0, p = 0, speed = 0.3 * (1 + 0.15 * mastery('bake')), z0 = rand(0.42, 0.44), z1 = z0 + 0.18, score = 0, pause = 0, lt = performance.now();
   const results = [];
   const setZone = () => { zone.style.left = z0 * 100 + '%'; zone.style.width = (z1 - z0) * 100 + '%'; };
   const drawPips = () => { pips.innerHTML = [0, 1, 2].map(i => `<span class="pip ${results[i] > 0 ? 'ok' : results[i] === 0 ? 'bad' : ''}"></span>`).join(''); };
@@ -3054,7 +3100,7 @@ function playLamps(done) {
 }
 function playHymn(done) {
   let over = false, score = 0;
-  const W = 300, H = 220, LINE = 186, SPEED = 120, LANES = { KeyA: 0, KeyS: 1, KeyD: 2, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 }, COLS = ['#f2c46b', '#62bfd0', '#b98ee6'];
+  const W = 300, H = 220, LINE = 186, SPEED = 120 + 16 * mastery('hymn'), LANES = { KeyA: 0, KeyS: 1, KeyD: 2, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 }, COLS = ['#f2c46b', '#62bfd0', '#b98ee6'];
   const notes = []; let nt = 2.2;
   for (let i = 0; i < 20; i++) { notes.push({ t: nt, lane: Math.floor(Math.random() * 3), res: 0 }); nt += 0.75 * pick([1, 1, 0.5, 1.5]); }
   const end = notes[notes.length - 1].t + 1.2;
@@ -3154,6 +3200,7 @@ function playTalk(force) {
   const [ti, name] = pickListener(force), L = LISTENERS[ti];
   const look = lookFor(name, false, !!L.f);
   let over = false, qi = 0, score = 0;
+  const QS = shuffle(L.qs.slice()).slice(0, 2); // two of the three questions, so the same passer-by is not the same talk
   const el = openModal(`<div class="card talk"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Conversa no cais</p>
     <div class="who">${portrait({ colors: L, look })}<div><b>${name}</b><small>${L.role}</small></div></div>
     <p class="say"></p><div class="opts"></div><p class="msg"></p></div>`, () => { over = true; st.end(); }, false, true);
@@ -3163,7 +3210,7 @@ function playTalk(force) {
   rig.temp.push(lis.g); rig.lis = lis; rig.react = null;
   const say = el.querySelector('.say'), opts = el.querySelector('.opts'), msg = el.querySelector('.msg');
   function ask() {
-    const [q, answers] = L.qs[qi];
+    const [q, answers] = QS[qi];
     say.textContent = `“${q}”`; rig.react = null;
     msg.textContent = qi ? `${name} ainda tem uma pergunta.` : 'Escolha a resposta que fala ao coração de quem escuta.';
     opts.innerHTML = '';
@@ -3177,7 +3224,7 @@ function playTalk(force) {
     score += v; opts.querySelectorAll('button').forEach(b => { b.disabled = true; });
     rig.react = { s: v, t: 0 }; audio.sfx(v === 2 ? 'chime' : v ? 'pop' : 'wrong');
     say.textContent = `“${REPLY[text] || pick(REACT[v])}”`; msg.innerHTML = ref ? `<span class="ref">${ref}</span>` : '';
-    setTimeout(() => { if (over) return; if (++qi < L.qs.length) ask(); else finish(); }, 5200); // long enough to read the reply
+    setTimeout(() => { if (over) return; if (++qi < QS.length) ask(); else finish(); }, 5200); // long enough to read the reply
   }
   function finish() {
     over = true; G.stats.talk++; setCd('talk', 4);
@@ -3206,7 +3253,7 @@ function dawnVisits() {
   const s = { ...G.stats, comm: G.comm };
   const v = VISITORS.find(v => !G.visits[v.id] && (dayN() >= v.day || v.when(s)));
   if (v) { G.visits[v.id] = 'here'; spawnVisitor(v); news(`Desembarcou no cais: ${v.name}, ${v.role}.`, 'Porto'); setTimeout(() => toast(`Um barco trouxe uma visita: <b>${v.name}</b>, ${v.role}. Procure o ✦ dourado pela cidade.`, 7000), 3600); }
-  if ((G.chap >= 3 || G.letters > 0) && G.letters < LETTERS.length && dayN() >= G.nextLetter) { G.letters++; G.nextLetter = dayN() + (G.church >= 4 ? 1 : 2); news(`Carta no porto para a igreja: ${LETTERS[G.letters - 1].title}.`, 'Missão'); setTimeout(() => toast(`Chegou uma carta pelo porto: <i>${LETTERS[G.letters - 1].title}</i>. Leia no píer.`, 7000), 4800); }
+  if ((G.chap >= 3 || G.letters > 0) && G.letters < (G.chap >= 6 ? LETTERS.length : 4) && dayN() >= G.nextLetter) { G.letters++; G.nextLetter = dayN() + (G.church >= 4 ? 1 : 2); news(`Carta no porto para a igreja: ${LETTERS[G.letters - 1].title}.`, 'Missão'); setTimeout(() => toast(`Chegou uma carta pelo porto: <i>${LETTERS[G.letters - 1].title}</i>. Leia no píer.`, 7000), 4800); }
 }
 function openVisitor(n, sx, sy) {
   const v = n.visitor, heard = G.visits[v.id + 'Heard'];
@@ -3217,7 +3264,7 @@ function openVisitor(n, sx, sy) {
 }
 function readLetter() {
   const L = LETTERS[G.lettersRead]; if (!L) return;
-  const el = openModal(`<div class="card letter"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Carta da viagem · ${G.lettersRead + 1} de ${LETTERS.length}</p><h2>${L.title}</h2><p class="ltxt">${L.text}</p><p class="lsig">Paulo e Barnabé · <span>${L.ref}</span></p><button class="pill go">Guardar nas Cartas</button></div>`, null, true);
+  const el = openModal(`<div class="card letter"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Carta da viagem · ${G.lettersRead % 4 + 1} de 4</p><h2>${L.title}</h2><p class="ltxt">${L.text}</p><p class="lsig">${L.by || 'Paulo e Barnabé'} · <span>${L.ref}</span></p><button class="pill go">Guardar nas Cartas</button></div>`, null, true);
   audio.sfx('page');
   el.querySelector('.go').onclick = () => { G.lettersRead++; toast('A carta foi guardada no livro de Cartas. <span class="dim">+3 ✦</span>'); closeModal(); addComm(3); };
 }
@@ -3384,7 +3431,7 @@ function openModal(html, onClose = null, backdrop = false, mini = false) {
 }
 function closeModal() {
   const m = $('#modal'); if (m.hidden) return;
-  m.hidden = true; m.innerHTML = ''; modalOpen = false; audio.focus();
+  m.hidden = true; m.innerHTML = ''; modalOpen = false; audio.focus(); window.speechSynthesis?.cancel();
   const f = modalClose; modalClose = null; f?.();
 }
 $('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal' && backdropCloses) closeModal(); });
@@ -3402,6 +3449,7 @@ function openHelp() {
       <li><b>Eventos da cidade</b>: em alguns dias chega uma caravana de Palmira, passa uma legião, há um casamento no bairro ou um incêndio. A faixa de notícias e o pregoeiro avisam; procure o anel dourado e ajude. No incêndio, forme a corrente de baldes da fonte até a casa.</li>
       <li><b>Estações</b>: a cada 4 dias muda a estação, com clima, cores e uma festa no 3º dia.</li>
       <li><b>Relíquias</b> (ânfora no canto, ou R): 40 objetos em 9 coleções, para girar em 3D e ler. Algumas chegam com a história e com as cartas da viagem; outras estão nos embrulhos do mascate, no mercado do cais; e às vezes algo brilha num canto da cidade. A cada ágape, um irmão conta a memória de uma relíquia; em 20 delas dá para descobrir sozinho com “Examinar de perto”: girar, recompor peças, ordenar ou ligar pares. Memórias relacionadas revelam conexões.</li>
+      <li><b>Estante das relíquias</b>: com a casa da igreja no nível 2, as relíquias que você tem aparecem expostas ao lado dela, na própria cidade. Clique na estante: a câmera entra no <b>Museu da igreja</b>, uma sala própria com todas as peças em 3D; toque numa para ler.</li>
       <li><b>Álbum</b>: a ficha de cada morador. Alguns têm uma história que avança quando você os acolhe.</li>
       <li><b>Câmera</b>: modo foto e passeio pela cidade. O passeio começa sozinho quando ninguém mexe por 1 minuto; qualquer toque encerra.</li>
       <li><b>Ajustes</b>: qualidade gráfica (o modo leve deixa o jogo fluido em celulares) e volume.</li>
@@ -3424,7 +3472,7 @@ function phaseName(h) { return h < 5 ? 'Madrugada' : h < 7 ? 'Amanhecer' : h < 1
 function refreshHUD() {
   const h = hour();
   $('#comm').textContent = G.comm;
-  $('#commBar').style.width = (G.joined >= JOINERS.length ? 100 : (G.comm % 15) / 15 * 100) + '%';
+  $('#commBar').style.width = (G.joined >= JOINERS.length ? G.comm % 100 : (G.comm % 15) / 15 * 100) + '%';
   for (const k of ['moeda', 'pao', 'peixe', 'azeite', 'perg']) $('#r-' + k + ' b').textContent = G.res[k];
   $('#clock').textContent = `${isRaining() ? '☂︎' : isNight() ? '☾' : '☀︎'}  Dia ${dayN()} · ${SEASONS[seasonIdx()].name} · ${fmtH(h)}`;
   const nm = npcs.filter(n => !n.visitor).length, cap = LEVELS[G.church].cap;
@@ -3526,6 +3574,7 @@ function pickAt(x, y) {
   const list = [...HOT.filter(h => h.g.visible).map(h => h.hit), ...npcs.filter(n => n.g.visible).map(n => n.g)];
   if (crier.g.visible) list.push(crier.g);
   if (findFx.visible) list.push(findFx);
+  if (MUSEUM.g.visible) list.push(MUSEUM.g);
   if (buildMode) list.push(...plots.filter(p => !p.used).map(p => p.hit));
   for (const h of raycaster.intersectObjects(list, true)) { let o = h.object; while (o && !o.userData.pick) o = o.parent; if (o) return o.userData.pick; }
   return null;
@@ -3548,6 +3597,7 @@ canvas.addEventListener('pointerup', e => {
   else if (p.type === 'npc') openNPC(p.ref, e.clientX, e.clientY);
   else if (p.type === 'plot') openPlot(p.ref, e.clientX, e.clientY);
   else if (p.type === 'find') takeFind();
+  else if (p.type === 'museum') enterMuseum();
 });
 function hover() {
   if (!ptr.dirty || ptr.down || modalOpen) return;
@@ -4180,7 +4230,7 @@ function misTick() {
     for (const [k, v] of Object.entries(M0.r)) k === 'comm' ? addComm(v) : addRes(k, v);
     toast(`<b>Missão cumprida:</b> ${M0.t}. <span class="dim">${rewardTxt(M0.r)}</span>`, 5500);
   }
-  if (!G.mis.bonus && G.mis.list.every(m => m.done)) { G.mis.bonus = true; addRes('moeda', 5); addComm(5); setTimeout(() => toast('<b>Todas as missões do dia!</b> <span class="dim">+5 moedas · +5 ✦</span>', 6000), 1200); }
+  if (!G.mis.bonus && G.mis.list.every(m => m.done)) { G.mis.bonus = true; addRes('moeda', 5); addComm(5); G.misStreak++; const gift = G.misStreak % 3 === 0; if (gift) G.relGift++; setTimeout(() => toast(`<b>Todas as missões do dia!</b> <span class="dim">+5 moedas · +5 ✦${gift ? ' · 3 dias completos: um embrulho de presente' : ` · ${G.misStreak % 3} de 3 dias para um presente`}</span>`, 6500), 1200); }
   const left = G.mis.list.filter(m => !m.done).length, c = $('#actBtn .cnt');
   c.hidden = !left; c.textContent = left;
 }
@@ -4209,7 +4259,7 @@ function openActs() {
   const el = openModal(`<div class="card acts"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Dia ${dayN()} · ${SEASONS[seasonIdx()].name}</p><h2>Atividades</h2>
     ${(C => C ? `<div class="chap"><small>Capítulo ${G.chap + 1} de ${CHAPTERS.length}</small><b>${C.t}</b><span>${C.goal}</span><em>${C.prog()}</em></div>` : '<div class="chap"><small>História</small><b>História concluída</b><span>Antioquia segue viva: missões, eventos e estações continuam.</span></div>')(CHAPTERS[G.chap])}
     <div class="grp" style="--gc:var(--gold)">${SEASONS[seasonIdx()].name} <small>os 4 dias da estação</small></div>${calendarHTML()}
-    <div class="grp" style="--gc:var(--olive)">Missões de hoje <small>recompensa ao cumprir · as 3 juntas dão +5 moedas e +5 ✦</small></div>${mis}
+    <div class="grp" style="--gc:var(--olive)">Missões de hoje <small>as 3 juntas dão +5 moedas e +5 ✦ · ${G.misStreak % 3} de 3 dias completos para um embrulho de presente</small></div>${mis}
     ${groups}
     <div class="grp" style="--gc:var(--gold)">Selos <small>${G.seals.length} de ${SEALS.length}</small></div>
     <div class="seals">${SEALS.map(([id, ic, nm, how]) => `<div class="seal ${G.seals.includes(id) ? '' : 'off'}" title="${how}"><i>${ic}</i>${nm}<br><span class="dim">${how}</span></div>`).join('')}</div></div>`, null, true);
@@ -4238,7 +4288,26 @@ const CHAPTERS = [
   { t: 'Separem Barnabé e Saulo', goal: 'Chegue a 100 ✦ de comunhão com a casa da igreja ampliada (nível 2).', ref: '“Separem Barnabé e Saulo para a obra a que os chamei.” Atos 13:2', prog: () => `${G.comm} de 100 ✦ · casa nível ${G.church}`, done: () => G.comm >= 100 && G.church >= 2, after: farewell },
   { t: 'Cartas da viagem', goal: 'Leia no píer as 4 cartas de Barnabé e Saulo.', ref: '“Fortaleciam os discípulos e os animavam a permanecer na fé.” Atos 14:22', prog: () => `${G.lettersRead} de 4 cartas lidas`, done: () => G.lettersRead >= 4, after: welcomeBack },
   { t: 'O Concílio de Jerusalém', goal: 'Celebre 3 ágapes enquanto a comitiva vai a Jerusalém e volta com a carta.', ref: '“Não pôr sobre vocês nenhum peso além do necessário.” Atos 15:28', prog: () => `${Math.max(0, G.stats.agape - G.chapBase)} de 3 ágapes`, done: s => s.agape - G.chapBase >= 3, after: epilogue },
+  { t: 'Dois caminhos', goal: 'Paulo quer rever as igrejas. Sustente uma igreja irmã pelo píer.', ref: '“Voltemos para visitar os irmãos em todas as cidades.” Atos 15:36', prog: () => `${Math.min(1, G.stats.sister)} de 1 igreja sustentada · 25 moedas e 4 pães`, done: s => s.sister >= 1, after: farewell2 },
+  { t: 'Cartas da Macedônia', goal: 'Leia no píer as 4 cartas da segunda viagem.', ref: '“Passe para a Macedônia e ajude-nos.” Atos 16:9', prog: () => `${Math.max(0, G.lettersRead - 4)} de 4 cartas lidas`, done: () => G.lettersRead >= 8, after: () => { welcomeBack(); news('Paulo voltou a Antioquia depois de anos na Macedônia e na Grécia.', 'Missão'); } },
+  { t: 'A casa de onde se parte', goal: 'Celebre 3 ágapes com todos de volta à mesa.', ref: '“Desceu para Antioquia. Depois de passar algum tempo ali, partiu de novo.” Atos 18:22–23', prog: () => `${Math.max(0, G.stats.agape - G.chapBase)} de 3 ágapes`, done: s => s.agape - G.chapBase >= 3, after: epilogue2 },
 ];
+function farewell2() {
+  setAway(true); G.nextLetter = dayN() + 1; audio.sfx('join');
+  news('Barnabé e Marcos navegaram para Chipre; Paulo e Silas partiram por terra.', 'Missão');
+  const el = openModal(`<div class="card intro"><p class="eyebrow">Livro 2 · por volta do ano 49</p><h2>Dois caminhos</h2>
+    <p>Barnabé quis levar João Marcos; Paulo não. A discussão foi dura, e os dois amigos se separaram. Barnabé e Marcos navegaram para Chipre. Paulo escolheu Silas e seguiu por terra, pela Síria e pela Cilícia.</p>
+    <p class="v">“Paulo escolheu Silas e partiu, recomendado pelos irmãos à graça do Senhor.” <span class="ref">Atos 15:40</span></p>
+    <p>A missão agora tem duas equipes. As cartas da segunda viagem vão chegar pelo porto.</p><button class="pill go">Continuar</button></div>`);
+  el.querySelector('.go').onclick = closeModal;
+}
+function epilogue2() {
+  const el = openModal(`<div class="card intro"><p class="eyebrow">Fim do Livro 2</p><h2>A casa de onde se parte</h2>
+    <p>Paulo passou algum tempo em Antioquia e partiu de novo, pela terceira vez. Atos não volta a narrar a cidade, mas ela seguiu acesa: uma igreja que aprendeu a acolher, a repartir e a enviar.</p>
+    <p class="v">“Depois de passar algum tempo ali, partiu e percorreu a Galácia e a Frígia, fortalecendo todos os discípulos.” <span class="ref">Atos 18:23</span></p>
+    <p class="cred">Obrigado por jogar A Luz de Antioquia.</p><button class="pill go">Continuar na cidade</button></div>`);
+  el.querySelector('.go').onclick = closeModal; audio.sfx('win');
+}
 function chapTick() {
   if (menuOn || cine || modalOpen || G.tut < TUT.length) return;
   const C = CHAPTERS[G.chap]; if (!C) return;
@@ -4273,7 +4342,7 @@ function epilogue() {
   const el = openModal(`<div class="card intro"><p class="eyebrow">Epílogo</p><h2>A carta de Jerusalém</h2>
     <p>A comitiva voltou de Jerusalém com uma carta. Leram em voz alta no pátio: os gentios não precisavam carregar nenhum peso além do necessário.</p>
     <p class="v">“Quando a leram, alegraram-se com o encorajamento.” <span class="ref">Atos 15:31</span></p>
-    <p>A história principal termina aqui, mas Antioquia continua viva: novos irmãos, eventos, missões e estações.</p>
+    <p>O primeiro livro termina aqui. Mas Paulo já fala em visitar de novo as igrejas, e a história continua.</p>
     <p class="cred">Obrigado por jogar A Luz de Antioquia.</p><button class="pill go">Continuar na cidade</button></div>`);
   el.querySelector('.go').onclick = closeModal; audio.sfx('win');
 }
@@ -4290,6 +4359,7 @@ const SEALS = [
   ['cartas', '✉️', 'Notícias da viagem', 'Ler as 4 cartas', () => G.lettersRead >= 4],
   ['tesouro', '🪙', 'Tesoureiro', 'Juntar 100 moedas', () => G.res.moeda >= 100],
   ['ano', '🍂', 'Um ano em Antioquia', 'Viver as 4 estações', () => dayN() >= 17],
+  ['irmas', '⛵', 'Igrejas irmãs', 'Sustentar as 8 igrejas', s => s.sister >= 8],
   ['vestigios', '🏺', 'Guardião de vestígios', 'Reunir 20 relíquias', () => relCount() >= 20],
   ['memorias', '📖', 'Historiador', 'Ouvir as 40 memórias', () => relMems() >= RELICS.length],
 ];
@@ -4491,7 +4561,7 @@ const REL_STORY = [ // [relic number, hint while it is missing, when the story h
   [39, 'Leia a 4ª carta da viagem, no píer.', () => G.lettersRead >= 4],
   [40, 'Receba Barnabé e Paulo de volta da viagem.', () => G.chap >= 4],
   [15, 'Conclua a história principal.', () => G.chap >= 5],
-  [19, 'Celebre mais 3 ágapes depois do epílogo.', s => G.chap >= 5 && s.agape - G.chapBase >= 6],
+  [19, 'Comece a segunda viagem, no Livro 2.', () => G.chap >= 6],
   [20, 'Reúna 30 relíquias.', () => relCount() >= 30],
 ];
 const REL_FINDS = { 0: [-8.8, 1.8, 'perto da fonte'], 2: [11, 13.5, 'no cais do Orontes'], 21: [4, -17, 'ao pé do monte Sílpio'], 22: [4.5, 4, 'na rua das colunas'], 23: [-13.5, 8, 'no mercado do cais'], 26: [14, -4.5, 'perto da Casa do Copista'], 28: [-6.5, -4, 'perto do tear da Irene'], 29: [-7, 11.5, 'entre as bancas do cais'] };
@@ -4506,22 +4576,23 @@ const REL_MAP = { // relic number: [caption, routes]; schematic, drawn for the g
   32: ['De Antioquia a Tarso: a viagem de Barnabé para buscar Saulo.', [['ant', 'tar']]],
   40: ['O retorno: as mesmas cidades, no caminho de volta para casa.', [['der', 'lis', 'ico', 'pis', 'per', 'ata', 'ant']]],
 };
-const BOOK_FIG = [5, 8, 32, 12, 10, 21, 3, 13, 15, 25, 0, 23, 40, 0]; // one picture per chapter of the Cartas (0: none)
+const BOOK_FIG = [5, 8, 32, 12, 10, 21, 3, 13, 15, 25, 0, 23, 19, 40, 0]; // one picture per chapter of the Cartas (0: none)
 function relMapSVG(routes) {
   const X = lon => ((lon - 28.6) * 50).toFixed(1), Y = lat => ((39 - lat) * 40).toFixed(1), P = k => `${X(MAP_AT[k][0])},${Y(MAP_AT[k][1])}`;
   const poly = pts => pts.map(([a, b]) => `${X(a)},${Y(b)}`).join(' '), on = [...new Set(routes.flat())];
-  const land = poly([[28.6, 39], [28.6, 36.7], [29.1, 36.2], [29.7, 36.15], [30.6, 36.85], [31.4, 36.7], [32.1, 36.25], [32.9, 36.05], [33.9, 36.2], [34.6, 36.75], [35.3, 36.6], [35.9, 36.9], [36.2, 36.75], [35.85, 36.3], [35.95, 36.0], [35.8, 35.5], [35.9, 34.65], [35.5, 33.9], [35.1, 33.1], [34.9, 32.5], [34.6, 31.8], [34.2, 31.3], [34.2, 30.8], [37, 30.8], [37, 39]]);
-  const cyp = poly([[32.3, 34.95], [32.6, 35.18], [33.4, 35.35], [34.0, 35.45], [34.6, 35.7], [34.05, 35.1], [33.6, 34.8], [33.0, 34.6], [32.4, 34.68]]);
+  const land = poly([[28.6, 39], [28.6, 36.75], [29.1, 36.62], [29.4, 36.25], [29.9, 36.15], [30.15, 36.27], [30.42, 36.2], [30.55, 36.6], [30.7, 36.88], [31.0, 36.85], [31.4, 36.75], [32.0, 36.52], [32.4, 36.1], [32.83, 36.02], [33.4, 36.12], [33.9, 36.3], [34.3, 36.6], [34.65, 36.8], [35.0, 36.75], [35.35, 36.55], [35.6, 36.6], [35.9, 36.85], [36.17, 36.9], [36.18, 36.58], [35.78, 36.32], [35.95, 36.08], [35.85, 35.85], [35.76, 35.53], [35.92, 35.1], [35.88, 34.88], [35.98, 34.63], [35.82, 34.43], [35.65, 34.25], [35.5, 33.9], [35.37, 33.56], [35.2, 33.27], [35.1, 33.08], [35.07, 32.92], [34.97, 32.82], [34.9, 32.5], [34.77, 32.07], [34.55, 31.67], [34.3, 31.35], [34.2, 30.8], [37, 30.8], [37, 39]]);
+  const cyp = poly([[32.28, 35.05], [32.5, 35.17], [32.95, 35.15], [32.93, 35.4], [33.3, 35.34], [33.9, 35.42], [34.58, 35.69], [34.2, 35.45], [33.95, 35.28], [34.08, 34.98], [33.63, 34.92], [33.05, 34.57], [32.75, 34.65], [32.4, 34.75]]);
   return `<svg viewBox="0 0 420 328" role="img" aria-label="Mapa esquemático do Mediterrâneo oriental"><rect width="420" height="328" fill="#b9cdc6"/><polygon points="${land}" fill="#e6d7ae" stroke="#8a6f42" stroke-width="1.2"/><polygon points="${cyp}" fill="#e6d7ae" stroke="#8a6f42" stroke-width="1.2"/>
     <text x="150" y="232" class="sea">Mar Mediterrâneo</text><text x="${X(33.4)}" y="${Y(35.02)}" class="isl">Chipre</text>
     ${routes.map(r => `<polyline points="${r.map(P).join(' ')}" fill="none" stroke="#9a2a22" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
-    ${on.map(k => { const [lo, la, nm] = MAP_AT[k], left = ['per', 'ata', 'paf', 'lis', 'jer'].includes(k); return `<circle cx="${X(lo)}" cy="${Y(la)}" r="${k === 'ant' ? 5 : 3.6}" fill="${k === 'ant' ? '#9a2a22' : '#3a2b1b'}" stroke="#f4ead2" stroke-width="1.2"/><text x="${+X(lo) + (left ? -7 : 7)}" y="${+Y(la) + (k === 'ata' ? 13 : k === 'sel' ? 12 : k === 'per' ? -5 : 4)}" text-anchor="${left ? 'end' : 'start'}" class="city">${nm}</text>`; }).join('')}</svg>`;
+    ${on.map(k => { const [lo, la, nm] = MAP_AT[k], left = ['per', 'ata', 'paf', 'lis', 'jer', 'ant'].includes(k); return `<circle cx="${X(lo)}" cy="${Y(la)}" r="${k === 'ant' ? 5 : 3.6}" fill="${k === 'ant' ? '#9a2a22' : '#3a2b1b'}" stroke="#f4ead2" stroke-width="1.2"/><text x="${+X(lo) + (left ? -7 : 7)}" y="${+Y(la) + (k === 'ata' ? 13 : k === 'sel' ? 12 : k === 'per' || k === 'ant' ? -6 : 4)}" text-anchor="${left ? 'end' : 'start'}" class="city">${nm}</text>`; }).join('')}</svg>`;
 }
 function relFig(n, cls = 'rq-fig') { // the documentary side of a relic: a schematic map and/or a real photograph
   const m = REL_MAP[n], im = REL_IMG[n];
   return (m ? `<figure class="${cls} map">${relMapSVG(m[1])}<figcaption>${m[0]} <small>Mapa esquemático</small></figcaption></figure>` : '')
     + (im && !(m && cls === 'bk-fig') ? `<figure class="${cls}"><img loading="lazy" alt="" src="${im[0]}" onerror="this.closest('figure').remove()"><figcaption>${im[1]} <small>Foto: <a href="${im[3]}" target="_blank" rel="noopener">${im[2]}</a> · Wikimedia Commons</small></figcaption></figure>` : '');
 }
+const TIMELINE = [["300 a.C.", "Seleuco I funda Antioquia, às margens do Orontes.", [1, 21]], ["64 a.C.", "Pompeu faz de Antioquia a capital da província romana da Síria.", [30, 23]], ["30–33", "Crucificação e ressurreição de Jesus; nasce a igreja em Jerusalém.", [26]], ["Década de 30", "Os sete são escolhidos; Estêvão é morto; os discípulos se dispersam.", [6, 5, 27]], ["c. 37–40", "Pedro na casa do centurião Cornélio, em Cesareia.", [34]], ["Anos 30–40", "Homens de Chipre e Cirene anunciam Jesus aos gregos de Antioquia.", [7, 2, 28]], ["41", "Cláudio torna-se imperador.", [4]], ["c. 43", "Barnabé busca Saulo em Tarso; um ano de ensino. Os discípulos são chamados cristãos. Roma invade a Britânia.", [32, 9, 8, 17]], ["44", "Morte de Herodes Agripa I.", [31]], ["c. 46–48", "Fome na Judeia; Antioquia envia ajuda por Barnabé e Saulo.", [10, 18]], ["c. 47–48", "Primeira viagem: Chipre, Perge, Antioquia da Pisídia, Icônio, Listra, Derbe.", [33, 11, 13, 36, 37, 38, 14, 39, 40]], ["c. 48–49", "Controvérsia sobre os gentios; reunião de Jerusalém; Paulo confronta Pedro.", [15, 35, 16]], ["c. 49", "Paulo e Barnabé se separam; segunda viagem. Cláudio expulsa os judeus de Roma.", [19]], ["Século I", "A vida da cidade: aqueduto, mercado, tecelões, a casa de reuniões, o porto.", [22, 24, 29, 12, 3, 25]], ["c. 110", "Inácio, bispo de Antioquia, escreve suas cartas a caminho de Roma.", [20]]]; // approximate dates; every relic sits on one line
 const REL_W = [60, 28, 10, 2];
 const relState = i => G.rel[i] || 0;
 const relIds = () => Object.keys(G.rel).map(Number);
@@ -4553,12 +4624,25 @@ function relBonus() {
     G.relSets.push(ci); addRes('moeda', 10); toast(`<b>Coleção completa:</b> ${c[0]}. <span class="dim">+10 ✦ · +10 moedas</span>`, 7500); addComm(10);
   });
 }
+function mascDraw(pool) { // weighted by rarity; every 4th bundle without a rare one is a rare one
+  const rare = pool.filter(i => RELICS[i].r >= 2), opts = G.relPity >= 4 && rare.length ? rare : pool;
+  let r = Math.random() * opts.reduce((a, i) => a + REL_W[RELICS[i].r], 0);
+  const i = opts.find(i => (r -= REL_W[RELICS[i].r]) <= 0) ?? opts[0];
+  if (RELICS[i].r >= 2) G.relPity = 0;
+  return i;
+}
+function commMarks() { // every 100 ✦ the city notices: a gift, so communion keeps mattering after the last brother arrives
+  const m = Math.floor(G.comm / 100); if (m <= G.commMark) return;
+  G.commMark++; const n = G.commMark * 100; addRes('moeda', 12); if (mascPool().length) G.relGift++; else addRes('perg', 2);
+  audio.sfx('join'); toast(`<b>${n} ✦ de comunhão.</b> A cidade comenta a alegria da casa de vocês. <span class="dim">+12 moedas${mascPool().length ? ' · um embrulho de presente' : ' · +2 pergaminhos'}</span>`, 8000);
+}
 function relTick() {
-  $('#relBadge').hidden = !G.relNew.length;
-  relBonus();
+  $('#relBadge').hidden = !G.relNew.length; museumSync();
+  relBonus(); commMarks();
   if (menuOn || cine || modalOpen || ff || G.tut < TUT.length || performance.now() < relWait) return;
   const s = REL_STORY.find(([n, , ok]) => !G.rel[n - 1] && ok(G.stats));
-  if (s) grantRelic(s[0] - 1, 'Um vestígio da história');
+  if (s) return grantRelic(s[0] - 1, 'Um vestígio da história');
+  if (G.relGift > 0) { const pool = mascPool(); G.relGift--; if (pool.length) grantRelic(mascDraw(pool), 'Um presente para a igreja'); else addRes('moeda', 15); }
 }
 function tellRelics() { // at each ágape someone tells the story behind one relic (two once there is a real hall)
   const pend = relIds().filter(i => G.rel[i] === 1); if (!pend.length) return;
@@ -4575,11 +4659,7 @@ const mascPrice = () => 10 + 4 * G.relBuys;
 function buyRelic() { // drawn without repeats, weighted by rarity; every 4th bundle without a rare one is a rare one
   const pool = mascPool(), p = mascPrice(); if (!pool.length || G.res.moeda < p) return;
   addRes('moeda', -p); G.relBuys++; G.relPity++; G.stats.relBuy++;
-  const rare = pool.filter(i => RELICS[i].r >= 2), opts = G.relPity >= 4 && rare.length ? rare : pool;
-  let r = Math.random() * opts.reduce((a, i) => a + REL_W[RELICS[i].r], 0);
-  const i = opts.find(i => (r -= REL_W[RELICS[i].r]) <= 0) ?? opts[0];
-  if (RELICS[i].r >= 2) G.relPity = 0;
-  grantRelic(i, 'O mascate desfaz o embrulho');
+  grantRelic(mascDraw(pool), 'O mascate desfaz o embrulho');
 }
 function mascAct() {
   const left = mascPool().length, p = mascPrice();
@@ -4594,16 +4674,22 @@ const findFx = new THREE.Group(); findFx.visible = false; scene.add(findFx);
 }
 function rollFind() {
   const left = Object.keys(REL_FINDS).map(Number).filter(i => !G.rel[i]); G.relFind = null;
-  if (!left.length || dayN() < 2 || Math.random() > 0.65) return;
-  const i = pick(left), [cx, cz, where] = REL_FINDS[i], [x, z] = freeSpot(cx, cz, 0.8);
+  if (dayN() < 2 || Math.random() > 0.85) return;
+  const i = left.length && Math.random() < 0.6 ? pick(left) : -1, [cx, cz, where] = REL_FINDS[i < 0 ? pick(Object.keys(REL_FINDS)) : i], [x, z] = freeSpot(cx, cz, 0.8); // -1: a small gift instead of a relic
   G.relFind = { d: dayN(), i, x, z }; news(`Dizem que algo brilha ${where}. Quem achar primeiro, leva.`, 'Cidade');
 }
 function updateFind(t) {
   const f = G.relFind, on = !!f && f.d === dayN() && !G.rel[f.i] && inHours(6, 19);
+  if (MUSEUM.g.visible) for (let i = 0; i < MUSEUM.slots.length; i++) if (MUSEUM.slots[i]) MUSEUM.slots[i].rotation.y = t * 0.35 + i;
   findFx.visible = on; if (!on) return;
   findFx.position.set(f.x, 0, f.z); findFx.children[0].rotation.y = t * 1.6; findFx.children[0].position.y = 0.8 + Math.sin(t * 2.2) * 0.12; findFx.children[1].scale.setScalar(0.55 + 0.06 * Math.sin(t * 2.2));
 }
-function takeFind() { const f = G.relFind; if (!f) return; G.relFind = null; G.stats.finds++; grantRelic(f.i, 'Achado na cidade'); }
+function takeFind() {
+  const f = G.relFind; if (!f) return; G.relFind = null; G.stats.finds++;
+  if (f.i >= 0) return grantRelic(f.i, 'Achado na cidade');
+  const [k, n, txt] = pick([['moeda', 6, 'Uma bolsinha esquecida, com algumas moedas.'], ['pao', 2, 'Um vizinho deixou dois pães para a igreja.'], ['azeite', 2, 'Um frasco de azeite, presente de um oleiro.'], ['perg', 1, 'Uma folha de pergaminho em branco, ainda boa.']]);
+  addRes(k, n); toast(`${txt} <span class="dim">+${qty(n, k)} · +1 ✦</span>`, 5500); addComm(1);
+}
 
 /* ---- 3D models: each relic is built from primitives, with engraved canvas textures ---- */
 const PI = Math.PI, INK = '#35312a';
@@ -4942,7 +5028,7 @@ function cropShot(src) { // trims the empty margin so every puzzle piece shows p
   return { url: o.toDataURL(), ar: o.width / o.height };
 }
 function rvMount(box, i, pop = false) {
-  rvInit(); RV.box = box; box.append(RV.r.domElement);
+  rvInit(); galStop(); RV.box = box; box.append(RV.r.domElement);
   const m = relModel(i), fl = m.getObjectByName('flame'); if (fl) fl.visible = G.rel[i] === 2;
   RV.pivot.clear(); RV.pivot.add(m); RV.pop = pop ? 0 : 1; RV.w = 0; RV.zoom = 1; RV.pitch = 0.15; if (pop) RV.yaw = -0.5;
   if (!RV.on) { RV.on = true; RV.last = performance.now(); requestAnimationFrame(rvLoop); }
@@ -4967,6 +5053,37 @@ function rvLoop(now) {
   requestAnimationFrame(rvLoop);
 }
 
+/* ---- reading aloud and sharing ---- */
+function speak(text, btn) { // the browser's own voice; a second tap stops it
+  const sy = window.speechSynthesis; if (!sy) return toast('Este navegador não lê em voz alta.');
+  if (sy.speaking) { sy.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ' ')); u.lang = 'pt-BR'; u.rate = 0.95;
+  const v = sy.getVoices().find(v => v.lang === 'pt-BR') || sy.getVoices().find(v => v.lang.startsWith('pt')); if (v) u.voice = v;
+  const label = btn.textContent; btn.textContent = '■ Parar'; u.onend = u.onerror = () => { if (btn.isConnected) btn.textContent = label; audio.focus(); };
+  audio.focus(0.15, 0.3); sy.speak(u);
+}
+function shareRelic(i, btn) { // a picture card with the 3D still, the memory and its reference
+  const R = RELICS[i], c = document.createElement('canvas'), W = c.width = 1080, H = c.height = 1350, x = c.getContext('2d'), im = new Image();
+  const wrap = (text, px, y, maxW, lh) => { let line = ''; for (const w of text.split(' ')) { if (x.measureText(line + w).width > maxW && line) { x.fillText(line.trim(), px, y); y += lh; line = ''; } line += w + ' '; } x.fillText(line.trim(), px, y); return y + lh; };
+  im.onload = () => {
+    const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#264042'); g.addColorStop(1, '#111f21'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#c9a86a'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56);
+    const rg = x.createRadialGradient(W / 2, 330, 20, W / 2, 330, 330); rg.addColorStop(0, 'rgba(201,168,106,.35)'); rg.addColorStop(1, 'rgba(201,168,106,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, 660);
+    x.drawImage(im, W / 2 - 260, 70, 520, 520);
+    x.textAlign = 'center'; x.fillStyle = '#c9a86a'; x.font = '700 26px Georgia,serif'; x.fillText(`${RARITY[R.r].toUpperCase()}  ·  ${R.e.toUpperCase()}`, W / 2, 650);
+    x.fillStyle = '#f6ebd0'; x.font = '700 64px Georgia,serif'; let y = wrap(R.n, W / 2, 735, W - 160, 72);
+    x.fillStyle = '#f7eedb'; x.font = '34px Georgia,serif'; y = wrap(R.m, W / 2, y + 22, W - 180, 48);
+    x.fillStyle = '#c9a86a'; x.font = '700 26px Georgia,serif'; x.fillText(R.ref, W / 2, Math.min(y + 24, H - 110));
+    x.fillStyle = 'rgba(247,238,219,.6)'; x.font = '24px Georgia,serif'; x.fillText('A Luz de Antioquia · objeto de reconstituição ficcional', W / 2, H - 64);
+    c.toBlob(async b => {
+      const f = new File([b], `reliquia-${String(i + 1).padStart(2, '0')}.png`, { type: 'image/png' });
+      try { if (navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f], title: R.n }); } catch (e) { if (e.name === 'AbortError') return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); btn.textContent = '✓ Imagem salva';
+    }, 'image/png');
+  };
+  im.src = relThumb(i, 640, RV.big || (RV.big = {}));
+}
+
 /* ---- the Relics book: gallery on the left, 3D viewer and reading on the right ---- */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 let rqSel = 0, rqTab = 'col', rqPz = false;
@@ -4989,17 +5106,19 @@ function renderRelics(el) {
   const PZ = REL_PZ[rqSel + 1], pzOpen = PZ && !G.relPz.includes(rqSel);
   const info = !st ? `${head}<h3>Ainda não encontrada</h3><div class="rq-lock">${relHint(rqSel)}</div>`
     : rqPz && PZ ? `${head}<div class="pz"><h3>${R.n}</h3><p class="pz-q">${PZ[1]}</p><div class="pz-body"></div><p class="pz-msg"></p><button class="ghost back">Voltar à leitura</button></div>`
-    : `${head}<h3>${R.n}</h3><p class="rq-era">${R.e}</p><div class="rq-sec">Vestígio · o objeto</div><p>${R.o}</p><div class="rq-sec">Memória · a história</div>${st === 2 ? `<p>${R.m}</p><div class="rq-tags">${tags}</div><div class="rq-figs">${relFig(rqSel + 1)}</div>`
+    : `${head}<h3>${R.n}</h3><p class="rq-era">${R.e}</p><div class="rq-sec">Vestígio · o objeto</div><p>${R.o}</p><div class="rq-sec">Memória · a história</div>${st === 2 ? `<p>${R.m}</p><div class="rq-acts"><button class="ghost say">🔊 Ouvir</button><button class="ghost share">↗ Compartilhar</button></div><div class="rq-tags">${tags}</div><div class="rq-figs">${relFig(rqSel + 1)}</div>`
       : `<div class="rq-lock">A história deste objeto ainda não foi contada. A cada ágape, um irmão conta a memória de uma relíquia.${G.relTell === rqSel ? '<br><b>Esta será a história do próximo ágape.</b>' : '<br><button class="pill tell">Contar esta no próximo ágape</button>'}${pzOpen ? '<br>Ou descubra agora, por conta própria:<br><button class="pill exam">Examinar de perto</button>' : ''}</div>`}${st === 2 && pzOpen ? '<div class="rq-exam"><button class="ghost exam">Examinar de perto · +3 ✦</button></div>' : ''}${mine}`;
   el.innerHTML = `<button class="x" aria-label="Fechar">✕</button>
     <div class="rq-side"><p class="eyebrow">Ecos de Antioquia</p><h2>Relíquias</h2><div class="rq-prog"><b>${relCount()}</b> de ${RELICS.length} vestígios · <b>${relMems()}</b> memórias · <b>${G.relConn.length}</b> de ${REL_CONN.length} conexões</div>
-      <div class="rq-tabs"><button data-t="col" class="${rqTab === 'col' ? 'on' : ''}">Coleções</button><button data-t="con" class="${rqTab === 'con' ? 'on' : ''}">Conexões</button></div>
-      <div class="rq-list">${rqTab === 'col' ? cols : cons}</div></div>
+      <div class="rq-tabs"><button data-t="col" class="${rqTab === 'col' ? 'on' : ''}">Coleções</button><button data-t="con" class="${rqTab === 'con' ? 'on' : ''}">Conexões</button><button data-t="tl" class="${rqTab === 'tl' ? 'on' : ''}">Linha do tempo</button></div>
+      <div class="rq-list">${rqTab === 'col' ? cols : rqTab === 'con' ? cons : TIMELINE.map(([d, t, ids]) => `<div class="rq-tl"><b>${d}</b><p>${t}</p><div class="rq-grid">${ids.map(n => thumb(n - 1)).join('')}</div></div>`).join('') + '<p class="rq-note">Datas aproximadas; variam conforme a reconstrução histórica.</p>'}</div></div>
     <div class="rq-main r${R.r}"><div class="rvbox ${st ? '' : 'off'}"><span class="drag">arraste para girar · role para aproximar</span></div><div class="rq-info">${info}</div></div>`;
   el.querySelector('.x').onclick = closeModal; el.querySelector('.rq-list').scrollTop = top;
   el.querySelectorAll('.rq-it').forEach(b => { b.onclick = () => { rqSel = +b.dataset.i; audio.sfx('click'); renderRelics(el); }; });
   el.querySelectorAll('.rq-tabs button').forEach(b => { b.onclick = () => { rqTab = b.dataset.t; renderRelics(el); }; });
   const tell = el.querySelector('.tell'); if (tell) tell.onclick = () => { G.relTell = rqSel; audio.sfx('chime'); renderRelics(el); };
+  const sayB = el.querySelector('.say'); if (sayB) sayB.onclick = () => speak(`${R.n}. ${R.o} ${R.m}`, sayB);
+  const shB = el.querySelector('.share'); if (shB) shB.onclick = () => shareRelic(rqSel, shB);
   el.querySelectorAll('.exam').forEach(b => { b.onclick = () => { rqPz = true; audio.sfx('click'); renderRelics(el); }; });
   const back = el.querySelector('.back'); if (back) back.onclick = () => { rqPz = false; RV.goal = null; renderRelics(el); };
   RV.queue = RELICS.map((r, i) => i).filter(i => !RV.thumbs[i]);
@@ -5081,6 +5200,92 @@ function pzStart(el, i, [kind, , data]) {
 }
 $('#relBtn').onclick = () => openRelics();
 
+/* ---- the museum: collected relics on show beside the house of the church ---- */
+// The city scene has no reflection map, so metal would render black; only the museum's own material copies get one.
+const MUSEUM = { g: new THREE.Group(), slots: [], n: -1, mats: new Map(), env: null };
+{
+  const mx = -15.3, mz = 0.75; /* the lawn between the church gate and the colonnaded street */ MUSEUM.g.position.set(mx, 0, mz); MUSEUM.g.visible = false; scene.add(MUSEUM.g); occupy(mx, mz - 0.6, 6, 3);
+  for (let k = 0; k < 4; k++) box(5.4, 0.3 + 0.3 * k, 0.42, k % 2 ? M.stoneDark : M.stone, 0, (0.3 + 0.3 * k) / 2, -0.42 * k, MUSEUM.g);
+  for (const px of [-2.85, 2.85]) { cyl(0.16, 0.18, 1.7, M.stone, px, 0.85, -0.63, MUSEUM.g, 10); box(0.5, 0.12, 0.5, M.stone, px, 1.76, -0.63, MUSEUM.g); box(0.22, 0.26, 0.22, M.lamp, px, 1.95, -0.63, MUSEUM.g, false); }
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(6, 2.2, 2.4), hitMat); hit.position.set(0, 1.1, -0.6); MUSEUM.g.add(hit);
+  MUSEUM.g.userData.pick = { type: 'museum', ref: { name: 'Estante das relíquias', role: 'Clique para entrar no museu' } };
+}
+let museumView = null;
+function enterMuseum() { // the camera dives into the stand, the screen fades, and the museum opens as its own room
+  if (museumView || modalOpen) return; closePop(); if (tour) stopTour(); museumView = camState(); audio.sfx('page');
+  const p = MUSEUM.g.position, f = $('#mfade'); focus = { x: p.x, z: p.z - 0.5, dist: 9, polar: 1.22, az: 0, speed: 3.4 };
+  setTimeout(() => f.classList.add('on'), 600);
+  setTimeout(() => { openMuseum(); f.classList.remove('on'); }, 1200);
+}
+function openMuseum() {
+  const el = openModal(`<div class="card museum" role="dialog" aria-label="Museu da igreja"><button class="x" aria-label="Fechar">✕</button><div class="mu-h"><p class="eyebrow">Casa da igreja · Antioquia</p><h2>Museu da igreja</h2><p class="hint">${relCount()} de ${RELICS.length} relíquias expostas. Toque numa peça para ler a sua história${innerWidth < 760 ? '; arraste para percorrer as prateleiras' : ''}.</p></div><div class="rvbox mu-box"><span class="mu-cap"></span></div></div>`,
+    () => { galStop(); const v = museumView; museumView = null; if (v) focus = { x: v[0], z: v[1], dist: v[2], polar: v[3], az: v[4], speed: 2.4 }; }, true);
+  galStart(el.querySelector('.mu-box'), el.querySelector('.mu-cap'));
+}
+function galStart(box, cap) { // every relic on one wall, drawn by the relic viewer's renderer
+  rvInit(); RV.on = false; RV.box = null;
+  if (!RV.gal) {
+    const M = relMats(); RV.gal = new THREE.Group(); RV.scene.add(RV.gal); RV.gcam = new THREE.PerspectiveCamera(30, 1, 0.1, 200); RV.gslots = [];
+    for (let i = 0; i < RELICS.length; i++) {
+      const sl = new THREE.Group(); RV.gal.add(sl); RV.gslots.push(sl);
+      const sh = new THREE.Mesh(RG.box(1.36, 0.09, 0.8), M.woodD); sh.position.y = -0.76; sl.add(sh);
+      const pd = new THREE.Mesh(RG.cyl(0.3, 0.36, 0.12, 20), M.stone); pd.position.y = -0.66; sl.add(pd);
+      sl.userData.ghost = new THREE.Mesh(RG.sph(0.16, 10, 8), M.soot); sl.userData.ghost.position.y = -0.4; sl.add(sl.userData.ghost);
+    }
+    const c = RV.r.domElement; let moved = 0, last = null;
+    c.addEventListener('pointerdown', e => { moved = 0; last = [e.clientX, e.clientY]; });
+    c.addEventListener('pointermove', e => { if (!RV.gon) return; RV.gptr = [e.offsetX, e.offsetY]; if (last && e.buttons) { moved += Math.abs(e.clientY - last[1]) + Math.abs(e.clientX - last[0]); RV.gy += (e.clientY - last[1]) * RV.gk; last = [e.clientX, e.clientY]; } });
+    c.addEventListener('pointerleave', () => { RV.gptr = null; });
+    c.addEventListener('click', e => { if (!RV.gon || moved > 8) return; RV.gptr = [e.offsetX, e.offsetY]; const i = galPick(); if (i >= 0) { audio.sfx('click'); openRelics(i); } });
+  }
+  RV.gslots.forEach((sl, i) => { // put on show what has been collected since the last visit
+    if (G.rel[i] && !sl.userData.m) { const m = relModel(i).clone(true); m.traverse(o => { o.visible = true; }); sl.add(m); sl.userData.m = m; }
+    if (sl.userData.m) sl.userData.m.visible = !!G.rel[i]; sl.userData.ghost.visible = !G.rel[i];
+  });
+  RV.pivot.visible = false; RV.gal.visible = true; box.append(RV.r.domElement);
+  Object.assign(RV, { gbox: box, gcap: cap, gt: 0, gy: 0, gk: 0.01, gw: 0, gptr: null, ghot: -1, gon: true, last: performance.now() });
+  requestAnimationFrame(galLoop);
+}
+function galStop() { RV.gon = false; if (RV.gal) RV.gal.visible = false; if (RV.pivot) RV.pivot.visible = true; }
+function galPick() { // the collected relic nearest to the pointer
+  if (!RV.gptr) return -1; let best = -1, bd = 70;
+  RV.gslots.forEach((sl, i) => { if (!G.rel[i]) return; _v3.copy(sl.position).project(RV.gcam); const d = Math.hypot((_v3.x + 1) / 2 * RV.gw - RV.gptr[0], (1 - _v3.y) / 2 * RV.gh - RV.gptr[1]); if (d < bd) { bd = d; best = i; } });
+  return best;
+}
+function galLoop(now) {
+  if (!RV.gon) return;
+  const dt = Math.min(0.05, (now - RV.last) / 1000); RV.last = now;
+  const w = RV.gbox.clientWidth, h = RV.gbox.clientHeight;
+  if (w && h) {
+    if (w !== RV.gw || h !== RV.gh) { RV.gw = w; RV.gh = h; RV.w = 0; RV.r.setPixelRatio(Math.min(devicePixelRatio, 2)); RV.r.setSize(w, h, false); RV.gcam.aspect = w / h; RV.gcam.updateProjectionMatrix(); }
+    const asp = w / h, cols = asp < 0.9 ? 4 : asp < 1.5 ? 8 : 10, rows = Math.ceil(RELICS.length / cols), SX = 1.5, SY = 1.75, T = Math.tan(Math.PI / 12);
+    const fitW = (cols * SX / 2 + 0.3) / (T * asp), fitH = (rows * SY / 2 + 0.4) / T, d = asp < 0.9 ? fitW : Math.max(fitW, fitH), maxY = Math.max(0, rows * SY / 2 + 0.4 - d * T);
+    RV.gk = 2 * d * T / h; RV.gy = clamp(RV.gy, -maxY, maxY); if (RV.gt === 0) RV.gy = maxY; // phones start on the top shelf and drag down
+    RV.gt += dt; const e = 1 - Math.pow(1 - Math.min(1, RV.gt / 1.3), 3); // walking in: the wall comes closer
+    RV.gcam.position.set(0, RV.gy - 1.2 * (1 - e), d * (1 + 1.1 * (1 - e))); RV.gcam.lookAt(0, RV.gy, 0);
+    const hot = RV.ghot = galPick(); RV.gcap.textContent = hot >= 0 ? RELICS[hot].n : '';
+    RV.gslots.forEach((sl, i) => {
+      sl.position.set((i % cols - (cols - 1) / 2) * SX, ((rows - 1) / 2 - Math.floor(i / cols)) * SY + 0.25, 0);
+      const m = sl.userData.m; if (!m) return; const k = i === hot ? 0.7 : 0.54; m.scale.setScalar(m.scale.x + (k - m.scale.x) * Math.min(1, dt * 10)); m.rotation.y = now / 2400 + i * 0.7;
+    });
+    RV.r.render(RV.scene, RV.gcam);
+  }
+  requestAnimationFrame(galLoop);
+}
+function museumSync() {
+  const on = G.church >= 2 && relCount() > 0; MUSEUM.g.visible = on; HOT.find(h => h.id === 'museum').g.visible = on; if (!on) return;
+  const day = 0.15 + 0.55 * (1 - lampOn); for (const m of MUSEUM.mats.values()) m.envMapIntensity = day;
+  if (MUSEUM.n === relCount()) return; MUSEUM.n = relCount();
+  if (!MUSEUM.env) { const pm = new THREE.PMREMGenerator(renderer); MUSEUM.env = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
+  const own = mt => { if (!mt.isMeshStandardMaterial) return mt; let c = MUSEUM.mats.get(mt); if (!c) { c = mt.clone(); c.envMap = MUSEUM.env; c.envMapIntensity = day; MUSEUM.mats.set(mt, c); } return c; };
+  for (const i of relIds()) {
+    if (MUSEUM.slots[i] || !RELICS[i]) continue;
+    const m = relModel(i).clone(true), row = Math.floor(i / 10), col = i % 10;
+    m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.material = own(o.material); o.visible = true; } });
+    m.scale.setScalar(0.2); m.position.set(-2.25 + col * 0.5, 0.3 + 0.3 * row + 0.27, -0.42 * row); MUSEUM.g.add(m); MUSEUM.slots[i] = m;
+  }
+}
+
 /* ========================= boot ========================= */
 function start(data) {
   G = makeState(data?.save || load());
@@ -5088,7 +5293,7 @@ function start(data) {
   for (const p of PEOPLE) new NPC(p[0], p[1], p[2], p[3], p[4], p[5], false, pick(Object.keys(NODES).filter(k => k[0] !== 'P')));
   for (let i = 0; i < Math.min(G.joined, JOINERS.length); i++) addJoiner(i, true);
   for (const v of VISITORS) if (G.visits[v.id] === 'here') spawnVisitor(v);
-  G.converts.forEach(addConvert); G.curious.forEach(c => spawnCurious(c)); setAway(G.chap === 3);
+  G.converts.forEach(addConvert); G.curious.forEach(c => spawnCurious(c)); setAway(G.chap === 3 || G.chap === 6);
   G.loom.forEach(c => addLoomRow(c, false));
   for (const [i, k, w] of G.built) placeBuild(i, k, true, w);
   for (let i = 0; i < Math.min(G.lanterns, 40); i++) spawnLantern(i);
@@ -5106,6 +5311,6 @@ addEventListener('pagehide', save);
 const hot = window.claude?.hot;
 try { hot?.snapshot?.(() => (resetting ? {} : { save: serial() })); } catch (e) {}
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
-if (new URLSearchParams(location.search).has('debug')) window.__antioquia = { get G() { return G; }, grantRelic, openRelics, tellRelics, REL_PZ, rvLoop, rollFind, RELICS, RV, relThumb, NEWS, crier, nextNews, tut: i => { G.tut = i; showTut(); }, event: id => { G.ev = { id, d: dayN(), done: [] }; }, setHour: h => { G.time = dayN() * 24 + h; }, npcs, toggleBuild, audio, plots, build: (i, k) => { pay(BUILDS[k].cost); placeBuild(i, k); }, look: (x, z, d = 24) => { const off = camera.position.clone().sub(controls.target).setLength(d); controls.target.set(x, 0, z); camera.position.copy(controls.target).add(off); }, play: (id, i = 0) => HOT.find(h => h.id === id).actions()[i].run(), sim: (sec, fps = 30) => { for (let i = 0; i < sec * fps; i++) { simT += 1 / fps; step(1 / fps, simT); } } };
+if (new URLSearchParams(location.search).has('debug')) window.__antioquia = { get G() { return G; }, MUSEUM, grantRelic, openRelics, tellRelics, enterMuseum, galLoop, REL_PZ, rvLoop, rollFind, RELICS, RV, relThumb, NEWS, crier, nextNews, tut: i => { G.tut = i; showTut(); }, event: id => { G.ev = { id, d: dayN(), done: [] }; }, setHour: h => { G.time = dayN() * 24 + h; }, npcs, toggleBuild, audio, plots, build: (i, k) => { pay(BUILDS[k].cost); placeBuild(i, k); }, look: (x, z, d = 24) => { const off = camera.position.clone().sub(controls.target).setLength(d); controls.target.set(x, 0, z); camera.position.copy(controls.target).add(off); }, play: (id, i = 0) => HOT.find(h => h.id === id).actions()[i].run(), sim: (sec, fps = 30) => { for (let i = 0; i < sec * fps; i++) { simT += 1 / fps; step(1 / fps, simT); } } };
 let simT = 0;
 </script>
