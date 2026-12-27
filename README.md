@@ -5,7 +5,10 @@ Cozy game 3D sobre a igreja de Antioquia da Síria, a cidade de Atos 11 onde os 
 **Jogar:** https://criativelucas.github.io/luzes-de-antioquia/
 
 - Menu inicial, introdução em 6 cenas (os primeiros discípulos desembarcam no Orontes e chegam à casa de Cloé) e tutorial guiado com setas
-- Painel Atividades com todos os mini-games, horários e onde ganhar moedas, mais 3 missões diárias com recompensa
+- Diário único em forma de caderno (Hoje, Lugares, Pessoas, Cartas, Relíquias, Selos) e um bilhete na tela com o próximo passo
+- 9 lugares com 4 metas cada, medalhão e relíquia ao completar
+- Estante de rolos: 22 pessoas com pedidos próprios e 22 rolos das Escrituras que a igreja já tinha para indicar
+- Feira do cais com ofertas que mudam todo dia e 12 enfeites para colocar onde quiser na cidade
 - História em 5 capítulos (Atos 11–15) com a despedida de Barnabé e Saulo no cais, cartas da viagem, volta e epílogo
 - Relíquias: 40 objetos em 9 coleções, modelados em 3D para girar e ler. Chegam com a história e as cartas da viagem, nos embrulhos do mascate do cais (moedas, sem repetidas) e em achados que brilham pela cidade. A cada ágape um irmão conta a memória de uma relíquia; memórias relacionadas revelam conexões. Cada memória indica se vem do relato bíblico, do contexto histórico ou se é reconstituição ficcional
 - Livro 2: a separação de Paulo e Barnabé, a segunda viagem com Silas e Timóteo, cartas de Listra, Trôade, Filipos e Corinto
@@ -22,7 +25,8 @@ Cozy game 3D sobre a igreja de Antioquia da Síria, a cidade de Atos 11 onde os 
 - Evangelismo: converse com quem passa no cais (mercador, ancião, soldado, filósofo, viúva, escravo). Quem se interessa vira curioso; depois de 2 ágapes, pede o batismo e entra para a igreja
 - Eventos da cidade: caravana de Palmira com camelos, legião romana em marcha, cortejo de casamento com dança e incêndio com mini-game de corrente de baldes
 - Personagens em estilo presépio: corpo arredondado, túnica com manto aberto, faixa amarrada, cabelo, barba, tiara e véu
-- Interface com painéis verde-petróleo, moldura dourada, divisórias com losango e retratos emoldurados
+- Interface ilustrada: caderno de couro, placas de madeira, faixa de tecido, medalhões de mosaico, 48 ícones, 24 retratos e 9 vinhetas em aquarela (pasta `art/`, imagens geradas no Google Flow)
+- Acabamento de pintura na cidade: filtro de pinceladas, traço de nanquim e cores de aquarela nas qualidades média e alta
 - Arraste para girar a cidade inteira; rio com reflexo, refração, leito e cardumes de peixes
 - Mini-games encenados na própria cidade: pesca de boia no píer, forno, colheita de azeitonas com cesto, tear, copista, carga do barco, lamparinas da rua e hinos no pátio
 - Qualidade gráfica alta, média ou leve, com escolha automática pelo aparelho e ajuste se o jogo ficar lento

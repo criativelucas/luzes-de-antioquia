@@ -1,7 +1,8 @@
 // Offline support: the page itself is fetched fresh when online; everything else
 // (three.js from the CDN, fonts, photographs) is served from the cache once seen.
-const CACHE = 'antioquia-v1';
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'logo.webp', 'icon-192.png'])).then(() => self.skipWaiting())); });
+const CACHE = 'antioquia-v2'; // bump when a file in art/ changes
+const ART = ['banner', 'book', 'card', 'cardy', 'close', 'cloth', 'deco', 'faces', 'icons', 'linen', 'medal', 'mosaic', 'note', 'paper', 'places', 'ribbon', 'slot', 'tab', 'wood'].map(n => `art/${n}.webp`);
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'logo.webp', 'icon-192.png', ...ART])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET' || !req.url.startsWith('http')) return;

@@ -15,7 +15,7 @@
 <title>A Luz de Antioquia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Alegreya+Sans:wght@500;700;800&family=Playpen+Sans:wght@500;600&family=Vollkorn+SC:wght@700&display=swap">
 <style>
 /* Layout: full-bleed 3D diorama of Antioch; HUD floats in the corners like a game screen; the Cartas book opens as parchment */
 :root{
@@ -282,7 +282,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 #modal{background:rgba(5,12,14,.55)}
 .card.letter{box-shadow:inset 0 0 0 3px rgba(90,60,30,.12),inset 0 0 0 4px rgba(154,106,42,.4),0 24px 70px rgba(0,0,0,.5)}
 .book{border:1px solid var(--gold);box-shadow:inset 0 0 0 3px rgba(90,60,30,.12),inset 0 0 0 4px rgba(154,106,42,.4),0 24px 70px rgba(0,0,0,.55)}
-.card h2,.pop-h,#snd .snd-h{color:#f6ebd0}
+.card h2,.pop-h,#snd .snd-h{color:var(--title)}
 .card.letter h2{color:#5a3a1c}
 .card h2::after{content:"";display:block;width:min(240px,80%);height:10px;margin:9px auto 0;background:var(--divider)}
 .pop-h::after{content:"";display:block;height:10px;margin-top:7px;background:var(--divider)}
@@ -336,7 +336,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 .acts .grp small{font:600 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-dim)}
 .arow{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;background:rgba(44,80,84,.32);border:1px solid rgba(201,168,106,.2);border-left:3px solid var(--gc);margin-bottom:6px}
 .arow .ai{font-size:20px;text-align:center}
-.arow b{display:block;font:700 16px/1.2 var(--serif);color:#f6ebd0}
+.arow b{display:block;font:700 16px/1.2 var(--serif);color:var(--title)}
 .arow small{color:var(--ink-dim);font-size:12px}
 .arow .gv{font-size:12px;font-weight:800;color:var(--gc);white-space:nowrap}
 .arow .go2{padding:6px 12px;border-radius:4px;border:1px solid var(--gold);color:var(--gold-hi);font-weight:800;font-size:13px}
@@ -351,7 +351,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 .mbonus{margin:4px 0 0;font-size:12.5px;color:var(--ink-dim)}
 .chap{padding:12px 14px;border-radius:4px;background:linear-gradient(90deg,rgba(208,120,79,.25),rgba(208,120,79,.06));border:1px solid rgba(240,162,124,.45);border-left:3px solid var(--terra)}
 .chap small{display:block;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--terra-hi)}
-.chap b{display:block;font:700 20px/1.2 var(--serif);color:#f6ebd0;margin:2px 0}
+.chap b{display:block;font:700 20px/1.2 var(--serif);color:var(--title);margin:2px 0}
 .chap span{display:block;font-size:13px}
 .chap em{display:block;margin-top:4px;font-style:normal;font-weight:800;font-size:12.5px;color:var(--terra-hi)}
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
@@ -383,7 +383,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 @media (max-width:640px){#res{gap:14px;padding:5px 14px}}
 #menu{position:fixed;inset:0;z-index:15;display:flex;align-items:center;padding:24px calc(24px + env(safe-area-inset-right,0px)) 24px calc(min(7vw,90px) + env(safe-area-inset-left,0px));background:linear-gradient(90deg,rgba(6,14,16,.8),rgba(6,14,16,.35) 45%,transparent 72%)}
 #menu .mcard{position:relative;width:min(410px,100%);padding:30px 30px 22px;text-align:left}
-#menu h1{font:800 52px/1 var(--serif);margin:6px 0 0;color:#f6ebd0;text-shadow:0 0 30px rgba(242,196,107,.35)}
+#menu h1{font:800 52px/1 var(--serif);margin:6px 0 0;color:var(--title);text-shadow:0 0 30px rgba(242,196,107,.35)}
 #menu h1::after{content:"";display:block;height:10px;margin:14px 0 12px;background:var(--divider)}
 #menu .sub{font:italic 600 18px/1.4 var(--serif);color:var(--ink-dim);margin:0 0 18px}
 .macts{display:flex;flex-direction:column;gap:9px}
@@ -412,7 +412,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 #tut{position:absolute;top:calc(150px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));width:290px;padding:14px 16px 12px}
 #tut .eyebrow{margin:0 0 5px;display:flex;justify-content:space-between;align-items:center}
 #tut .tsk{font:600 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-dim);text-decoration:underline}
-#tut b{display:block;font:700 20px/1.15 var(--serif);color:#f6ebd0}
+#tut b{display:block;font:700 20px/1.15 var(--serif);color:var(--title)}
 #tut p{margin:6px 0 2px;font-size:13.5px;line-height:1.45}
 #tut.ok b::before{content:"✓ ";color:var(--ok)}
 #tutArrow{position:fixed;z-index:6;pointer-events:none;width:34px;height:40px;margin:-48px 0 0 -17px;animation:tbob 1s ease-in-out infinite;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
@@ -461,7 +461,7 @@ body.menu #hud,body.menu #pop,body.menu #tip,body.menu #toasts,body.cine #hud,bo
 #labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .plab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 6px;border-radius:99px;background:rgba(17,31,33,.78);border:1px solid rgba(201,168,106,.35);color:var(--ink-dim);font:800 12px var(--sans);white-space:nowrap;pointer-events:auto;will-change:transform;transition:background .15s,color .15s}
 .plab i{font-style:normal;font-size:13px;filter:grayscale(.7)}
-.plab.live{color:#f6ebd0;border-color:var(--gold);background:rgba(24,46,48,.92);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.plab.live{color:var(--title);border-color:var(--gold);background:rgba(24,46,48,.92);box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .plab.live i{filter:none}
 .plab:hover{background:var(--cream);color:var(--cream-ink)}
 @media (max-width:640px){.plab{font-size:11px;padding:2px 7px 2px 5px}.plab:not(.live) span{display:none}}
@@ -481,7 +481,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .card.museum{--acc:var(--gold);display:flex;flex-direction:column;width:min(1240px,calc(100vw - 32px));height:calc(100vh - 40px);text-align:left;padding:20px 22px;overflow:hidden}
 .museum .mu-h h2{margin-bottom:6px}.museum .mu-h h2::after{margin-left:0}.museum .mu-h .hint{margin-bottom:10px;text-align:left}
 .museum .mu-box{flex:1;min-height:0;cursor:pointer;background:radial-gradient(ellipse at 50% 30%,rgba(201,168,106,.2),transparent 65%),linear-gradient(180deg,#16292b,#0c1719)}
-.mu-cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:99px;background:rgba(17,31,33,.9);border:1px solid var(--gold);font:700 15px var(--serif);color:#f6ebd0;white-space:nowrap;pointer-events:none}
+.mu-cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:99px;background:rgba(17,31,33,.9);border:1px solid var(--gold);font:700 15px var(--serif);color:var(--title);white-space:nowrap;pointer-events:none}
 .mu-cap:empty{display:none}
 /* relic puzzles */
 .pz h3{margin-bottom:6px}
@@ -529,7 +529,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .rq-it .mem{right:4px;bottom:1px;font-size:11px;color:var(--gold-hi)}
 .rq-con{padding:11px 12px;margin-top:10px;border-radius:4px;background:rgba(44,80,84,.32);border:1px solid rgba(201,168,106,.2);border-left:3px solid #5c6b68}
 .rq-con.open{border-left-color:var(--gold)}
-.rq-con>b{display:block;font:700 17px/1.2 var(--serif);color:#f6ebd0;margin-bottom:8px}
+.rq-con>b{display:block;font:700 17px/1.2 var(--serif);color:var(--title);margin-bottom:8px}
 .rq-con .rq-grid{grid-template-columns:repeat(5,1fr);margin-bottom:8px}
 .rq-con p{margin:0;font:500 15.5px/1.45 var(--serif)}
 .rq-con small{color:var(--ink-dim);font-size:12px}
@@ -541,7 +541,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 .rvbox .drag{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:11.5px;color:var(--ink-dim);pointer-events:none}
 .rq-info{padding:14px 2px 4px}
 .rq-chip{display:inline-block;padding:2px 9px;border-radius:99px;font:800 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rc);color:var(--rc);margin-right:8px;vertical-align:1px}
-.rq-info h3{font:700 29px/1.1 var(--serif);color:#f6ebd0;margin:9px 0 2px;text-wrap:balance}
+.rq-info h3{font:700 29px/1.1 var(--serif);color:var(--title);margin:9px 0 2px;text-wrap:balance}
 .rq-info .dim{font-size:12.5px}
 .rq-era{font:700 13px var(--sans)!important;color:var(--gold-hi);margin:0 0 4px!important}
 .rq-sec{font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:15px 0 4px}
@@ -576,6 +576,348 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
   .rq-info h3{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+/* ===== painted theme: every surface below is a cut-out from the art/ folder (leather notebook, torn paper, linen, wood, woven cloth) ===== */
+:root{--cap:"Vollkorn SC","Alegreya SC",Georgia,serif;--hand:"Playpen Sans","Segoe Print",cursive;--sans:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif;--title:#43291a;
+--ink:#3a2a1f;--ink-dim:#735c48;--lamp:#a94f2c;--lamp-hi:#7c3a1c;--gold:#8a5a22;--gold-hi:#6d4418;--line:rgba(92,64,40,.34);--ok:#55752f;--bad:#a93a26;
+--terra:#b65a39;--terra-hi:#94401f;--olive:#6f8237;--teal:#2f5f69;--teal-hi:#4a8a93;--cream:#f8efdb;--cream-ink:#3a2a1f;
+--panel:#f8efdb;--glass:#f8efdb;--glass-hi:#f8efdb;--corners:linear-gradient(transparent,transparent);--divider:linear-gradient(transparent,transparent);
+--w:min(1130px,calc((100vh - 10px)*1.331),calc(100vw - 170px))}
+html,body{font:500 17px/1.4 var(--sans)}
+#cine,#photoExit,#loading,#mfade,.museum .mu-box{--ink:#f7eedb;--ink-dim:rgba(247,238,219,.75);--lamp-hi:#ffdf9e;--gold:#d8b878;--gold-hi:#ead096;--title:#f6ebd0;--line:rgba(201,168,106,.4)}
+.ic{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.38em;background:url(art/icons.webp) calc(var(--x)*100%/7) calc(var(--y)*100%/5)/800% 600% no-repeat;font-style:normal;flex:none}
+.face{display:block;background:url(art/faces.webp) calc(var(--x)*100%/5) calc(var(--y)*100%/3)/600% 400% no-repeat;flex:none}
+.face.mir{transform:scaleX(-1)}
+.dec{display:block;background:url(art/deco.webp) calc(var(--x)*100%/3) calc(var(--y)*100%/2)/400% 300% no-repeat;flex:none}
+.vig{display:block;aspect-ratio:4/3;background:url(art/places.webp) calc(var(--x)*100%/2) calc(var(--y)*100%/2)/300% 300% no-repeat}
+
+/* paper, linen, wood */
+.glass,.card,#modal.mini .card,.toast,#tut,#pop{background:none;border:22px solid transparent;border-image:url(art/card.webp) 36 38 36 38 fill/22px/3px stretch;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;filter:drop-shadow(0 5px 9px rgba(40,24,12,.38))}
+.card{padding:8px 14px 10px}
+.card h2,.pop-h,#snd .snd-h,.rq-info h3,.diary h2,.nb h2,.book.nb .spread h3{font:700 30px/1.08 var(--cap);color:var(--title);letter-spacing:.01em}
+.card h2::after,.pop-h::after,.nb h2::after{display:none}
+.pop-h{font-size:22px}
+.eyebrow,.card .eyebrow,.lbl2{font:600 14px var(--hand);letter-spacing:0;text-transform:none;color:var(--terra-hi)}
+.hint,.card .hint{font-size:16.5px;color:var(--ink-dim)}
+#modal{background:rgba(38,28,20,.5);backdrop-filter:blur(5px) saturate(.9);-webkit-backdrop-filter:blur(5px) saturate(.9)}
+#modal.mini{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.x,.book.nb .x{width:42px;height:42px;top:-4px;right:-6px;background:url(art/close.webp) center/100% 100% no-repeat;color:transparent;border-radius:0;box-shadow:none;z-index:6;filter:drop-shadow(0 3px 4px rgba(40,24,12,.4));transition:transform .15s}
+.x:hover,.book.nb .x:hover{background:url(art/close.webp) center/100% 100% no-repeat;transform:rotate(-6deg) scale(1.07)}
+.act,.pz-b{background:none;border:11px solid transparent;border-image:url(art/card.webp) 34 36 fill/11px stretch;border-radius:0;box-shadow:none;padding:2px 6px;filter:drop-shadow(0 2px 2px rgba(60,38,18,.28));transition:transform .12s}
+.act:hover:not(:disabled),.pz-b:hover:not(:disabled){background:none;color:var(--ink);border-image-source:url(art/cardy.webp);transform:translateY(-1px) rotate(-.3deg)}
+.act{font:600 15px/1.3 var(--hand)}.act b,.pz-b{font:600 16px/1.25 var(--hand)}
+.act small{font:500 15px/1.25 var(--sans)}
+.act:hover:not(:disabled) small{color:var(--ink-dim)}
+.act:disabled{background:none;opacity:.55;filter:none}
+.act.mg,.act.coin{border-left:11px solid transparent}.act.mg b::before,.act.coin b::before{content:none}
+.pz-b.sel,.pz-b.ok{border-image-source:url(art/cardy.webp)}.pz-b.ok{background:none;color:var(--ok)}.pz-b.bad{background:none;color:var(--bad)}
+.pill,.pill.alt{min-height:50px;padding:0 16px;border:14px solid transparent;border-width:13px 18px;border-image:url(art/wood.webp) 52 70 fill/13px 18px stretch;background:none;border-radius:0;box-shadow:none;color:#2b190d;text-shadow:0 1px 0 rgba(255,236,204,.55);font:700 19px/1 var(--cap);filter:drop-shadow(0 4px 5px rgba(40,24,12,.4));transition:transform .13s,filter .13s}
+.pill:hover:not(:disabled),.pill.alt:hover{background:none;transform:translateY(-2px);filter:drop-shadow(0 6px 7px rgba(40,24,12,.45)) brightness(1.07)}
+.pill:disabled{opacity:.55}
+.ghost{border:2px dashed var(--line);border-radius:9px;background:none;color:var(--ink);font:600 14.5px var(--hand)}
+.ghost:hover{border-color:var(--terra);color:var(--terra-hi)}
+.seg button,.rq-tabs button{border:2px dashed transparent;font:600 13.5px var(--hand);color:var(--ink-dim)}
+.seg button.on,.rq-tabs button.on{background:none;border-color:var(--terra);color:var(--terra-hi)}
+.bar,.mbar,.firebar{height:8px;background:rgba(92,64,40,.2);box-shadow:none;border-radius:5px}
+.bar i,.mbar i{background:var(--olive);border-radius:5px}
+.toast{padding:0 8px;font-size:17px;color:var(--ink);text-align:left}
+.toast b{font:600 16px var(--hand)}
+.toast .v{color:var(--lamp-hi);font-size:19px}
+.toast .ic:first-child,.toast b .ic:first-child{width:38px;height:38px;margin:-9px 8px -9px -6px;vertical-align:middle}
+.ref,.toast .ref,.page blockquote cite,.page .lref{font:600 13.5px var(--hand);letter-spacing:0;text-transform:none;color:var(--ink-dim)}
+#tip{background:none;border:10px solid transparent;border-image:url(art/card.webp) 34 36 fill/10px stretch;border-radius:0;padding:0 4px;font:600 14px var(--hand);color:var(--ink)}
+#tip small{font:500 14px var(--sans);color:var(--ink-dim)}
+.arow,.chap,.cal div,.mem,.rq-con{background:none;border:0;color:var(--ink)}
+.savebox{background:#fffaf0;color:var(--ink)}
+.vessel,.oven,.loom{border-radius:12px}
+.chain .hd{background:#ecdcb8;border-color:var(--line)}
+.rq-chip{color:#fff;background:color-mix(in srgb,var(--rc) 58%,#4a321d);border:0;font:600 12.5px var(--hand);letter-spacing:0;text-transform:none}
+.howto{font-size:17px}
+#menu .mcard{border:34px solid transparent;border-image:url(art/card.webp) 40 42 fill/34px/6px stretch;background:none;box-shadow:none;padding:6px 14px;filter:drop-shadow(0 16px 30px rgba(20,10,4,.5))}
+#menu .macts .act{background:none;border:13px solid transparent;border-image:url(art/linen.webp) 46 44 fill/13px stretch;color:var(--ink);padding:3px 8px}
+#menu .macts .act:hover:not(.main){background:none;color:var(--ink)}
+#menu .macts .act.main{border-width:15px 20px;border-image:url(art/wood.webp) 52 70 fill/15px 20px stretch;background:none;color:#2b190d}
+#menu .macts .act b,.macts .act b{font:700 21px/1.1 var(--cap)}
+#menu .macts .act small,#menu .macts .act.main small{color:inherit;opacity:.82;font-size:15.5px}
+#menu .mcard .foot{font-size:14px;margin-top:8px}
+#menu h1::after{display:none}#menu .mcard .sub{margin:8px 0 14px;font-size:19px}.macts{gap:5px}
+
+/* on screen */
+#tl{position:absolute;left:calc(8px + env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));min-width:0;padding:0;border:0;border-image:none;filter:none;display:flex;align-items:center}
+#sunBtn{width:98px;height:98px;margin:0 -26px 0 0;padding:0;z-index:1;filter:drop-shadow(0 4px 5px rgba(40,24,12,.35));transition:transform .2s;position:relative;background:none}
+#sunBtn:hover{transform:rotate(9deg);background:none}
+#sunBtn .ic{width:98px;height:98px;display:block}
+.rbn{min-height:44px;padding:5px 44px 7px 36px;background:url(art/ribbon.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(40,24,12,.35));font:600 17px/1.15 var(--hand);color:var(--ink);white-space:nowrap;display:flex;flex-direction:column;justify-content:center;font-variant-numeric:lining-nums tabular-nums}
+.rbn small{font:500 14.5px/1.1 var(--sans);color:var(--ink-dim)}
+#members,#event{display:none!important}
+#next{position:absolute;left:calc(20px + env(safe-area-inset-left,0px));top:calc(108px + env(safe-area-inset-top,0px));width:186px;height:226px;padding:34px 16px 26px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);background:url(art/note.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 8px rgba(40,24,12,.36));transform:rotate(-2deg);transform-origin:50% 8%;transition:transform .2s;border-radius:0;box-shadow:none}
+#next:hover{transform:rotate(1deg)}
+#next small{display:none}
+#next .ic{width:58px;height:58px;margin:-4px 0 1px}
+#next b{font:600 16.5px/1.18 var(--hand);margin:0 0 3px;text-wrap:balance}
+#next span{font:500 14.5px/1.2 var(--sans);color:var(--ink-dim);text-wrap:balance}
+#next em{margin-top:5px;font:700 16px/1 var(--cap);color:var(--terra-hi)}
+body.playing #next,body.playing #tc,body.playing #bl,body.playing #phaseBtn,body.playing #news,body.playing #tut,body.tuton #next,body.building #next,body.placing #next,body.reading #labels{display:none}
+body.reading #toasts{visibility:hidden}
+#tr{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:2}
+#tr .icon-btn{width:58px;height:58px;background:none;border:0;box-shadow:none;filter:drop-shadow(0 4px 5px rgba(40,24,12,.35));transition:transform .3s}
+#tr .icon-btn:hover,#tr .icon-btn.on{background:none;transform:rotate(30deg)}
+#tr .ic{width:58px;height:58px}
+#tc{left:auto;right:calc(4px + env(safe-area-inset-right,0px));top:calc(78px + env(safe-area-inset-top,0px));transform:none;align-items:flex-end}
+#res{flex-direction:column;gap:6px;padding:0;background:none;border:0;box-shadow:none;text-shadow:none;align-items:flex-end}
+.res{position:relative;gap:0;color:var(--ink);transition:transform .15s}
+.res:hover{color:var(--ink);background:none;transform:translateX(-5px)}
+.res .ic{width:62px;height:62px;margin-right:-19px;z-index:1;filter:drop-shadow(0 3px 4px rgba(40,24,12,.35));position:relative}
+.res b{min-width:90px;height:38px;padding:0 24px 3px 24px;display:grid;place-items:center;background:url(art/ribbon.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(40,24,12,.3));font:600 19px/1 var(--hand);font-variant-numeric:lining-nums tabular-nums}
+.res.bump{animation:none}.res.bump .ic{animation:bump .5s}
+.res .dl{position:absolute;right:104px;top:14px;padding:3px 11px;border-radius:9px 4px 4px 9px;background:var(--ok);color:#fff;font:600 16px/1.2 var(--hand);animation:dl 2.4s ease-out forwards;pointer-events:none}
+.res .dl.neg{background:var(--bad)}
+@keyframes dl{0%{opacity:0;transform:translateX(16px)}12%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-10px)}}
+#r-comm .bar{position:absolute;right:20px;bottom:7px;width:52px;height:5px;margin:0}
+#bl{left:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));flex-direction:row;align-items:center;gap:6px;width:402px;height:92px;padding:0 74px 0 18px;background:url(art/cloth.webp) right center/auto 100% no-repeat;filter:drop-shadow(0 5px 7px rgba(20,14,8,.42))}
+#bl .icon-btn,#bl #actBtn{position:relative;width:94px;height:92px;background:none;border:0;box-shadow:none;border-radius:0;color:#fbf1d8;font:700 15.5px/1 var(--cap);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 0 25px;text-shadow:0 1px 3px rgba(0,0,0,.65);transition:transform .15s}
+#bl .icon-btn:hover,#bl .icon-btn.on,#bl #actBtn:hover{background:none;color:#fff;transform:translateY(-4px)}
+#bl .icon-btn .ic{width:84px;height:84px;margin:-44px 0 -6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#bl .icon-btn.on .ic{filter:drop-shadow(0 0 7px #ffe39a)}
+#bl .cnt{position:absolute;top:-22px;right:4px;min-width:25px;height:25px;border-radius:50%;background:var(--bad);color:#fff;font:600 14px/25px var(--hand);font-style:normal;text-align:center;box-shadow:0 0 0 3px #fffaf0}
+#bl .badge{top:-18px;left:8px;right:auto;width:15px;height:15px;background:var(--bad);box-shadow:0 0 0 3px #fffaf0}#bl #relBadge{top:4px;left:4px}
+#phaseBtn{position:absolute;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));height:84px;padding:0 10px 2px 58px;border-width:16px 24px;border-image:url(art/wood.webp) 52 70 fill/16px 24px stretch;font-size:22px}
+#phaseBtn .ic{position:absolute;left:-24px;top:-30px;width:88px;height:88px}
+#news{left:calc(430px + env(safe-area-inset-left,0px));right:calc(350px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:560px;height:56px;padding:0 4px;border:0;border-image:none;background:none;overflow:visible;display:flex}
+#news::before{content:"";position:absolute;inset:-3px -16px;z-index:-1;border:solid transparent;border-width:14px 34px;border-image:url(art/banner.webp) 50 96 fill/14px 34px stretch}
+#news .ntag{background:none;color:var(--terra-hi);padding:0 0 0 12px;font:700 15px var(--cap);letter-spacing:0;text-transform:none}
+#news .ntxt{font:italic 500 17px/56px var(--serif)}
+.plab,.plab.live{border:9px solid transparent;border-image:url(art/card.webp) 34 36 fill/9px stretch;background:none;box-shadow:none;border-radius:0;padding:0 5px 1px 4px;font:700 15px/1.15 var(--cap);color:var(--ink);filter:drop-shadow(0 3px 4px rgba(40,24,12,.4));gap:4px}
+.plab{opacity:.8}.plab.live{opacity:1}.plab.live::after{content:none}
+.plab:hover{background:none;border-image-source:url(art/cardy.webp);color:var(--ink)}
+.plab i{filter:none;font-size:inherit}.plab .ic{width:34px;height:34px;margin:-14px 0 -8px -14px}
+.plab:not(.live) .ic{filter:grayscale(.75)}
+#tut{top:calc(112px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));width:300px;padding:0 6px;border-top:22px solid transparent}
+#tut b{font:700 21px/1.1 var(--cap);color:var(--title)}#tut p{font-size:16.5px}
+#dial{left:calc(14px + env(safe-area-inset-left,0px));top:calc(104px + env(safe-area-inset-top,0px));bottom:auto;z-index:5;padding:0 6px;width:230px}
+#dial .dt{font:600 21px var(--hand);fill:var(--ink)}#dial .tk{font:600 9px var(--hand)}#dial .di{display:none}
+#dial #speedBtn{width:100%;height:auto;padding:7px;margin-top:9px;border:2px dashed var(--line);border-radius:9px;background:none;box-shadow:none;color:var(--ink);font:600 15px var(--hand)}
+#dial label,#snd label{font-size:15px}
+#snd{top:calc(74px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));z-index:5;width:290px;padding:0 6px}
+#camMenu{left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:5;padding:0;width:300px}
+#placeBar{position:absolute;left:50%;bottom:calc(126px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:12px;align-items:center;padding:0 4px;font:600 16px var(--hand);white-space:nowrap}
+#placeBar[hidden]{display:none}#placeBar .ghost{margin:0}
+#toasts{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+
+/* small windows that open over the city */
+#pop{overflow:visible;max-height:none;padding:0 6px;color:var(--ink);max-width:min(400px,calc(100vw - 24px))}
+#pop.pic{padding-left:6px}
+.pop-pic{float:left;width:74px;height:74px;margin:-26px 12px 0 -24px;filter:drop-shadow(0 3px 4px rgba(40,24,12,.35))}
+.pop-pic.face{width:104px;height:104px;margin:-34px 10px -4px -30px}
+.pop-r{font:500 15.5px/1.25 var(--sans);color:var(--ink-dim)}
+.pop-t{clear:both;font:500 18.5px/1.4 var(--serif);font-style:italic}
+.pop-acts{clear:both;max-height:min(58vh,480px);overflow:auto;padding:2px;scrollbar-width:thin}
+
+/* the notebook */
+.nb,.card.reliq.nb,.card.album.nb,.book.nb{position:relative;z-index:1;width:var(--w);height:calc(var(--w)/1.331);max-height:none;max-width:none;margin:0;border:0;border-image:none;border-radius:0;box-shadow:none;background:url(art/book.webp) center/100% 100% no-repeat;padding:calc(var(--w)*.034) calc(var(--w)*.072) calc(var(--w)*.086) calc(var(--w)*.08);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:calc(var(--w)*.05);filter:drop-shadow(0 22px 26px rgba(15,8,3,.5));color:var(--ink);overflow:visible;text-align:left}
+#tl::before{display:none}
+.nb .x,.book.nb .x{top:-4px;left:calc(var(--w)*.055);right:auto;width:58px;height:58px}
+#modal.turn>*{animation:none}
+.dnav{position:absolute;z-index:0;left:calc(50% + var(--w)/2 - 26px);top:50%;transform:translateY(-54%);display:flex;flex-direction:column;gap:7px;filter:drop-shadow(3px 5px 5px rgba(15,8,3,.45))}
+.dnav button{position:relative;width:96px;height:80px;padding:0 7px 0 21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#fff8e6;font:700 12.5px/1 var(--cap);text-shadow:0 1px 3px rgba(0,0,0,.7);transition:transform .15s}
+.dnav button::before{content:"";position:absolute;inset:0;z-index:-1;background:url(art/tab.webp) center/100% 100%,linear-gradient(var(--tc),var(--tc));background-blend-mode:multiply;-webkit-mask:url(art/tab.webp) center/100% 100%;mask:url(art/tab.webp) center/100% 100%}
+.dnav .ic{width:50px;height:50px;margin:-2px 0 -4px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.dnav button:hover{transform:translateX(5px)}.dnav button.on{transform:translateX(15px)}
+.dnav .dot{position:absolute;top:8px;right:9px;width:13px;height:13px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2.5px #fffaf0}
+.diary{animation:tin .35s ease-out}
+.pg,.nb .rq-side,.nb .rq-main,.nb .spread,.nb .chside{min-width:0;min-height:0;overflow:auto;padding:4px 12px 14px 8px;scrollbar-width:thin;scrollbar-color:rgba(92,64,40,.45) transparent}
+.diary h2,.nb h2,.rib{display:block;width:fit-content;min-width:58%;max-width:100%;margin:0 auto 12px;padding:1px 14px 3px;border:13px solid transparent;border-image:url(art/linen.webp) 46 44 fill/13px stretch;font:700 25px/1.05 var(--cap);color:var(--title);text-align:center;background:none;box-shadow:none;transform:rotate(-.8deg);filter:drop-shadow(0 2px 3px rgba(60,38,18,.3))}
+.diary h4{margin:20px 0 9px;font:700 20px/1.1 var(--cap);color:var(--title)}
+.diary h4 small{font:500 15px var(--sans);color:var(--ink-dim);margin-left:6px}
+.diary p,.diary .hint{font-size:17px;margin:0 0 10px}
+.tint{padding:16px 16px 18px;border:15px solid transparent;border-image:url(art/mosaic.webp) 28/15px round;background:linear-gradient(color-mix(in srgb,var(--pc) 50%,#ecd9bb),color-mix(in srgb,var(--pc) 58%,#e6cfac)) padding-box,url(art/paper.webp);background-blend-mode:multiply}
+.sticky{position:relative;padding:5px 9px 6px;border:15px solid transparent;border-image:url(art/cardy.webp) 36 38 fill/15px stretch;color:var(--ink);font:500 16px/1.3 var(--hand);filter:drop-shadow(0 3px 4px rgba(60,38,18,.28));transform:rotate(-.6deg)}
+.sticky b{display:block;font:600 18.5px/1.2 var(--hand)}
+.sticky .big{float:left;width:66px;height:66px;margin:-12px 10px -8px -16px}
+.chap{position:relative;padding:4px 6px}
+.chap b{font:700 22px/1.1 var(--cap);color:var(--title)}.chap span{font-size:17px}.chap em{font:600 15.5px var(--hand);color:var(--terra-hi)}
+.chap small{font:600 14px var(--hand);letter-spacing:0;text-transform:none;color:var(--ink-dim)}
+.cal{gap:9px}.cal div{padding:7px 3px;border:2px dashed var(--line);border-radius:9px;font-size:14px;line-height:1.25;color:var(--ink-dim)}
+.cal div b{font:600 15px var(--hand)}.cal div.today{border:2px solid var(--terra);background:rgba(251,226,158,.6)}
+.cal .ic{width:26px;height:26px;vertical-align:-8px}
+.mis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px}
+.mis>button,.mis>div{position:relative;min-height:136px;padding:2px 0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:13px solid transparent;border-image:url(art/card.webp) 36 38 fill/13px stretch;font:600 14.5px/1.22 var(--hand);color:var(--ink);filter:drop-shadow(0 3px 4px rgba(60,38,18,.3));transition:transform .15s}
+.mis>:nth-child(2){transform:rotate(1.3deg)}.mis>:nth-child(odd){transform:rotate(-1deg)}
+.mis button:hover{transform:translateY(-3px)}
+.mis .ic.big{width:52px;height:52px;margin:-10px 0 2px}
+.mis small{margin-top:3px;font:500 14px var(--sans);color:var(--terra-hi)}
+.mis i.pr,.goal i.pr{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);min-width:74px;height:29px;padding:0 20px 2px 15px;display:grid;place-items:center;background:url(art/ribbon.webp) center/100% 100% no-repeat;color:var(--ink);font:600 14px/1 var(--hand);font-style:normal;white-space:nowrap;z-index:1}
+.mis .ok{opacity:.6}
+.todo{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.todo button{display:flex;gap:9px;align-items:center;text-align:left;padding:3px 4px;line-height:1.15;border-radius:10px;transition:background .15s}
+.todo button:hover{background:rgba(251,226,158,.75)}
+.todo .ic{width:50px;height:50px;filter:drop-shadow(0 2px 2px rgba(60,38,18,.28))}
+.todo .dec{width:52px;height:52px}
+.todo b{display:block;font:600 15px/1.2 var(--hand)}.todo small{font-size:14.5px;color:var(--ink-dim)}
+.diary details{margin-top:14px;font-size:16px;color:var(--ink-dim)}.diary summary{cursor:pointer;font:700 17px var(--cap);color:var(--ink)}
+.diary details div{padding:4px 0}
+.plist{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 8px}
+.plc{position:relative;text-align:center;padding:4px 2px 6px;border-radius:12px;transition:transform .15s}
+.plc:hover{transform:translateY(-3px)}
+.plc.sel{background:rgba(251,226,158,.85);box-shadow:0 0 0 2px rgba(182,90,57,.55)}
+.plc b{display:block;font:700 15.5px/1.05 var(--cap);margin-top:1px}
+.pips4{display:flex;gap:5px;justify-content:center;margin-top:5px}
+.pips4 i{width:10px;height:10px;transform:rotate(45deg);background:rgba(92,64,40,.22)}.pips4 i.ok{background:var(--pc)}
+.pshot{width:min(100%,360px);margin:-6px auto 4px}
+.tint .rib{margin-bottom:8px}
+.tint .desc{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:10px;align-items:center;font-size:17px;line-height:1.3;color:#33210f}
+.tint .desc .sticky{font-size:14px;line-height:1.22}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:14px;justify-items:center}
+.goal{position:relative;width:136px;height:136px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:600 14.5px/1.2 var(--hand);color:#33210f}
+.goal.lock{background:url(art/slot.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(60,38,18,.3))}
+.goal .q{font:700 46px/1 var(--cap);color:rgba(78,34,16,.55);text-shadow:0 1px 0 rgba(255,220,190,.4)}
+.goal.now{width:100%;max-width:190px;padding:0 2px 6px;border:15px solid transparent;border-image:url(art/card.webp) 36 38 fill/15px stretch;transform:rotate(-1.4deg);filter:drop-shadow(0 4px 5px rgba(60,38,18,.35))}
+.goal.now small{font:500 14px/1.2 var(--sans);margin-top:4px;color:var(--terra-hi)}
+.goal.done{width:auto;height:auto}
+.goal.done small{max-width:160px;margin-top:3px;font:600 13.5px/1.15 var(--hand)}
+.medal{width:122px;height:122px;display:grid;place-items:center;background:url(art/medal.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(60,38,18,.35));transform:rotate(-5deg)}
+.medal .ic{width:58%;height:58%}
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px}
+.seal{font:600 13.5px/1.2 var(--hand);color:var(--ink)}
+.seal .dim{font:500 14px/1.15 var(--sans)}
+.seal i,.seal>.ic{display:block;width:70px;height:70px;margin:0 auto 3px;border-radius:0;box-shadow:none;background-color:transparent;filter:drop-shadow(0 2px 3px rgba(60,38,18,.35))}
+.seal.off i,.seal.off>.ic{filter:grayscale(1) contrast(.7) brightness(1.15);opacity:.5}
+.seal .medal{width:84px;height:84px;margin:0 auto 2px}
+
+/* letters */
+.book.nb .chside{display:flex;flex-direction:column;overflow:hidden}
+.chlist{gap:3px;max-height:none!important;padding:0 6px 8px 0;flex:1}
+.ch{border:0;border-radius:11px;background:none;padding:4px 8px;gap:10px}
+.ch:hover{background:rgba(251,226,158,.5)}.ch.sel{background:rgba(251,226,158,.95);box-shadow:0 0 0 2px rgba(182,90,57,.5)}
+.cover{width:50px;height:50px;background:none;box-shadow:none;border-radius:0;font-size:30px}.cover .ic{width:52px;height:52px;filter:drop-shadow(0 2px 2px rgba(60,38,18,.3))}
+.ch .meta b{font:600 15.5px/1.2 var(--hand)}.ch small{font-size:14.5px}
+.ch.locked{opacity:.62}
+.book.nb .spread{display:flex;flex-direction:column;overflow:auto}
+.book.nb .spread h3{margin:2px 20px 8px;font-size:25px;text-align:center}
+.book.nb .pages{display:block;background:none;padding:0;box-shadow:none;height:auto;min-height:0;flex:1}
+.book.nb .page{background:none;box-shadow:none!important;padding:2px 8px 10px;font:500 20px/1.46 var(--serif);overflow:visible}
+.book.nb .page .txt::first-letter{font-family:var(--cap);color:var(--terra-hi)}
+.book.nb .page .pn{display:none}
+.book.nb .page.locked{min-height:240px;display:grid;place-items:center}
+.page.locked .lk .ic{width:76px;height:76px;filter:grayscale(1);opacity:.6}
+.bk-fig,.rq-fig{background:none;border:0;box-shadow:none;color:var(--ink)}
+.bk-fig{grid-template-columns:42% minmax(0,1fr);gap:12px;margin:0 6px 10px}
+.bk-fig img,.bk-fig svg,.rq-fig img,.rq-fig svg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:7px solid #fffdf6;box-shadow:0 3px 8px rgba(60,38,18,.35);transform:rotate(-1.2deg)}
+.bk-fig figcaption,.rq-fig figcaption{padding:6px 2px;font:500 16px/1.3 var(--serif)}
+.bk-fig small,.rq-fig small{font:500 13.5px var(--sans);letter-spacing:0}
+.bnav{font:600 15px var(--hand);margin-top:4px;gap:10px}
+.bnav button.pv,.bnav button.nx{background:none;font:700 32px/1 var(--cap);color:var(--terra-hi)}
+
+/* people */
+.card.album.nb{display:block;padding-right:calc(var(--w)*.068)}
+.album.nb .mems{height:calc(100% - 92px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--w)*.062);row-gap:4px;align-content:start;margin:0;padding:22px 6px 10px 0;scrollbar-width:thin;scrollbar-color:rgba(92,64,40,.45) transparent}
+.album.nb .hint{position:absolute;left:55%;top:calc(var(--w)*.045);width:38%;text-align:center;margin:0}
+.album.nb h2{margin-left:9%;min-width:28%}
+.mem,.mem:nth-child(n){transform:none;box-shadow:none;padding:4px 4px 8px 0;align-items:center;gap:8px;border-bottom:2px dashed rgba(92,64,40,.18);border-radius:0}
+.ptr{box-shadow:none;border-radius:0}
+.mem .ptr{width:108px;height:108px;filter:drop-shadow(0 2px 3px rgba(60,38,18,.3))}
+.mi{gap:1px}.mi b{font:700 19.5px/1.1 var(--cap);color:var(--title)}
+.mi small{font-size:15px}.mi em{font:italic 500 16px/1.25 var(--serif)}
+.tag{font:600 13.5px var(--hand);color:var(--terra-hi)}
+.find{border:0;padding:2px 4px;font:600 14px var(--hand);color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+
+/* relics */
+.card.reliq.nb .rq-prog{text-align:center;font-size:16px;margin-bottom:6px}.rq-prog b{font:600 16px var(--hand);color:var(--terra-hi)}
+.reliq .eyebrow{display:none}
+.nb .rq-side{display:flex;flex-direction:column;overflow:hidden;padding-right:4px}
+.rq-list .grp{font:700 16px/1.15 var(--cap);letter-spacing:0;text-transform:none;color:var(--title);margin:13px 0 5px}
+.rq-list .grp small{font:600 13.5px var(--hand)}
+.rq-it,.reliq.nb .rq-it{border:0;border-radius:12px;background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--rc) 55%,#fff6df) 0 40%,transparent 68%)}
+.rq-it.sel{box-shadow:0 0 0 2.5px var(--terra)}
+.rq-it.off{--rc:#cdbb98}.rq-it.off img{filter:brightness(0) opacity(.17)}
+.rq-it .num{color:var(--ink-dim);font:600 11px var(--hand)}
+.rq-it .mem{background:none;transform:none!important;padding:0;display:block;border:0;right:4px;bottom:1px;color:var(--terra-hi);font-size:14px}
+.rvbox{border:0;border-radius:0;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--rc,#c9a86a) 50%,#fff4d8),transparent 66%)}
+.nb .rvbox{flex:0 0 42%;min-height:200px}
+.rvbox .drag{color:var(--ink-dim);font:500 14px var(--sans)}
+.rvbox.off canvas{filter:brightness(0) opacity(.22)}
+.rq-info h3{font-size:26px;margin:6px 0 1px}
+.rq-info .dim{font-size:15px}
+.rq-era{font:600 15px var(--hand)!important}
+.rq-sec{font:700 16px var(--cap);letter-spacing:0;text-transform:none;color:var(--terra-hi);margin:12px 0 2px}
+.rq-info p{font-size:18.5px;line-height:1.42}
+.rq-lock{border:2px dashed var(--line);border-radius:10px;font-size:16.5px}
+.rq-tag{font:600 12.5px var(--hand);background:none;border:0;padding:0 6px 0 0}.rq-tag.b{color:#2f5f69}.rq-tag.h{color:#805413}.rq-tag.f{color:#76509a}
+.rq-link{font-size:15.5px}.rq-con{padding:6px 2px 12px;border-bottom:2px dashed var(--line);border-radius:0;margin-top:6px}
+.rq-con>b{font:700 18px var(--cap);color:var(--title)}.rq-con p{font-size:17px}.rq-con small{font-size:15px}
+.rq-tl{border-left:3px dotted var(--terra);padding-left:14px}.rq-tl b{font:600 15px var(--hand);letter-spacing:0;color:var(--terra-hi)}.rq-tl p{font-size:16.5px}
+.rq-note{font-size:14.5px}
+.pz-tiles{background:none;border:0}.pz-tiles button{background-color:rgba(92,64,40,.12)}
+.card.rq-new{width:min(480px,calc(100vw - 24px))}
+
+/* fair */
+.fair .offers{display:grid;grid-template-columns:1fr 1fr;gap:15px 14px;margin-top:14px}
+.ofr{position:relative;min-height:104px;padding:9px 6px 7px 12px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:center;border:2px dashed rgba(92,64,40,.36);border-radius:12px;transition:transform .13s,background .15s}
+.ofr:hover:not(:disabled){background:rgba(255,248,226,.75);transform:translateY(-2px)}
+.ofr b{font:600 16px/1.18 var(--hand);align-self:end}.ofr small{grid-column:1;align-self:start;font-size:15px;line-height:1.2;color:var(--ink-dim);margin-top:2px}
+.ofr .pic{grid-column:2;grid-row:1/3}.ofr .pic .ic,.ofr .pic .dec{width:78px;height:78px;display:block;filter:drop-shadow(0 2px 3px rgba(60,38,18,.3))}
+.ofr .pr{position:absolute;top:-17px;right:-8px;width:62px;height:33px;padding:0 13px 2px 9px;display:grid;place-items:center;background:url(art/ribbon.webp) center/100% 100% no-repeat;font:600 15.5px/1 var(--hand);color:var(--oc);filter:drop-shadow(0 2px 2px rgba(60,38,18,.35))}
+.ofr:disabled{opacity:.6;cursor:default}
+.ofr .sold{position:absolute;inset:0;display:grid;place-items:center;font:700 30px var(--cap);color:var(--bad);transform:rotate(-12deg);text-shadow:0 0 6px #fff8e6,0 0 6px #fff8e6,0 0 6px #fff8e6}
+.fair .tint .ofr{border-color:rgba(70,40,20,.42);background:rgba(255,248,226,.42)}
+.wallet{display:flex;justify-content:center;align-items:center;gap:4px;font:600 17px var(--hand);margin:-4px 0 0}.wallet .ic{width:36px;height:36px}
+
+/* reading shelf */
+.cap2{font-size:16px;text-align:center;color:var(--ink-dim);margin:0 0 8px}
+.niches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px;border:12px solid transparent;border-image:url(art/wood.webp) 30 40 fill/12px stretch;filter:drop-shadow(0 4px 5px rgba(60,38,18,.35))}
+.niche{position:relative;height:calc(var(--w)*.067);min-height:58px;border-radius:7px;background:rgba(52,28,12,.72);box-shadow:inset 0 6px 10px rgba(20,8,2,.6)}
+.niche .ic{position:absolute;left:50%;top:44%;width:66px;height:66px;margin:-33px;transition:transform .15s}
+.niche span{position:absolute;bottom:3px;left:50%;transform:translateX(-50%) rotate(-1.5deg);max-width:98%;padding:2px 6px 3px;border-radius:3px;background:var(--sc);color:#fff;font:600 11.5px/1.08 var(--hand);width:max-content;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.niche:hover .ic,.niche.sel .ic{transform:translateY(-8px) scale(1.12)}.niche.sel{box-shadow:0 0 0 3px #ffdf8a,inset 0 6px 10px rgba(20,8,2,.6)}
+.niche.no{opacity:.45}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 13px;margin-top:9px;font-size:15px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--sc);margin-right:5px}
+.ask{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px;align-items:start}
+.ask .ptr{width:136px;height:136px;filter:drop-shadow(0 3px 4px rgba(60,38,18,.32))}.ask b{display:block;text-align:center;font:700 16px/1.05 var(--cap);margin-top:2px}
+.bub{position:relative;padding:4px 8px;border:20px solid transparent;border-image:url(art/card.webp) 36 38 fill/20px stretch;font:500 18px/1.34 var(--hand);min-height:110px;filter:drop-shadow(0 3px 4px rgba(60,38,18,.28))}
+.bub::before{content:"";position:absolute;left:-29px;top:26px;border:11px solid transparent;border-right:20px solid #fbf4e4;border-left:0}
+.scr{margin-top:14px;min-height:160px}
+.scr .rib{min-width:0;margin:0 auto 6px;font-size:22px}.scr p{font:500 19px/1.4 var(--serif);text-align:center}.scr .ref{text-align:center;margin:0 0 4px}
+.shelfg .foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;font:600 16px var(--hand)}
+.stars{color:#c98f2c;letter-spacing:3px}
+.talk .who .ptr{width:96px;height:96px;margin:-10px 0 -4px -10px}
+.talk .who b{font:700 21px/1.1 var(--cap);color:var(--title)}.talk .who small{font-size:15.5px}.talk .who{padding-bottom:0}
+.talk .say{padding:0 4px;background:none;box-shadow:none;border:0;font-size:19px}
+
+@media (max-width:1000px) and (min-width:761px){:root{--w:min(calc((100vh - 10px)*1.331),calc(100vw - 100px))}.dnav button{width:70px;height:62px;font-size:0;padding-left:14px}.dnav .ic{width:42px;height:42px;margin:0}#news{display:none}.plist{grid-template-columns:1fr 1fr}.todo{grid-template-columns:1fr}.goal,.medal{width:104px;height:104px}}
+@media (min-width:761px) and (max-height:700px){.niche{min-height:46px}.goal{width:108px;height:108px}.medal{width:96px;height:96px}}
+@media (max-width:760px){
+.nb,.card.reliq.nb,.card.album.nb,.book.nb{display:block;width:calc(100vw - 14px);height:calc(100dvh - 100px);margin-bottom:78px;padding:16px 12px;border:9px solid #5d3a22;border-radius:12px;background:#f6eddb url(art/paper.webp) center/cover;overflow:auto;box-shadow:inset 0 0 0 2px #8a5f3c;filter:none}
+#modal:not(.mini){padding:7px}
+.nb .x,.book.nb .x{position:fixed;top:4px;right:3px;left:auto;width:48px;height:48px}
+.pg,.nb .rq-side,.nb .rq-main,.nb .spread,.nb .chside{overflow:visible;padding:0 2px 16px}
+.dnav{left:50%;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);flex-direction:row;gap:1px}
+.dnav button{width:calc((100vw - 14px)/6);max-width:66px;height:64px;padding:0;font-size:11px}.dnav .ic{width:40px;height:40px}.dnav button:hover{transform:none}.dnav button.on{transform:translateY(-7px)}
+.fair.nb,.shelfg.nb{height:calc(100dvh - 26px);margin:0}
+.shelfg.nb{display:flex;flex-direction:column}.shelfg .pg{flex:none}.shelfg .pg:nth-child(2){order:-1}
+.tint{padding:12px 10px 18px;margin-top:12px}
+.mis{gap:5px}.mis>button,.mis>div{font-size:13px}.todo{grid-template-columns:1fr 1fr}.todo b{font-size:13.5px}.todo .ic{width:42px;height:42px}
+.fair .offers{gap:14px 9px}.ofr{grid-template-columns:minmax(0,1fr) 50px;padding:10px 4px 6px 8px}.ofr .pic .ic,.ofr .pic .dec{width:52px;height:52px}.ofr b{font-size:14px}.ofr small{font-size:14px}
+.niche{height:64px}.niche .ic{width:54px;height:54px;margin:-27px}.niche span{font-size:10.5px}
+.ask{grid-template-columns:96px minmax(0,1fr)}.ask .ptr{width:100px;height:100px}.bub{font-size:16px;border-width:15px;border-image-width:15px}.bub::before{left:-23px}
+.album.nb .mems{display:block;height:auto;overflow:visible;padding-top:0}.album.nb .hint{position:static;width:auto;margin-bottom:6px}.album.nb h2{margin:0 auto 10px}.mem .ptr{width:88px;height:88px}
+.chlist{flex-direction:row;overflow-x:auto}.ch{min-width:200px}.nb .rq-main{padding-bottom:20px}.card.reliq.nb{display:flex;flex-direction:column}.reliq.nb>.rq-side,.reliq.nb>.rq-main{flex:none}.reliq.nb>.rq-main{order:-1}.nb .rvbox{height:220px;flex:none;margin-right:36px}
+.rq-grid{grid-template-columns:repeat(6,1fr)}
+#modal.mini .card{max-height:54vh}
+#news{display:none}
+}
+@media (max-width:640px){
+#tl{left:0}#sunBtn,#sunBtn .ic{width:70px;height:70px}#sunBtn{margin-right:-20px}.rbn{min-height:38px;padding:3px 32px 5px 27px;font-size:14.5px}.rbn small{font-size:12.5px}
+#tr .icon-btn,#tr .ic{width:48px;height:48px}
+#tc{top:calc(62px + env(safe-area-inset-top,0px));right:0}#res{gap:2px}.res .ic{width:46px;height:46px;margin-right:-14px}.res b{min-width:70px;height:31px;font-size:15.5px;padding:0 18px 2px 18px}.res .dl{right:78px;top:9px;font-size:14px}#r-comm .bar{width:38px;right:16px;bottom:5px}
+#next{left:6px;top:calc(74px + env(safe-area-inset-top,0px));width:132px;height:162px;padding:24px 10px 18px 9px}#next .ic{width:42px;height:42px}#next b{font-size:13px}#next span{display:none}#next em{font-size:14px}
+#bl{width:260px;height:70px;padding:0 48px 0 4px;gap:0;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#bl .icon-btn,#bl #actBtn{width:68px;height:70px;font-size:12px;padding-bottom:18px}#bl .icon-btn .ic{width:62px;height:62px;margin:-36px 0 -4px}#bl .cnt{top:-16px;right:0}
+#phaseBtn{right:4px;height:62px;padding:0 0 2px 24px;border-width:12px 12px;border-image-width:12px 14px;font-size:14px;max-width:122px;line-height:1.05}#phaseBtn .ic{width:54px;height:54px;left:-20px;top:-22px}
+#tut{top:auto;bottom:calc(104px + env(safe-area-inset-bottom,0px));left:6px;right:6px;width:auto}
+#toasts{top:auto;bottom:calc(108px + env(safe-area-inset-bottom,0px));width:calc(100vw - 20px)}body.tuton #toasts{bottom:auto;top:calc(80px + env(safe-area-inset-top,0px))}
+.toast{border-width:16px;border-image-width:16px;font-size:16px}
+#camMenu{bottom:calc(112px + env(safe-area-inset-bottom,0px))}#placeBar{white-space:normal;width:calc(100vw - 20px);bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+.plab,.plab.live{font-size:13px;border-width:7px;border-image-width:7px}.plab .ic{width:28px;height:28px}
+#menu .mcard{border-width:22px;border-image-width:22px;padding:0 6px}
+}
 </style>
 
 <div id="loading">Acendendo as lamparinas…</div>
@@ -583,29 +925,23 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
 <div id="rainbow"></div>
 <div id="hud">
   <div id="labels"></div>
-  <div id="tl" class="glass">
-    <div class="row"><span class="spark">✦</span><span id="comm">0</span><span class="lbl">Comunhão</span></div>
-    <div class="bar" title="Progresso até o próximo irmão chegar; depois, até o próximo marco de 100 ✦"><i id="commBar"></i></div>
-    <div class="row"><span id="clock">Dia 1 · 07:00</span></div>
-    <div id="members">7 irmãos na comunidade</div>
-    <div id="event" hidden></div>
+  <div id="tl">
+    <button id="sunBtn" title="Hora do dia e velocidade" aria-label="Hora do dia e velocidade"></button>
+    <div class="rbn"><span id="clock"></span><small id="season"></small></div>
+    <div id="members"></div><div id="event" hidden></div>
   </div>
+  <button id="next" title="Ir até lá"><i class="ic"></i><b></b><span></span><em>Ir até lá</em></button>
   <div id="tc">
     <div id="res">
-      <div class="res" id="r-moeda" title="Moedas (dracmas)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.6"/><path d="M12 9.6v4.8"/></svg><b>0</b></div>
-      <div class="res" id="r-pao" title="Pães"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.8C3.5 9.2 7.4 6.5 12 6.5s8.5 2.7 8.5 7.3c0 2-1 3.7-2.6 3.7H6.1c-1.6 0-2.6-1.7-2.6-3.7z"/><path d="M8.6 9.6l-1.2 3.1M12.6 8.9l-1.2 3.4M16.4 9.7l-1 2.9"/></svg><b>0</b></div>
-      <div class="res" id="r-peixe" title="Peixes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12c3-4.6 9.2-5.6 13.6-2L21 6.8v10.4L16.4 14C12 17.6 5.8 16.6 2.8 12z"/><circle cx="7.6" cy="11.2" r=".9" fill="currentColor"/></svg><b>0</b></div>
-      <div class="res" id="r-azeite" title="Azeite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12.6c2.6 3.6 10.6 4 14.6.4l3.6-3h-6.6c-3-1.7-8.1-1.6-11.6 2.6z"/><path d="M8 18.6h6.5"/><path d="M19.6 7.4c-1.1-1.1-1.1-2.6 0-4.3 1.1 1.7 1.1 3.2 0 4.3z"/></svg><b>0</b></div>
-      <div class="res" id="r-perg" title="Pergaminhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10.5a2 2 0 0 1 2 2V17"/><path d="M5 7.5V18a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2"/><path d="M7 4.5a2 2 0 0 0-2 2v1h4v-1a2 2 0 0 0-2-2z"/><path d="M9.6 10.2h6.6M9.6 13.7h6.6"/></svg><b>0</b></div>
+      <div class="res" id="r-moeda" title="Moedas (dracmas)"><i class="ic" style="--x:0;--y:0"></i><b>0</b></div>
+      <div class="res" id="r-pao" title="Pães"><i class="ic" style="--x:1;--y:0"></i><b>0</b></div>
+      <div class="res" id="r-peixe" title="Peixes"><i class="ic" style="--x:2;--y:0"></i><b>0</b></div>
+      <div class="res" id="r-azeite" title="Azeite"><i class="ic" style="--x:3;--y:0"></i><b>0</b></div>
+      <div class="res" id="r-perg" title="Pergaminhos"><i class="ic" style="--x:4;--y:0"></i><b>0</b></div>
+      <div class="res" id="r-comm" title="Comunhão" role="button" tabindex="0"><i class="ic" style="--x:1;--y:2"></i><b id="comm">0</b><div class="bar"><i id="commBar"></i></div></div>
     </div>
-    <div class="trow"><button class="pill alt" id="actBtn" title="Mini-games, moedas e missões do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg><span>Atividades</span><i class="cnt" hidden></i></button><button class="pill" id="phaseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12.6c2.6 3.6 10.6 4 14.6.4l3.6-3h-6.6c-3-1.7-8.1-1.6-11.6 2.6z"/><path d="M19.6 7.4c-1.1-1.1-1.1-2.6 0-4.3 1.1 1.7 1.1 3.2 0 4.3z"/></svg><span>Reunir a Igreja</span></button></div>
   </div>
-  <div id="tr">
-    <button class="icon-btn" id="bookBtn" title="Cartas de Antioquia (C)" aria-label="Abrir as Cartas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span class="badge" id="badge" hidden></span></button>
-    <button class="icon-btn" id="relBtn" title="Relíquias de Antioquia (R)" aria-label="Abrir as Relíquias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5M10 3.5v2.6c-2.6 1.6-4 4.3-4 7.2 0 3.6 2.3 6.2 4.4 7.2h3.2c2.1-1 4.4-3.6 4.4-7.2 0-2.9-1.4-5.6-4-7.2V3.5"/><path d="M6.6 10.5h10.8"/></svg><span class="badge" id="relBadge" hidden></span></button>
-    <button class="icon-btn" id="albumBtn" title="Álbum da comunidade" aria-label="Álbum da comunidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.6 13.4c3 .2 5.4 2.7 5.4 5.9"/></svg></button>
-    <button class="icon-btn" id="soundBtn" title="Ajustes: gráficos e som (M silencia)" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-  </div>
+  <div id="tr"><button class="icon-btn" id="soundBtn" title="Ajustes: gráficos, som e save" aria-label="Ajustes"><i class="ic" style="--x:5;--y:5"></i></button></div>
   <div id="snd" class="glass" hidden>
     <div class="snd-h">Ajustes</div>
     <div class="lbl2">Qualidade gráfica</div>
@@ -622,11 +958,12 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
     <button class="ghost" id="saveIn">Colar um save</button>
   </div>
   <div id="bl">
-    <button class="icon-btn" id="buildBtn" title="Construir (B)" aria-label="Modo construção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-8.5"/><path d="M12 12c0-4 3-6.6 7.2-6.6 0 4-3 6.6-7.2 6.6z"/><path d="M12 14.6c0-3-2.6-5.1-6.2-5.1 0 3 2.6 5.1 6.2 5.1z"/></svg></button>
-    <button class="icon-btn" id="timeBtn" title="Hora do dia e lamparinas" aria-label="Controle do tempo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2M12 19.4v2M4.7 4.7l1.4 1.4M17.9 17.9l1.4 1.4M2.6 12h2M19.4 12h2M4.7 19.3l1.4-1.4M17.9 6.1l1.4-1.4"/></svg></button>
-    <button class="icon-btn" id="speedBtn" title="Velocidade do tempo" aria-label="Velocidade do tempo">1×</button>
-    <button class="icon-btn" id="camBtn" title="Câmera: modo foto e passeio" aria-label="Câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+    <button class="icon-btn" id="actBtn" title="Diário (J)"><i class="ic" style="--x:3;--y:1"></i>Diário<i class="cnt" hidden></i><span class="badge" id="badge" hidden></span><span class="badge" id="relBadge" hidden></span></button>
+    <button class="icon-btn" id="buildBtn" title="Construir (B)"><i class="ic" style="--x:2;--y:1"></i>Construir</button>
+    <button class="icon-btn" id="camBtn" title="Câmera: cidade inteira, foto e passeio"><i class="ic" style="--x:1;--y:1"></i>Câmera</button>
   </div>
+  <button class="pill" id="phaseBtn"><i class="ic" style="--x:1;--y:2"></i><span>Reunir a Igreja</span></button>
+  <div id="placeBar" class="glass" hidden><span></span><button class="ghost" id="placeRot">Girar</button><button class="ghost" id="placeOk">Deixar guardado</button></div>
   <button id="news" class="glass" title="Notícias de Antioquia" aria-label="Notícias de Antioquia"><span class="ntag" id="newsTag">Cidade</span><span class="ntxt" id="newsTxt"><span></span></span></button>
   <div id="camMenu" class="glass" hidden>
     <button class="act" id="photoGo"><b>Modo foto</b><small>Esconde a interface, com desfoque de miniatura</small></button>
@@ -636,8 +973,8 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
   <div id="tut" class="glass" hidden><p class="eyebrow"><span id="tutN">Tutorial</span><button class="tsk" id="tutSkip">Pular tutorial</button></p><b id="tutT"></b><p id="tutD"></p></div>
   <div id="dial" class="glass" hidden>
     <svg viewBox="-80 -80 160 160" id="dialSvg" aria-label="Arraste para mudar a hora">
-      <path id="dayArc" fill="none" stroke="rgba(242,196,107,.55)" stroke-width="8" stroke-linecap="round"/>
-      <path id="nightArc" fill="none" stroke="rgba(120,140,220,.45)" stroke-width="8" stroke-linecap="round"/>
+      <path id="dayArc" fill="none" stroke="#e5ae45" stroke-width="8" stroke-linecap="round"/>
+      <path id="nightArc" fill="none" stroke="#7d8fc0" stroke-width="8" stroke-linecap="round"/>
       <text class="tk" x="0" y="-66" text-anchor="middle">12h</text>
       <text class="tk" x="70" y="3" text-anchor="middle">18h</text>
       <text class="tk" x="0" y="73" text-anchor="middle">0h</text>
@@ -647,6 +984,7 @@ svg .sea{font:italic 13px Georgia,serif;fill:#5f7f7a}svg .isl{font:italic 9px Ge
       <circle id="knob" r="9" fill="#fff3d6" stroke="#c9963f" stroke-width="3"/>
     </svg>
     <label for="lampMul">Intensidade das lamparinas<input type="range" id="lampMul" min="0.2" max="1.8" step="0.05" value="1"></label>
+    <button class="icon-btn" id="speedBtn" title="Velocidade do tempo">1×</button>
   </div>
 </div>
 <div id="toasts" aria-live="polite"></div>
@@ -698,6 +1036,23 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const ic = (n, cls = '') => `<i class="ic ${cls}" style="--x:${n % 8};--y:${n >> 3}"></i>`; // art/icons.webp: 8 x 6 stickers
+const dec = n => `<i class="dec" style="--x:${n % 4};--y:${n >> 2}"></i>`;
+const EMO = { '🪙': 0, '🍞': 1, '🐟': 2, '🏺': 19, '📜': 4, '🛍': 5, '☀': 6, '🌅': 6, '☾': 7, '☂': 8, '📖': 11, '🫒': 43, '🧵': 25, '🪔': 15, '⚖': 37, '🍷': 17, '🏠': 18, '🏛': 18, '✉': 20, '📨': 20, '🎶': 21, '🧺': 22, '⛵': 23, '🎣': 24, '📚': 26, '✒': 26, '🗣': 27, '📣': 27, '👥': 28, '🤝': 28, '🌾': 29, '📦': 30, '🪣': 31, '🧭': 32, '🎯': 33, '🔒': 33, '🍂': 34, '🔥': 38, '🕯': 38, '🙏': 40, '💧': 41, '🗺': 42, '🎉': 44, '🥖': 46, '🪖': 39 };
+const EMO_RE = new RegExp(Object.keys(EMO).join('|') + '[\\uFE0E\\uFE0F]?', 'u');
+function paintIcons(root) { // every emoji the game writes becomes one of the painted stickers
+  if (root.nodeType === 3) { if (EMO_RE.test(root.data) && root.parentElement && !root.parentElement.closest('textarea,svg,script,style')) swapEmoji(root); return; }
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) if (EMO_RE.test(w.currentNode.data)) list.push(w.currentNode);
+  list.forEach(n => { if (!n.parentElement?.closest('textarea,svg,script,style')) swapEmoji(n); });
+}
+function swapEmoji(node) {
+  const f = document.createElement('span'); let t = node.data, m, out = '';
+  while ((m = EMO_RE.exec(t))) { out += t.slice(0, m.index).replace(/</g, '&lt;') + ic(EMO[Object.keys(EMO).find(k => m[0].startsWith(k))]); t = t.slice(m.index + m[0].length).replace(/^[\uFE0E\uFE0F]+\s?/, ''); }
+  f.innerHTML = out + t.replace(/</g, '&lt;'); node.replaceWith(...f.childNodes);
+}
+new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(paintIcons); }).observe(document.body, { childList: true, subtree: true });
+const ART = Object.fromEntries(['icons', 'faces', 'book', 'card', 'cardy', 'linen', 'tab', 'paper', 'mosaic', 'medal', 'slot', 'places', 'deco'].map(k => { const i = new Image(); i.src = `art/${k}.webp`; return [k, i]; })); // warm the cache so the first menu opens painted
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const fmtH = h => String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.floor((h % 1) * 60)).padStart(2, '0');
 
@@ -989,16 +1344,18 @@ const costTxt = c => Object.entries(c).map(([k, n]) => qty(n, k)).join(' + ');
 
 /* ========================= state ========================= */
 const KEY = 'luzes-de-antioquia-v1';
-const SAVE_KEYS = ['time', 'clock', 'res', 'comm', 'stats', 'built', 'lanterns', 'cd', 'pages', 'copied', 'joined', 'duskDay', 'dawnDay', 'lit', 'lampMul', 'speedIdx', 'seenIntro', 'vol', 'muted', 'rain', 'story', 'helped', 'visits', 'letters', 'lettersRead', 'nextLetter', 'loom', 'peds', 'quality', 'church', 'churchBuild', 'curious', 'converts', 'ev', 'tut', 'mis', 'seals', 'chap', 'chapShown', 'chapBase', 'rel', 'relNew', 'relConn', 'relSets', 'relBuys', 'relPity', 'relTell', 'relFind', 'relPz', 'misStreak', 'relGift', 'commMark'];
+const SAVE_KEYS = ['time', 'clock', 'res', 'comm', 'stats', 'built', 'lanterns', 'cd', 'pages', 'copied', 'joined', 'duskDay', 'dawnDay', 'lit', 'lampMul', 'speedIdx', 'seenIntro', 'vol', 'muted', 'rain', 'story', 'helped', 'visits', 'letters', 'lettersRead', 'nextLetter', 'loom', 'peds', 'quality', 'church', 'churchBuild', 'curious', 'converts', 'ev', 'tut', 'mis', 'seals', 'chap', 'chapShown', 'chapBase', 'rel', 'relNew', 'relConn', 'relSets', 'relBuys', 'relPity', 'relTell', 'relFind', 'relPz', 'misStreak', 'relGift', 'commMark', 'places', 'offers', 'deco', 'bag', 'asked', 'newPage'];
 const DEF = () => ({ time: 31, clock: 0, res: { moeda: 10, pao: 6, peixe: 0, azeite: 6, perg: 2 }, comm: 0,
-  stats: { fish: 0, olive: 0, copy: 0, help: 0, teach: 0, lantern: 0, agape: 0, vigil: 0, dawnPier: 0, relief: 0, build: 0, house: 0, bake: 0, weave: 0, load: 0, festival: 0, pentecost: 0, autumnOlive: 0, summerAgape: 0, rainAgape: 0, talk: 0, convert: 0, evHelp: 0, sold: 0, lamps: 0, hymn: 0, misDone: 0, finds: 0, relMem: 0, relPz: 0, relBuy: 0, sister: 0 },
-  built: [], lanterns: 0, cd: {}, pages: [], copied: [], joined: 0, duskDay: -1, dawnDay: -1, lit: 1, lampMul: 1, speedIdx: 0, seenIntro: false, vol: { music: 0.7, amb: 0.7, sfx: 0.8 }, muted: false, rain: null, story: {}, helped: {}, visits: {}, letters: 0, lettersRead: 0, nextLetter: 0, loom: [], peds: null, quality: '', church: 1, churchBuild: 0, curious: [], converts: [], ev: null, tut: 0, mis: null, seals: [], chap: 0, chapShown: -1, chapBase: 0, rel: {}, relNew: [], relConn: [], relSets: [], relBuys: 0, relPity: 0, relTell: -1, relFind: null, relPz: [], misStreak: 0, relGift: 0, commMark: 0 });
+  stats: { fish: 0, olive: 0, copy: 0, help: 0, teach: 0, lantern: 0, agape: 0, vigil: 0, dawnPier: 0, relief: 0, build: 0, house: 0, bake: 0, weave: 0, load: 0, festival: 0, pentecost: 0, autumnOlive: 0, summerAgape: 0, rainAgape: 0, talk: 0, convert: 0, evHelp: 0, sold: 0, lamps: 0, hymn: 0, misDone: 0, finds: 0, relMem: 0, relPz: 0, relBuy: 0, sister: 0, offer: 0, shelf: 0, shelfDay: 0 },
+  built: [], lanterns: 0, cd: {}, pages: [], copied: [], joined: 0, duskDay: -1, dawnDay: -1, lit: 1, lampMul: 1, speedIdx: 0, seenIntro: false, vol: { music: 0.7, amb: 0.7, sfx: 0.8 }, muted: false, rain: null, story: {}, helped: {}, visits: {}, letters: 0, lettersRead: 0, nextLetter: 0, loom: [], peds: null, quality: '', church: 1, churchBuild: 0, curious: [], converts: [], ev: null, tut: 0, mis: null, seals: [], chap: 0, chapShown: -1, chapBase: 0, rel: {}, relNew: [], relConn: [], relSets: [], relBuys: 0, relPity: 0, relTell: -1, relFind: null, relPz: [], misStreak: 0, relGift: 0, commMark: 0, places: null, offers: null, deco: [], bag: {}, asked: [], newPage: false });
 function makeState(s) {
   const d = DEF();
   if (!s || typeof s !== 'object') return d;
   for (const k of SAVE_KEYS) if (s[k] !== undefined && typeof s[k] === typeof d[k]) d[k] = s[k];
   d.res = { ...DEF().res, ...(s.res || {}) }; d.stats = { ...DEF().stats, ...(s.stats || {}) }; d.vol = { ...DEF().vol, ...(s.vol || {}) };
-  for (const k of ['built', 'pages', 'copied', 'loom', 'curious', 'converts', 'seals', 'relNew', 'relConn', 'relSets', 'relPz']) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ['built', 'pages', 'copied', 'loom', 'curious', 'converts', 'seals', 'relNew', 'relConn', 'relSets', 'relPz', 'deco', 'asked']) if (!Array.isArray(d[k])) d[k] = [];
+  d.deco = d.deco.filter(x => Array.isArray(x) && DECO[x[0]] && isFinite(x[1]) && isFinite(x[2])); if (!d.bag || Array.isArray(d.bag)) d.bag = {}; for (const k in d.bag) if (!DECO[k]) delete d.bag[k];
+  if (d.offers && !Array.isArray(d.offers.sold)) d.offers = null;
   if (!d.rel || Array.isArray(d.rel)) d.rel = {};
   if (s.commMark === undefined) d.commMark = Math.floor(d.comm / 100); // older saves do not get every past milestone at once
   if (d.relFind && typeof d.relFind.i !== 'number') d.relFind = null;
@@ -1054,6 +1411,34 @@ tiltH.uniforms.h.value = 2.6 / innerWidth; tiltV.uniforms.v.value = 2.6 / innerH
 tiltH.enabled = tiltV.enabled = false;
 composer.addPass(tiltH); composer.addPass(tiltV);
 composer.addPass(new OutputPass());
+// Last pass: a small Kuwahara filter turns the render into brush strokes, a soft ink line follows strong edges, and the colours move towards watercolour.
+const paint = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / 1280, 1 / 800) }, brush: { value: 1 }, day: { value: 1 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 px; uniform float brush, day; varying vec2 vUv;
+    float best; vec3 col;
+    vec3 sector(vec2 a, vec2 b) {
+      vec3 m = vec3(0.0), s = vec3(0.0);
+      for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) { vec3 c = texture2D(tDiffuse, vUv + (a * float(i) + b * float(j)) * px).rgb; m += c; s += c * c; }
+      m /= 9.0; s = abs(s / 9.0 - m * m); float v = s.r + s.g + s.b; if (v < best) { best = v; col = m; } return m;
+    }
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main() {
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      if (brush > 0.5) {
+        best = 9.0; col = c; vec2 r = vec2(1.0, 0.35), q = vec2(-0.35, 1.0);
+        vec3 a = sector(r, q), b = sector(-r, q), d = sector(r, -q), e = sector(-r, -q);
+        float edge = dot(abs(a - e) + abs(b - d), vec3(0.333)); c = mix(col, col * vec3(0.52, 0.42, 0.36), smoothstep(0.13, 0.42, edge) * 0.62 * (0.35 + 0.65 * day));
+      }
+      float l = dot(c, vec3(0.3, 0.59, 0.11));
+      c = mix(vec3(l), c, 1.22); c = pow(max(c, 0.0), vec3(mix(0.86, 0.84, day)));
+      c = mix(c, (c - 0.5) * 1.03 + 0.5 + vec3(0.045, 0.034, 0.03), day);
+      c *= mix(vec3(0.985, 0.98, 1.05), vec3(1.04, 1.01, 0.955), smoothstep(0.2, 0.75, l));
+      c += (hash(floor(gl_FragCoord.xy / 2.0)) - 0.5) * 0.03;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+composer.addPass(paint);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -1687,7 +2072,8 @@ const HOT = [
     { label: 'Colher azeitonas', sub: 'Mini-game · rende azeite', ok: () => inHours(6, 18.5), why: 'A colheita é com luz do dia (6h–18h)', cd: 'olive', run: () => playOlives(r => { if (seasonIdx() === 2) { r += 2; G.stats.autumnOlive++; if (isFestival()) r *= 2; } addRes('azeite', r); G.stats.olive++; setCd('olive', 3); toast(`O lagar rendeu <b>${qty(r, 'azeite')}</b> para as lamparinas.`); addComm(1); }) },
   ] },
   { id: 'scroll', name: 'Casa do Copista', pos: [16.4, 0.09, -2.75], actions: () => [
-    { label: 'Copiar um versículo', sub: 'Mini-game · rende pergaminhos', ok: () => true, why: '', cd: 'copy', run: () => playCopy((r, idx) => { addRes('perg', r); G.stats.copy++; setCd('copy', 2); const fresh = !G.copied.includes(idx); if (fresh) G.copied.push(idx); toast(`+${qty(r, 'perg')}${fresh ? ' · versículo guardado nas Cartas' : ''}`); addComm(2); }) },
+    { label: 'Copiar um versículo', sub: 'Mini-game · rende pergaminhos', ok: () => true, why: '', cd: 'copy', run: () => playCopy((r, idx) => { addRes('perg', r); G.stats.copy++; setCd('copy', 2); const fresh = !G.copied.includes(idx); if (fresh) G.copied.push(idx); toast(`+${qty(r, 'perg')}${fresh ? ' · versículo guardado nas Cartas · rolo novo na estante' : ''}`); addComm(2); }) },
+    { label: 'Estante de rolos', sub: 'Mini-game · escute alguém e indique o rolo certo', ok: () => inHours(7, 21), why: 'Os leitores vêm de 7h a 21h', cd: 'shelf', run: openShelf },
   ] },
   { id: 'bakery', name: 'Forno da Cloé', pos: [7.8, 0.09, -1.5], actions: () => [
     { label: 'Assar pães', sub: 'Mini-game · rende pães' + MASTER[mastery('bake')], ok: () => inHours(4, 14), why: 'O forno acende de madrugada (4h–14h)', cd: 'bake', run: () => playBake(r => { if (r) r += Math.floor(mastery('bake') / 2 + 0.5); addRes('pao', r); G.stats.bake++; setCd('bake', 3); toast(`Cloé sorriu: <b>${qty(r, 'pao')}</b> quentinhos para a mesa comum.`); addComm(1); }) },
@@ -1695,11 +2081,9 @@ const HOT = [
   { id: 'loom', name: 'Tear da Irene', pos: [-4, 0.09, -2.5], actions: () => [
     { label: 'Tecer um toldo', sub: 'Mini-game de memória · rende comunhão', ok: () => inHours(7, 20), why: 'As tecelãs trabalham de 7h a 20h', cd: 'weave', run: () => playWeave(r => { G.stats.weave++; setCd('weave', 3); toast(r ? `Você teceu ${r} ${r === 1 ? 'faixa' : 'faixas'} com as irmãs. <span class="dim">+${r * 2} ✦</span>` : 'Os fios se embaraçaram. Tente de novo mais tarde.'); addComm(r * 2); }) },
   ] },
-  { id: 'market', name: 'Mercado do cais', pos: [-10.5, 0.09, 9.6], actions: () => [
+  { id: 'market', name: 'Feira do cais', pos: [-10.5, 0.09, 9.6], actions: () => [
     { label: 'Conversar com quem passa', sub: G.curious.length >= 3 ? 'Mini-game de diálogo · já há 3 curiosos na cidade' : 'Mini-game de diálogo · pode despertar um curioso', ok: () => inHours(8, 18), why: 'Com o cais cheio, de 8h a 18h', cd: 'talk', run: playTalk },
-    ...mascAct(),
-    ...[['peixe', 3, 7], ['pao', 3, 3], ['azeite', 2, 4]].map(([k, n, c]) => ({ label: `Vender ${qty(n, k)}`, sub: `+${c} moedas`, ok: () => inHours(7, 18.5) && G.res[k] >= n, why: inHours(7, 18.5) ? `Você precisa de ${qty(n, k)}` : 'O mercado abre de 7h a 18h', cd: null, run: () => { addRes(k, -n); addRes('moeda', c); G.stats.sold++; toast(`Vendido: ${qty(n, k)} por ${c} moedas.`); } })),
-    ...[['perg', 2, 8], ['azeite', 3, 8], ['pao', 4, 5]].map(([k, n, c]) => ({ label: `Comprar ${qty(n, k)}`, sub: `−${c} moedas`, ok: () => inHours(7, 18.5) && G.res.moeda >= c, why: inHours(7, 18.5) ? `Custa ${c} moedas` : 'O mercado abre de 7h a 18h', cd: null, run: () => { addRes('moeda', -c); addRes(k, n); toast(`Comprado: ${qty(n, k)}.`); } })),
+    { label: 'Abrir a Feira do cais', sub: 'Vender, comprar, ofertas do dia, enfeites e o mascate', ok: () => true, why: '', cd: null, run: openFair },
   ] },
   { id: 'street', name: 'Rua das colunas', pos: [-4.5, 0.09, 2.3], actions: () => [
     { label: 'Encher as lamparinas', sub: 'Mini-game · acende a rua esta noite', ok: () => inHours(15, 21), why: 'No fim da tarde (15h–21h)', cd: 'lamps', run: () => playLamps(r => { setCd('lamps', 10); G.stats.lamps++; const g = r + (r === 5 ? 3 : 0); toast(r ? `${r} ${r === 1 ? 'lamparina vai' : 'lamparinas vão'} arder esta noite na rua das colunas. <span class="dim">+${g} ✦</span>` : 'Nenhuma lamparina acendeu. Tente amanhã.'); addComm(g); }) },
@@ -1895,11 +2279,11 @@ function needMat(type) {
   if (spriteMats[type]) return spriteMats[type];
   const N = NEEDS[type];
   const tex = canvasTex(128, (x) => {
-    x.beginPath(); x.arc(64, 64, 54, 0, Math.PI * 2); x.fillStyle = 'rgba(16,32,34,.86)'; x.fill();
-    x.lineWidth = 7; x.strokeStyle = N.color; x.stroke();
+    x.beginPath(); x.arc(64, 64, 56, 0, Math.PI * 2); x.fillStyle = '#fbf4e4'; x.fill(); x.lineWidth = 6; x.strokeStyle = N.color; x.stroke();
+    const k = EMO[Object.keys(EMO).find(k => N.glyph.startsWith(k))], im = ART.icons; if (im.complete && im.naturalWidth) { const w = im.naturalWidth / 8, h = im.naturalHeight / 6; x.drawImage(im, k % 8 * w, (k >> 3) * h, w, h, 16, 16, 96, 96); return; }
     x.font = '56px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(N.glyph, 64, 68);
   }, false);
-  const m = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }); m.color.setScalar(1.25);
+  const m = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }); m.color.setScalar(0.78);
   return spriteMats[type] = m;
 }
 function makeFigure(robe, cloth, skin, L = lookFor()) {
@@ -2556,15 +2940,19 @@ let ff = null, modalOpen = false, buildMode = false;
 const cdLeft = k => (k ? Math.max(0, (G.cd[k] || 0) - G.clock) : 0);
 const setCd = (k, h) => { G.cd[k] = G.clock + h; };
 const fmtWait = h => (h < 1 ? `${Math.max(1, Math.ceil(h * 60))} min` : `${Math.ceil(h)} h`);
+function deltaTag(el, n) { // a small coloured tag beside the ribbon says how much came in or went out
+  let d = el.querySelector('.dl'); const sum = (d ? +d.dataset.n : 0) + n; d?.remove(); if (!sum) return;
+  d = document.createElement('span'); d.className = 'dl' + (sum < 0 ? ' neg' : ''); d.dataset.n = sum; d.textContent = (sum > 0 ? '+' : '−') + Math.abs(sum); el.append(d); setTimeout(() => d.remove(), 2400);
+}
 function addRes(k, n) {
   if (n > 0) audio.sfx('gain');
   G.res[k] = Math.max(0, G.res[k] + n);
-  const el = $('#r-' + k); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  const el = $('#r-' + k); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); if (n) deltaTag(el, n);
   refreshHUD();
 }
 const canPay = c => Object.entries(c).every(([k, n]) => G.res[k] >= n);
 const pay = c => Object.entries(c).forEach(([k, n]) => addRes(k, -n));
-function addComm(n) { G.comm += n; checkJoin(); checkUnlocks(); refreshHUD(); }
+function addComm(n) { G.comm += n; if (n) deltaTag($('#r-comm'), n); checkJoin(); checkUnlocks(); refreshHUD(); }
 function phaseAction() {
   const h = hour(), d = dayN();
   ff = h >= 5 && h < 18.9 ? { to: d * 24 + 19 } : { to: (h >= 18.9 ? d * 24 + 24 : d * 24) + 6 };
@@ -2801,7 +3189,7 @@ function checkUnlocks(silent = false) {
     const id = ci + '-' + pi;
     if (G.pages.includes(id) || (p.u && !(s[p.u[0]] >= p.u[1]))) return;
     G.pages.push(id);
-    if (!silent) { audio.sfx('page'); toast(`Nova página nas Cartas: <i>${ch.title}</i>`); $('#badge').hidden = false; }
+    if (!silent) { audio.sfx('page'); toast(`Nova página nas Cartas: <i>${ch.title}</i>`); $('#badge').hidden = false; G.newPage = true; }
   }));
 }
 function chapters() {
@@ -2814,20 +3202,20 @@ let bookCh = 0, bookPg = 0;
 function openBook() {
   audio.sfx('page'); tutBook = true;
   $('#badge').hidden = true;
-  const el = openModal('<div class="book" role="dialog" aria-label="Cartas de Antioquia"></div>', null, true);
+  const el = openModal('<div class="book" role="dialog" aria-label="Cartas de Antioquia"></div>', null, true); G.newPage = false; diaryTab = 'cartas'; diaryNav('cartas');
   renderBook(el);
 }
 function renderBook(el) {
-  const chs = chapters(), per = innerWidth < 760 ? 1 : 2, ch = chs[bookCh], cl = el.querySelector('.chlist'), keep = cl ? [cl.scrollTop, cl.scrollLeft] : [0, 0];
+  const chs = chapters(), per = 1, ch = chs[bookCh], cl = el.querySelector('.chlist'), keep = cl ? [cl.scrollTop, cl.scrollLeft] : [0, 0];
   const pageHTML = (p, n) => !p ? '<div class="page empty"></div>' : p.open
     ? `<div class="page"><div class="pgb">${p.title ? `<h4 class="pt">${p.title}</h4>` : ''}${p.text ? `<p class="txt">${p.text}</p>` : ''}${p.verse ? `<blockquote>“${p.verse}”<cite>${p.ref}</cite></blockquote>` : `<p class="lref">${p.ref}</p>`}</div><span class="pn">${n}</span></div>`
     : `<div class="page locked"><div class="pgb"><div class="lk">🔒</div><div>Página ainda não revelada</div><div class="h">${p.hint || ''}</div></div><span class="pn">${n}</span></div>`;
   const pages = [];
   for (let i = 0; i < per; i++) pages.push(pageHTML(ch.pages[bookPg + i], bookPg + i + 1));
   el.innerHTML = `<button class="x" aria-label="Fechar">✕</button>
-    <div><h2>Cartas</h2><div class="chlist">${chs.map((c, i) => { const n = c.pages.filter(p => p.open).length, t = c.pages.length; return `<button class="ch ${i === bookCh ? 'sel' : ''} ${n ? '' : 'locked'}" data-i="${i}"><span class="cover" style="--c:${c.color}">${c.glyph}</span><span class="meta"><b>${c.title}</b><small><span>${n === 0 ? 'Bloqueado' : n === t ? 'Completo' : 'Ativo'}</span><span>${n} / ${t}</span></small></span></button>`; }).join('')}</div></div>
+    <div class="chside"><h2>Cartas</h2><div class="chlist">${chs.map((c, i) => { const n = c.pages.filter(p => p.open).length, t = c.pages.length; return `<button class="ch ${i === bookCh ? 'sel' : ''} ${n ? '' : 'locked'}" data-i="${i}"><span class="cover" style="--c:${c.color}">${c.glyph}</span><span class="meta"><b>${c.title}</b><small><span>${n === 0 ? 'Bloqueado' : n === t ? 'Completo' : 'Ativo'}</span><span>${n} / ${t}</span></small></span></button>`; }).join('')}</div></div>
     <div class="spread"><h3>${ch.title}</h3>${ch.pages.some(p => p.open) ? relFig(BOOK_FIG[bookCh], 'bk-fig') : ''}<div class="pages">${pages.join('')}</div>
-    <div class="bnav"><button class="ghost say" style="margin:0 8px 0 0;width:auto;height:auto;border-radius:4px;font-size:13px;padding:6px 10px;color:var(--paper-ink);border-color:rgba(90,70,40,.4);background:none">🔊 Ouvir</button><button class="pv" aria-label="Página anterior" ${bookPg === 0 ? 'disabled' : ''}>‹</button><span>${bookPg + 1}${per > 1 && ch.pages.length > bookPg + 1 ? '–' + Math.min(ch.pages.length, bookPg + per) : ''} de ${ch.pages.length}</span><button class="nx" aria-label="Próxima página" ${bookPg + per >= ch.pages.length ? 'disabled' : ''}>›</button></div></div>`;
+    <div class="bnav"><button class="ghost say" style="margin:0 8px 0 0;width:auto;height:auto;border-radius:4px;font-size:13px;padding:6px 10px;color:var(--paper-ink);border-color:rgba(90,70,40,.4);background:none">Ouvir</button><button class="pv" aria-label="Página anterior" ${bookPg === 0 ? 'disabled' : ''}>‹</button><span>${bookPg + 1}${per > 1 && ch.pages.length > bookPg + 1 ? '–' + Math.min(ch.pages.length, bookPg + per) : ''} de ${ch.pages.length}</span><button class="nx" aria-label="Próxima página" ${bookPg + per >= ch.pages.length ? 'disabled' : ''}>›</button></div></div>`;
   el.querySelector('.x').onclick = closeModal; el.querySelector('.chlist').scrollTo(keep[1], keep[0]);
   el.querySelectorAll('.ch').forEach(b => b.onclick = () => { bookCh = +b.dataset.i; bookPg = 0; renderBook(el); });
   el.querySelector('.say').onclick = e => speak([...el.querySelectorAll('.page:not(.locked) .pgb')].map(n => n.textContent).join(' ') || 'Página ainda não revelada.', e.currentTarget);
@@ -3164,12 +3552,12 @@ function advanceStory(n) {
   const k = G.story[n.name] || 0; if (k >= st.steps.length) return;
   G.story[n.name] = k + 1;
   setTimeout(() => toast(`<span class="v">${st.steps[k]}</span><span class="ref">História de ${n.name} · ${k + 1} de ${st.steps.length}</span>`, 8000), 900);
-  if (k + 1 === st.steps.length) setTimeout(() => { toast(`A história de <b>${n.name}</b> está completa no Álbum. <span class="dim">+8 ✦</span>`); addComm(8); audio.sfx('join'); }, 2600);
+  if (k + 1 === st.steps.length) setTimeout(() => { toast(`A história de <b>${n.name}</b> está completa em Pessoas, no Diário. <span class="dim">+8 ✦</span>`); addComm(8); audio.sfx('join'); }, 2600);
 }
-const visitMat = new THREE.SpriteMaterial({ map: canvasTex(128, (x) => { x.beginPath(); x.arc(64, 64, 54, 0, Math.PI * 2); x.fillStyle = 'rgba(16,32,34,.86)'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#ffdf9e'; x.stroke(); x.fillStyle = '#ffdf9e'; x.font = 'bold 64px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦', 64, 68); }, false), depthTest: false, transparent: true });
-visitMat.color.setScalar(1.3);
-const askMat = new THREE.SpriteMaterial({ map: canvasTex(128, (x) => { x.beginPath(); x.arc(64, 64, 54, 0, Math.PI * 2); x.fillStyle = 'rgba(16,32,34,.86)'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#8fd3e0'; x.stroke(); x.fillStyle = '#8fd3e0'; x.font = 'bold 72px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 64, 70); }, false), depthTest: false, transparent: true });
-askMat.color.setScalar(1.3);
+const visitMat = new THREE.SpriteMaterial({ map: canvasTex(128, (x) => { x.beginPath(); x.arc(64, 64, 55, 0, Math.PI * 2); x.fillStyle = '#fbf4e4'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#c98f2c'; x.stroke(); x.fillStyle = '#b06a1c'; x.font = 'bold 64px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦', 64, 68); }, false), depthTest: false, transparent: true });
+visitMat.color.setScalar(0.9);
+const askMat = new THREE.SpriteMaterial({ map: canvasTex(128, (x) => { x.beginPath(); x.arc(64, 64, 55, 0, Math.PI * 2); x.fillStyle = '#fbf4e4'; x.fill(); x.lineWidth = 7; x.strokeStyle = '#2f7389'; x.stroke(); x.fillStyle = '#2f5f69'; x.font = 'bold 72px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?', 64, 70); }, false), depthTest: false, transparent: true });
+askMat.color.setScalar(0.9);
 const ga = (L, m, f) => L.f ? f : m;
 function spawnCurious(c, node) {
   const L = LISTENERS[c.t], n = new NPC(c.name, `${L.role} · ${ga(L, 'curioso', 'curiosa')}`, L.ask, L.robe, L.cloth, L.skin, false, node || pick(['M2', 'M3', 'M4', 'M5', 'Q1', 'Q2']));
@@ -3215,7 +3603,7 @@ function playTalk(force) {
   let over = false, qi = 0, score = 0;
   const QS = shuffle(L.qs.slice()).slice(0, 2); // two of the three questions, so the same passer-by is not the same talk
   const el = openModal(`<div class="card talk"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Conversa no cais</p>
-    <div class="who">${portrait({ colors: L, look })}<div><b>${name}</b><small>${L.role}</small></div></div>
+    <div class="who">${portrait({ name })}<div><b>${name}</b><small>${L.role}</small></div></div>
     <p class="say"></p><div class="opts"></div><p class="msg"></p></div>`, () => { over = true; st.end(); }, false, true);
   const narrow = innerWidth < 760; // phones: the card covers the bottom half, so frame the pair higher and wider
   const st = stage(narrow ? [-7, 12.4, 10.5, 0.95, 0.2] : [-6.2, 10.6, 7, 0.95, 0.2], [-7.65, 10.6, Math.PI / 2], null, 'talk');
@@ -3282,25 +3670,22 @@ function readLetter() {
   el.querySelector('.go').onclick = () => { G.lettersRead++; toast('A carta foi guardada no livro de Cartas. <span class="dim">+3 ✦</span>'); closeModal(); addComm(3); };
 }
 const hex = c => '#' + c.toString(16).padStart(6, '0');
-function portrait(n) {
-  const { robe, cloth, skin } = n.colors, L = n.look || {}, h = hex(L.hair ?? 0x3d2a1b);
-  const tunic = L.coat ? '#ece3cf' : hex(robe), sash = L.coat && lum(cloth) > 0.72 ? '#8a5a34' : hex(cloth);
-  return `<svg class="ptr" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="${n.visitor ? '#2c3f3a' : '#1d3335'}"/>`
-    + (L.veil ? `<path d="M12 62Q11 24 30 13Q49 24 48 62Z" fill="${hex(robe)}"/>` : L.long ? `<path d="M17 25Q15 41 22 44H38Q45 41 43 25Z" fill="${h}"/>` : '')
-    + `<path d="M7 62Q9 41 30 39Q51 41 53 62Z" fill="${L.coat ? hex(robe) : tunic}"/>`
-    + (L.coat ? `<path d="M25 40Q30 42 35 40L33 62H27Z" fill="${tunic}"/>` : '') + `<rect x="17" y="51" width="26" height="3.5" fill="${sash}"/>`
-    + `<circle cx="30" cy="27" r="12.5" fill="${hex(skin)}"/>`
-    + (L.hood ? `<path d="M16.5 28A13.5 13.5 0 0 1 43.5 28Q30 20 16.5 28Z" fill="${hex(cloth)}"/>` : L.veil ? `<path d="M15 32Q13 12 30 11Q47 12 45 32Q43 19 30 18Q17 19 15 32Z" fill="${hex(robe)}"/>` : `<path d="M17.4 25A12.6 12.6 0 0 1 42.6 25Q30 17 17.4 25Z" fill="${h}"/>`)
-    + (L.band && !L.hood ? `<path d="M18 20.5Q30 16.5 42 20.5" stroke="${hex(cloth)}" stroke-width="2.4" fill="none"/>` : '')
-    + (L.beard ? `<path d="M19.5 29Q20.5 42 30 43Q39.5 42 40.5 29Q35 34 30 34Q25 34 19.5 29Z" fill="${h}"/>` : '')
-    + `<circle cx="25.5" cy="27" r="1.8" fill="#1e160f"/><circle cx="34.5" cy="27" r="1.8" fill="#1e160f"/></svg>`;
+const FACE = { // art/faces.webp: 6 x 4 portraits; a negative number is the mirrored one
+  'Barnabé': 0, 'Saulo': 1, 'Lúcio': 2, 'Simeão Níger': 3, 'Manaém': 4, 'Cloé': 5, 'Teódoto': 6, 'João Marcos': 7, 'Lucas': 8, 'Nicolau': -4, 'Irene': 9, 'Rufo': 21, 'Alexandre': -21, 'Tais': 16, 'Dídimo': 14, 'Hermes': 15, 'Cleonice': 17, 'Eutíquia': 23, 'Zenas': -8, 'Ágabo': 12, 'Pedro': 13, 'Pregoeiro': 22,
+};
+const FACE_T = [18, 19, 11, 20, 10, 21]; // by kind of passer-by, in the order of LISTENERS
+function faceOf(n) {
+  if (n.face2 != null) return n.face2; if (FACE[n.name] != null) return FACE[n.name];
+  const t = LISTENERS.findIndex(L => L.names.includes(n.name)); return t < 0 ? null : LISTENERS[t].names.indexOf(n.name) % 2 ? -FACE_T[t] : FACE_T[t];
 }
+function portrait(n, cls = 'ptr') { const f = faceOf(n) ?? 7, k = Math.abs(f); return `<i class="${cls} face${f < 0 ? ' mir' : ''}" style="--x:${k % 6};--y:${Math.floor(k / 6)}"></i>`; }
 function openAlbum() {
-  const el = openModal(`<div class="card album"><button class="x" aria-label="Fechar">✕</button><h2>Álbum da comunidade</h2><p class="hint">${npcs.filter(n => !n.visitor).length} irmãos. Acolha cada um à noite para conhecer sua história.</p><div class="mems">${npcs.map((n, i) => {
+  const el = openModal(`<div class="card album"><button class="x" aria-label="Fechar">✕</button><h2>Pessoas</h2><p class="hint">${npcs.filter(n => !n.visitor).length} irmãos. Acolha cada um à noite para conhecer sua história.</p><div class="mems">${npcs.map((n, i) => {
     const st = STORIES[n.name], k = G.story[n.name] || 0;
     const story = st ? `<em>${k ? st.steps[k - 1] : `Tem uma história para contar. Acolha ${n.name} quando ele pedir ajuda.`}</em><span class="tag">História ${k} de ${st.steps.length}</span>` : `<em>${n.visitor ? n.quote : `“${n.quote}”`}</em>`;
     return `<div class="mem">${portrait(n)}<div class="mi"><b>${n.name}</b><small>${n.away ? 'em viagem · ' : n.visitor && !n.curious ? 'visitante · ' : ''}${n.role}${(pl => pl ? ' · trabalha: ' + BUILDS[pl.used].name : '')(plots.find(pl => pl.worker === n.name))}</small>${story}<div class="mrow"><span class="tag">${n.visitor ? 'De passagem' : `Acolhido ${G.helped[n.name] || 0}×`}</span><button class="find" data-i="${i}">Ver na cidade</button></div></div></div>`;
   }).join('')}</div></div>`, null, true);
+  diaryNav('pessoas');
   el.querySelectorAll('.find').forEach(b => b.onclick = () => { const n = npcs[+b.dataset.i]; closeModal(); if (n) focusOn(n.g.position.x, n.g.position.z, 16); });
 }
 
@@ -3391,7 +3776,8 @@ function toScreen(pos, dy = 0) { _v.set(pos.x, pos.y + dy, pos.z).project(camera
 function floatAt(pos, text, dy) { const [x, y] = toScreen(pos, dy), e = document.createElement('div'); e.className = 'float'; e.textContent = text; e.style.left = x + 'px'; e.style.top = y + 'px'; document.body.append(e); setTimeout(() => e.remove(), 1600); }
 function openPop(sx, sy, title, sub, text, acts, anchor = null) {
   const p = $('#pop');
-  p.innerHTML = `<div class="pop-h">${title}</div>${sub ? `<div class="pop-r">${sub}</div>` : ''}${text ? `<p class="pop-t">${text}</p>` : ''}<div class="pop-acts"></div>`;
+  const pf = faceOf({ name: title }), ph = HOT.find(h => h.name === title), pr = Object.values(RES_INFO).findIndex(r => title.startsWith(r[0] + ':'));
+  p.innerHTML = `${pf != null ? portrait({ name: title }, 'pop-pic') : ph ? ic(EMO[Object.keys(EMO).find(k => HOT_ICON[ph.id].startsWith(k))], 'pop-pic') : pr >= 0 ? ic(pr, 'pop-pic') : ''}<div class="pop-h">${title}</div>${sub ? `<div class="pop-r">${sub}</div>` : ''}${text ? `<p class="pop-t">${text}</p>` : ''}<div class="pop-acts"></div>`;
   for (const a of acts) {
     if (a.header) { p.querySelector('.pop-acts').insertAdjacentHTML('beforeend', `<div class="lbl2">${a.header}</div>`); continue; }
     const b = document.createElement('button'); b.className = 'act ' + (a.cls || ''); b.disabled = !a.enabled;
@@ -3437,41 +3823,31 @@ function openPlot(p, sx, sy) {
 }
 let modalClose = null, backdropCloses = false;
 function openModal(html, onClose = null, backdrop = false, mini = false) {
+  const turning = !!$('#modal .dnav'); // turning a page of the notebook must not fade the whole notebook in again
   closeModal(); closePop();
-  const m = $('#modal'); m.innerHTML = html; m.hidden = false; m.classList.toggle('mini', mini); if (mini) audio.focus(0, /hymn|loom|thread/.test(html) ? 0 : 0.15); modalOpen = true; modalClose = onClose; backdropCloses = backdrop;
+  const m = $('#modal'); m.innerHTML = html; m.hidden = false; m.classList.toggle('mini', mini); m.classList.toggle('turn', turning); document.body.classList.toggle('playing', mini); document.body.classList.toggle('reading', !mini); if (mini) audio.focus(0, /hymn|loom|thread/.test(html) ? 0 : 0.15); modalOpen = true; modalClose = onClose; backdropCloses = backdrop;
   m.querySelectorAll('.x').forEach(b => b.onclick = closeModal);
   return m.firstElementChild;
 }
 function closeModal() {
   const m = $('#modal'); if (m.hidden) return;
-  m.hidden = true; m.innerHTML = ''; modalOpen = false; audio.focus(); window.speechSynthesis?.cancel();
+  m.hidden = true; m.innerHTML = ''; modalOpen = false; document.body.classList.remove('playing', 'reading'); audio.focus(); window.speechSynthesis?.cancel();
   const f = modalClose; modalClose = null; f?.();
 }
 $('#modal').addEventListener('pointerdown', e => { if (e.target.id === 'modal' && backdropCloses) closeModal(); });
 function openHelp() {
   const el = openModal(`<div class="card" style="text-align:left"><button class="x" aria-label="Fechar">✕</button><h2>Como jogar</h2>
     <ul class="howto">
-      <li><b>De dia</b>: clique nos anéis dourados. Pesque no píer, asse pães no forno, colha no olival, teça no tear e copie versículos. A câmera vai até o lugar e você vê o trabalho acontecer.</li>
-      <li><b>Ao fim da tarde</b>: encha as lamparinas da rua das colunas. <b>À noite</b>: cante hinos no pátio da igreja.</li>
-      <li><b>Ao entardecer</b>: o azeite acende as lamparinas e a igreja se reúne para o ágape. Cada irmão come um pão; peixes deixam a mesa mais farta.</li>
-      <li><b>À noite</b>: moradores mostram ícones flutuantes pedindo oração 🙏, pão 🍞, consolo 💧 ou ensino 📜.</li>
-      <li><b>Cartas</b>: páginas se revelam com o que você faz. Algumas só em certos horários.</li>
-      <li><b>Construir</b>: oliveiras, lamparinas, pérgolas e casas nos terrenos marcados.</li>
-      <li><b>Igreja e ofícios</b>: amplie o local de reunião em 4 níveis na casa da igreja. Nos terrenos, construa oficinas: um irmão trabalha lá e produz todo amanhecer. Venda e compre no mercado do cais.</li>
-      <li><b>Notícias e evangelismo</b>: a faixa de notícias conta o que acontece na cidade e na missão (clique para ver as últimas); de dia, o pregoeiro lê as notícias na rua das colunas. No mercado do cais, converse com quem passa: a melhor resposta depende de quem escuta. Quem se interessa ganha um <b>?</b> azul. Convide para o ágape (1 pão) e, depois de 2 ágapes, vira irmão.</li>
-      <li><b>Eventos da cidade</b>: em alguns dias chega uma caravana de Palmira, passa uma legião, há um casamento no bairro ou um incêndio. A faixa de notícias e o pregoeiro avisam; procure o anel dourado e ajude. No incêndio, forme a corrente de baldes da fonte até a casa.</li>
-      <li><b>Estações</b>: a cada 4 dias muda a estação, com clima, cores e uma festa no 3º dia.</li>
-      <li><b>Relíquias</b> (ânfora no canto, ou R): 40 objetos em 9 coleções, para girar em 3D e ler. Algumas chegam com a história e com as cartas da viagem; outras estão nos embrulhos do mascate, no mercado do cais; e às vezes algo brilha num canto da cidade. A cada ágape, um irmão conta a memória de uma relíquia; em 20 delas dá para descobrir sozinho com “Examinar de perto”: girar, recompor peças, ordenar ou ligar pares. Memórias relacionadas revelam conexões.</li>
-      <li><b>Estante das relíquias</b>: com a casa da igreja no nível 2, as relíquias que você tem aparecem expostas ao lado dela, na própria cidade. Clique na estante: a câmera entra no <b>Museu da igreja</b>, uma sala própria com todas as peças em 3D; toque numa para ler.</li>
-      <li><b>Álbum</b>: a ficha de cada morador. Alguns têm uma história que avança quando você os acolhe.</li>
-      <li><b>Câmera</b>: modo foto e passeio pela cidade. O passeio começa sozinho quando ninguém mexe por 1 minuto; qualquer toque encerra.</li>
-      <li><b>Ajustes</b>: qualidade gráfica (o modo leve deixa o jogo fluido em celulares) e volume.</li>
-      <li><b>Comunhão ✦</b>: a cada 15, um novo irmão chega pelo porto.</li>
-      <li><b>Moedas</b>: a coleta de cada amanhecer (1 moeda a cada 2 irmãos), vender no mercado do cais, oficinas nos terrenos, missões do dia e eventos. Toque num recurso no topo para ver de onde ele vem.</li>
-      <li><b>Atividades</b> (botão laranja no topo): lista todos os mini-games com horário e recompensa, e as 3 missões do dia.</li>
-      <li><b>Som</b>: música, rio, pássaros e grilos são gerados pelo próprio jogo. Ajuste na engrenagem ou aperte M.</li>
+      <li><b>Perdido?</b> Siga o bilhete amarelo no canto: ele sempre mostra um bom próximo passo e leva até lá.</li>
+      <li><b>De dia</b>: toque nas placas da cidade. Asse, pesque, colha, copie, atenda na estante de rolos e passe na feira do cais.</li>
+      <li><b>Ao entardecer</b>: reúna a igreja. Cada pessoa come um pão, e a comunhão ✦ cresce. A cada 15 ✦ chega um irmão novo.</li>
+      <li><b>À noite</b>: quem tem um ícone sobre a cabeça precisa de oração, pão, consolo ou ensino.</li>
+      <li><b>Diário</b>: tarefas do dia, quatro metas em cada lugar, pessoas, cartas, relíquias e selos. Tudo num caderno só.</li>
+      <li><b>Moedas</b>: vêm da feira, das metas, das oficinas e da coleta do amanhecer. Servem para ampliar a igreja, construir e enfeitar a cidade.</li>
+      <li><b>Enfeites</b>: compre na feira e escolha onde colocar. No modo Construir, toque numa peça para guardá-la.</li>
+      <li><b>Curiosos</b>: quem conversa no cais pode ganhar um <b>?</b> azul. Convide para dois ágapes e a pessoa entra para a igreja.</li>
     </ul>
-    <p class="keys">Arrastar ou WASD: andar pela cidade · Botão direito, dois dedos ou Q/E: girar · Roda ou pinça: zoom no ponteiro · Dois cliques: ir até o lugar · Placas: abrir o lugar · B: construir · C: Cartas · R: Relíquias · M: som · H: ajuda · Esc: fechar</p>
+    <p class="keys">Arrastar ou WASD: andar pela cidade · Botão direito, dois dedos ou Q/E: girar · Roda ou pinça: zoom no ponteiro · Dois cliques: ir até o lugar · Placas: abrir o lugar · B: construir · J: Diário · C: Cartas · R: Relíquias · M: som · H: ajuda · Esc: fechar</p>
     <button class="ghost reset">Recomeçar do zero</button></div>`, null, true);
   const r = el.querySelector('.reset');
   r.onclick = () => {
@@ -3487,7 +3863,7 @@ function refreshHUD() {
   $('#comm').textContent = G.comm;
   $('#commBar').style.width = (G.joined >= JOINERS.length ? G.comm % 100 : (G.comm % 15) / 15 * 100) + '%';
   for (const k of ['moeda', 'pao', 'peixe', 'azeite', 'perg']) $('#r-' + k + ' b').textContent = G.res[k];
-  $('#clock').textContent = `${isRaining() ? '☂︎' : isNight() ? '☾' : '☀︎'}  Dia ${dayN()} · ${SEASONS[seasonIdx()].name} · ${fmtH(h)}`;
+  $('#clock').textContent = `Dia ${dayN()}, ${fmtH(h)}`; $('#season').textContent = isFestival() ? `Festa: ${SEASONS[seasonIdx()].fest}` : SEASONS[seasonIdx()].name;
   const nm = npcs.filter(n => !n.visitor).length, cap = LEVELS[G.church].cap;
   const cur = G.curious.length;
   $('#members').textContent = `${nm} irmãos${cur ? ` · ${cur} ${cur > 1 ? 'curiosos' : 'curioso'}` : ''} · ${cap} lugares na casa`; $('#members').classList.toggle('full', nm > cap);
@@ -3495,14 +3871,15 @@ function refreshHUD() {
   if (isFestival()) ev.textContent = `Festa hoje: ${SEASONS[seasonIdx()].fest}`; else if (E) ev.textContent = `Hoje: ${E.name} · ${E.h[0]}h–${Math.floor(E.h[1])}h`;
   const btn = $('#phaseBtn');
   btn.disabled = !!ff;
+  { const k = inHours(5, 18.9) ? 17 : 6, q = btn.querySelector('.ic'); q.style.setProperty('--x', k % 8); q.style.setProperty('--y', k >> 3); }
   btn.querySelector('span').textContent = ff ? (inHours(5, 19) ? 'O dia passa…' : 'A noite passa…') : inHours(5, 18.9) ? 'Reunir a Igreja' : 'Iniciar o Dia';
-  $('#speedBtn').textContent = SPEEDS[G.speedIdx] ? SPEEDS[G.speedIdx] + '×' : '❚❚';
+  $('#speedBtn').textContent = SPEEDS[G.speedIdx] ? `Velocidade ${SPEEDS[G.speedIdx]}×` : 'Tempo pausado'; { const k = isRaining() ? 8 : isNight() ? 7 : 6, b = $('#sunBtn'); if (b.dataset.k != k) { b.dataset.k = k; b.innerHTML = ic(k); } }
   if (!$('#dial').hidden) renderDial();
 }
 function renderDial() {
   const a = (hour() - 12) * 15 * Math.PI / 180, k = $('#knob');
   k.setAttribute('cx', (Math.sin(a) * 58).toFixed(2)); k.setAttribute('cy', (-Math.cos(a) * 58).toFixed(2));
-  $('#dialTime').textContent = fmtH(hour()); $('#dialIcon').textContent = isNight() ? '☾' : '☀︎';
+  $('#dialTime').textContent = fmtH(hour());
 }
 $('#dayArc').setAttribute('d', arcPath(-90, 180, 58));
 $('#nightArc').setAttribute('d', arcPath(90, 180, 58));
@@ -3515,19 +3892,19 @@ $('#nightArc').setAttribute('d', arcPath(90, 180, 58));
 }
 $('#lampMul').addEventListener('input', e => { G.lampMul = +e.target.value; });
 $('#phaseBtn').onclick = phaseAction;
-$('#bookBtn').onclick = openBook;
 $('#howBtn').onclick = () => { $('#snd').hidden = true; $('#soundBtn').classList.remove('on'); openHelp(); };
-$('#timeBtn').onclick = () => { const d = $('#dial'); d.hidden = !d.hidden; $('#timeBtn').classList.toggle('on', !d.hidden); $('#lampMul').value = G.lampMul; refreshHUD(); };
+$('#sunBtn').onclick = () => { const d = $('#dial'); d.hidden = !d.hidden; $('#lampMul').value = G.lampMul; refreshHUD(); };
 $('#speedBtn').onclick = () => { G.speedIdx = (G.speedIdx + 1) % SPEEDS.length; refreshHUD(); };
 let buildView = null;
 function toggleBuild(on = !buildMode) {
+  if (on) stopPlacing(); document.body.classList.toggle('building', on);
   buildMode = on; $('#buildBtn').classList.toggle('on', on); closePop();
   plots.forEach(p => { p.marker.visible = on && !p.used; });
   if (on) { // pull back to see every free plot; the old view comes back on exit
     buildView = camState(); const free = plots.filter(p => !p.used), pts = free.length ? free : plots;
     focus = { x: pts.reduce((a, p) => a + p.x, 0) / pts.length, z: pts.reduce((a, p) => a + p.z, 0) / pts.length + 3, dist: Math.min(72, 64 / Math.sqrt(Math.min(1, camera.aspect))), polar: 0.55, speed: 2.2 }; // portrait screens need more distance
   } else if (buildView) { const v = buildView; buildView = null; focus = { x: v[0], z: v[1], dist: v[2], polar: v[3], az: v[4], speed: 2.2 }; }
-  if (on) toast(plots.some(p => !p.used) ? 'Modo construção: clique num terreno marcado.' : 'Todos os terrenos já foram usados.');
+  if (on) toast(plots.some(p => !p.used) ? 'Modo construção: clique num terreno marcado. Clicar num enfeite guarda a peça.' : 'Todos os terrenos já foram usados.');
 }
 $('#buildBtn').onclick = () => toggleBuild();
 const setPhoto = on => { document.body.classList.toggle('photo', on); $('#photoExit').hidden = !on; tiltH.enabled = tiltV.enabled = on && quality() !== 'leve'; if (!on) { stopTour(); $('#photoExit').textContent = '✕ Sair do modo foto'; } closePop(); };
@@ -3537,7 +3914,6 @@ $('#photoGo').onclick = () => { closeCamMenu(); setPhoto(true); };
 $('#tourGo').onclick = () => { closeCamMenu(); startTour(); };
 $('#homeGo').onclick = () => { closeCamMenu(); focus = { x: -1, z: -2, dist: Math.min(72, 52 / Math.sqrt(Math.min(1, camera.aspect))), polar: 0.72, az: 0.36, speed: 2.2 }; };
 $('#photoExit').onclick = () => setPhoto(false);
-$('#albumBtn').onclick = openAlbum;
 function syncSoundUI() {
   $('#volMusic').value = G.vol.music; $('#volAmb').value = G.vol.amb; $('#volSfx').value = G.vol.sfx;
   $('#muteBtn').textContent = G.muted ? 'Ligar o som' : 'Silenciar tudo';
@@ -3561,6 +3937,7 @@ function applyQuality() {
   const samples = q === 'leve' ? 0 : 4;
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
   if (q === 'leve') tiltH.enabled = tiltV.enabled = false;
+  paint.uniforms.brush.value = q === 'leve' ? 0 : 1; paint.uniforms.px.value.set(1.55 / (innerWidth * pr), 1.55 / (innerHeight * pr)).multiplyScalar(pr / 1.25);
   document.querySelectorAll('#qSeg button').forEach(b => b.classList.toggle('on', b.dataset.q === G.quality));
   $('#qNote').textContent = G.quality ? '' : `Automático: ${Q_NAME[quality()]} neste aparelho.`;
 }
@@ -3588,6 +3965,7 @@ function pickAt(x, y) {
   if (crier.g.visible) list.push(crier.g);
   if (findFx.visible) list.push(findFx);
   if (MUSEUM.g.visible) list.push(MUSEUM.g);
+  if (buildMode) list.push(...decoObjs);
   if (buildMode) list.push(...plots.filter(p => !p.used).map(p => p.hit));
   for (const h of raycaster.intersectObjects(list, true)) { let o = h.object; while (o && !o.userData.pick) o = o.parent; if (o) return o.userData.pick; }
   return null;
@@ -3604,6 +3982,7 @@ canvas.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
 canvas.addEventListener('pointerup', e => {
   const d = ptr.down; ptr.down = null;
   if (!d || modalOpen || e.button !== 0 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
+  if (placing) return placeAt(e.clientX, e.clientY);
   const p = pickAt(e.clientX, e.clientY); if (!p) return;
   $('#tip').hidden = true; audio.sfx('click');
   if (p.type === 'hot') openHotspot(p.ref, e.clientX, e.clientY);
@@ -3611,10 +3990,12 @@ canvas.addEventListener('pointerup', e => {
   else if (p.type === 'plot') openPlot(p.ref, e.clientX, e.clientY);
   else if (p.type === 'find') takeFind();
   else if (p.type === 'museum') enterMuseum();
+  else if (p.type === 'deco') storeDeco(p.ref.d);
 });
 function hover() {
   if (!ptr.dirty || ptr.down || modalOpen) return;
   ptr.dirty = false;
+  if (placing) { const q = groundAt(ptr.x, ptr.y); if (q) placing.g.position.set(q[0], isFree(q[0], q[1], 0.5) ? 0 : 0.35, q[1]); $('#tip').hidden = true; return; }
   const p = pickAt(ptr.x, ptr.y), tip = $('#tip');
   canvas.style.cursor = p ? 'pointer' : '';
   if (!p) { tip.hidden = true; return; }
@@ -3629,11 +4010,13 @@ addEventListener('keydown', e => {
   if (menuOn && !modalOpen) return;
   if (tour) { setPhoto(false); return; }
   keys[e.code] = true;
+  if (e.code === 'Escape' && placing) return stopPlacing();
   if (e.code === 'Escape') { if (document.body.classList.contains('photo')) setPhoto(false); else if (modalOpen) closeModal(); else { closePop(); if (buildMode) toggleBuild(false); } }
   if (modalOpen) return;
   if (e.code === 'KeyB') toggleBuild();
   if (e.code === 'KeyC') openBook();
   if (e.code === 'KeyR') openRelics();
+  if (e.code === 'KeyJ') openDiary('hoje');
   if (e.code === 'KeyM') toggleMute();
   if (e.code === 'KeyH') openHelp();
 });
@@ -3661,7 +4044,7 @@ function clampCam() {
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth, innerHeight);
-  tiltH.uniforms.h.value = 2.6 / innerWidth; tiltV.uniforms.v.value = 2.6 / innerHeight;
+  tiltH.uniforms.h.value = 2.6 / innerWidth; tiltV.uniforms.v.value = 2.6 / innerHeight; applyQuality();
 });
 
 /* ========================= lighting over the day ========================= */
@@ -3686,7 +4069,7 @@ function updateLighting() {
   hemi.color.lerpColors(a[4], b[4], t); hemi.groundColor.lerpColors(a[5], b[5], t); hemi.intensity = lerp(a[6], b[6], t);
   if (h >= 5 && h < 19) { const ang = (h - 5) / 14 * Math.PI; sun.position.set(Math.cos(ang) * 50, Math.max(8, Math.sin(ang) * 55), 28); }
   else { const ang = ((h - 19 + 24) % 24) / 10 * Math.PI; sun.position.set(-Math.cos(ang) * 50, Math.max(10, Math.sin(ang) * 50), 22); }
-  lampOn = h < 12 ? 1 - smooth(5.3, 6.9, h) : smooth(17.7, 19.3, h);
+  lampOn = h < 12 ? 1 - smooth(5.3, 6.9, h) : smooth(17.7, 19.3, h); paint.uniforms.day.value = 1 - lampOn;
   if (rainAmt > 0.01) { _rc.lerpColors(RAIN_DAY, RAIN_NIGHT, lampOn); scene.background.lerp(_rc, 0.6 * rainAmt); scene.fog.color.copy(scene.background); sun.intensity *= 1 - 0.6 * rainAmt; hemi.intensity *= 1 - 0.2 * rainAmt; }
   scene.fog.near = 70 - 35 * rainAmt; scene.fog.far = 150 - 55 * rainAmt;
   const L = lampOn * (0.25 + 0.75 * G.lit) * G.lampMul;
@@ -4020,10 +4403,10 @@ function step(dt, t) {
   if (lampOn > 0.01) { const fa = ffGeo.attributes.position.array; ffBase.forEach(([x, y, z, ph], i) => { fa[i * 3] = x + Math.sin(t * 0.5 + ph) * 1.2; fa[i * 3 + 1] = y + Math.sin(t * 1.3 + ph * 2) * 0.35; fa[i * 3 + 2] = z + Math.cos(t * 0.4 + ph) * 1.2; }); ffGeo.attributes.position.needsUpdate = true; }
   ringT -= dt;
   for (const h of HOT) {
-    if (ringT <= 0) { h.live = h.actions().some(a => a.ok() && cdLeft(a.cd) <= 0); h.lab.lastChild.textContent = h.name; h.lab.classList.toggle('live', h.live); }
-    const [lx, ly] = toScreen(h.g.position, 2.6), show = h.g.visible && !modalOpen && !buildMode && !tour && _v.z < 1 && lx > 0 && lx < innerWidth && ly > 60 && ly < innerHeight - 40; // a sign over each place
+    if (ringT <= 0) { h.live = h.actions().some(a => a.ok() && cdLeft(a.cd) <= 0); h.lab.lastChild.textContent = h.name; h.lab.classList.toggle('live', h.live); if (h.id === 'event' && G.ev && h.lab.dataset.e !== G.ev.id) { h.lab.dataset.e = G.ev.id; h.lab.firstChild.outerHTML = ic(EV_N[G.ev.id]); } }
+    const [lx, ly] = toScreen(h.g.position, 2.6), show = h.g.visible && !modalOpen && !buildMode && !placing && !tour && _v.z < 1 && lx > 0 && lx < innerWidth && ly > 60 && ly < innerHeight - 130 && !(lx > innerWidth - (innerWidth < 641 ? 95 : 250) && ly < (innerWidth < 641 ? 380 : 510)) && !(lx < (innerWidth < 641 ? 150 : 270) && ly < (innerWidth < 641 ? 250 : 365)); // a sign over each place
     h.lab.hidden = !show; if (show) h.lab.style.transform = `translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px) translate(-50%,-100%)`;
-    h.mat.color.copy(h.live ? GOLD : GREY); h.mat.opacity = h.live ? 0.6 + 0.3 * Math.sin(t * 2.4) : 0.45;
+    h.mat.color.copy(h.live ? GOLD : GREY).multiplyScalar(1 - 0.5 * lampOn); h.mat.opacity = h.live ? 0.6 + 0.3 * Math.sin(t * 2.4) : 0.45;
     h.ring2.rotation.y = t * 0.6; h.ring.scale.setScalar(1 + (h.live ? 0.05 * Math.sin(t * 2.4) : 0));
   }
   if (ringT <= 0) ringT = 0.4;
@@ -4032,7 +4415,7 @@ function step(dt, t) {
   watchFps(dt);
   updateCine(dt); updateTour(dt); updateFocus(dt); keyPan(dt); clampCam(); controls.update(); hover(); anchorPop(); updateTutArrow();
   composer.render();
-  hudT -= dt; if (hudT <= 0) { hudT = 0.25; refreshHUD(); tutTick(); misTick(); chapTick(); sealTick(); relTick(); audio.update(controls.target.x, controls.target.z, rainAmt); checkUnlocks(); }
+  hudT -= dt; if (hudT <= 0) { hudT = 0.25; refreshHUD(); tutTick(); misTick(); chapTick(); sealTick(); relTick(); if (!modalOpen && G.tut >= TUT.length) placeTick(); nextTick(); audio.update(controls.target.x, controls.target.z, rainAmt); checkUnlocks(); }
   saveT -= dt; if (saveT <= 0) { saveT = 5; save(); }
 }
 
@@ -4143,11 +4526,11 @@ const TUT = [
   { t: 'Olhe ao redor', d: 'Arraste para andar pela cidade. Com o botão direito, ou dois dedos no celular, gire. A roda do mouse ou a pinça aproximam; dois cliques levam até o lugar.', done: () => tutMoved > 0 },
   { t: 'Asse pães no forno', d: 'O pão alimenta a igreja no ágape. Toque no anel dourado do Forno da Cloé.', hot: 'bakery', done: s => s.bake >= 1 },
   { t: 'Pesque no Orontes', d: 'Peixe deixa a mesa mais farta. Toque no anel dourado do píer.', hot: 'pier', done: s => s.fish >= 1 },
-  { t: 'Ganhe moedas', d: 'Moedas vêm do mercado, das oficinas e da coleta de cada amanhecer. Toque no anel do Mercado do cais e venda alguma coisa.', hot: 'market', done: s => s.sold >= 1 },
-  { t: 'Veja as atividades', d: 'O botão laranja “Atividades” mostra todos os mini-games, onde ganhar moedas e as missões do dia. Abra.', el: '#actBtn', done: () => tutActs },
+  { t: 'Ganhe moedas', d: 'Moedas vêm do mercado, das oficinas e da coleta de cada amanhecer. Toque na Feira do cais, abra as bancas e venda alguma coisa.', hot: 'market', done: s => s.sold >= 1 },
+  { t: 'Abra o Diário', d: 'Tudo fica no Diário: tarefas do dia, metas de cada lugar, pessoas, cartas e relíquias. Se tiver dúvida, siga o bilhete amarelo.', el: '#actBtn', done: () => tutActs },
   { t: 'Reúna a igreja', d: 'Ao entardecer, a igreja se reúne para o ágape: cada irmão come um pão e a comunhão ✦ cresce. Toque em “Reunir a Igreja”.', el: '#phaseBtn', done: s => G.gathering || s.agape >= 1 },
   { t: 'Acolha quem precisa', d: 'Um ícone sobre a cabeça é um pedido: oração 🙏, pão 🍞, consolo 💧 ou ensino 📜. Toque na pessoa que a seta mostra.', need: true, done: s => s.help >= 1 },
-  { t: 'Abra as Cartas', d: 'Cada coisa que você faz revela uma página da história de Antioquia. Toque no livro, no canto de cima.', el: '#bookBtn', done: () => tutBook },
+  { t: 'Abra as Cartas', d: 'Cada coisa que você faz revela uma página da história de Antioquia. No Diário, toque na aba Cartas.', el: '#actBtn', done: () => tutBook },
 ];
 function showTut() {
   const st = TUT[G.tut]; if (!st) return hideTut();
@@ -4177,8 +4560,8 @@ function tutFinish() {
       <li>A cada <b>15 ✦</b> de comunhão, um novo irmão chega pelo porto.</li>
       <li>Nos <b>terrenos</b> (botão de construir ou tecla B), erga oficinas onde os irmãos trabalham.</li>
       <li>Na <b>casa da igreja</b>, amplie o local de reunião quando ele ficar pequeno.</li>
-      <li>No <b>mercado do cais</b>, venda, compre e converse com quem passa.</li>
-      <li>Todo dia há <b>3 missões</b> com recompensa em moedas: veja em <b>Atividades</b>.</li>
+      <li>Na <b>feira do cais</b>, venda, compre e converse com quem passa.</li>
+      <li>Todo dia há <b>3 missões</b> com recompensa em moedas: veja no <b>Diário</b>.</li>
       <li>Fique de olho na <b>faixa de notícias</b>: alguns dias trazem eventos na cidade.</li>
     </ul>
     <button class="pill go">Vamos lá</button></div>`);
@@ -4201,15 +4584,16 @@ const ACTS = [ // [group, icon, name, where and when, gives, hotspot id, action 
   ['food', '🍞', 'Assar pães', 'Forno da Cloé · 4h–14h', '+ pães', 'bakery', 0],
   ['food', '🎣', 'Pescar', 'Píer do Orontes · 5h–19h', '+ peixes', 'pier', 0],
   ['food', '🫒', 'Colher azeitonas', 'Olival · 6h–18h', '+ azeite', 'grove', 0],
-  ['coin', '⚖️', 'Vender no mercado', 'Mercado do cais · 7h–18h · pão, peixe ou azeite', '+3 a +7', 'market', null],
+  ['coin', '⚖️', 'Vender no mercado', 'Feira do cais · 7h–18h · pão, peixe ou azeite', '+3 a +7', 'market', null],
   ['coin', '🏺', 'Oficinas nos terrenos', 'Construir (B) · rendem todo amanhecer', 'renda diária', 'build', null],
   ['coin', '🌅', 'Coleta da comunidade', 'Automática ao amanhecer · 1 moeda a cada 2 irmãos', 'automático', null, null],
   ['comm', '🧵', 'Tecer um toldo', 'Tear da Irene · 7h–20h · jogo da memória', '+ ✦', 'loom', 0],
   ['comm', '📜', 'Copiar um versículo', 'Casa do Copista · a qualquer hora', '+ pergaminho', 'scroll', 0],
+  ['comm', '📚', 'Estante de rolos', 'Casa do Copista · 7h–21h · indique o rolo certo', '+ ✦ e moedas', 'scroll', 'shelf'],
   ['comm', '🪔', 'Encher as lamparinas', 'Rua das colunas · 15h–21h', '+ ✦', 'street', 0],
-  ['comm', '🗣️', 'Conversar com quem passa', 'Mercado do cais · 8h–18h', 'curiosos', 'market', 0],
+  ['comm', '🗣️', 'Conversar com quem passa', 'Feira do cais · 8h–18h', 'curiosos', 'market', 0],
   ['comm', '🎶', 'Cantar hinos', 'Casa da igreja · 19h–1h', '+ ✦', 'church', 'hymn'],
-  ['coin', '🧺', 'Embrulho do mascate', 'Mercado do cais · 7h–18h · uma relíquia por moedas', 'relíquia', 'market', null],
+  ['coin', '🧺', 'Embrulho do mascate', 'Feira do cais · 7h–18h · uma relíquia por moedas', 'relíquia', 'market', null],
   ['comm', '🏺', 'Relíquias', 'Chegam com a história, com o mascate e em achados pela cidade', 'memórias', 'relics', null],
   ['comm', '🍷', 'Reunir para o ágape', 'Botão “Reunir a Igreja” · todo entardecer', '+ ✦', 'agape', null],
 ];
@@ -4218,8 +4602,10 @@ const MISSIONS = [
   { k: 'fish', n: 2, t: 'Pesque 2 vezes no Orontes', r: { moeda: 4 }, hot: 'pier' },
   { k: 'olive', n: 1, t: 'Colha azeitonas no olival', r: { moeda: 3 }, hot: 'grove' },
   { k: 'copy', n: 1, t: 'Copie um versículo', r: { moeda: 3 }, hot: 'scroll' },
+  { k: 'shelfDay', n: 1, t: 'Atenda na estante de rolos', r: { moeda: 4 }, hot: 'scroll' },
+  { k: 'offer', n: 1, t: 'Aproveite uma oferta do dia na feira', r: { comm: 4 }, hot: 'market' },
   { k: 'weave', n: 1, t: 'Teça um toldo com as irmãs', r: { moeda: 3 }, hot: 'loom' },
-  { k: 'sold', n: 2, t: 'Venda 2 vezes no mercado do cais', r: { comm: 4 }, hot: 'market' },
+  { k: 'sold', n: 2, t: 'Venda 2 vezes na feira do cais', r: { comm: 4 }, hot: 'market' },
   { k: 'talk', n: 1, t: 'Converse com quem passa no cais', r: { moeda: 4 }, hot: 'market' },
   { k: 'lamps', n: 1, t: 'Encha as lamparinas da rua', r: { moeda: 4 }, hot: 'street' },
   { k: 'help', n: 2, t: 'Acolha 2 pessoas à noite', r: { moeda: 5 }, night: true },
@@ -4233,10 +4619,10 @@ const rewardTxt = r => Object.entries(r).map(([k, v]) => k === 'comm' ? `+${v} �
 function newMissions() { // three a day, at most one that only works at night
   const pool = shuffle(MISSIONS.map((_, i) => i)), list = [];
   for (const i of pool) { if (list.length === 3) break; if (MISSIONS[i].ok && !MISSIONS[i].ok()) continue; if (MISSIONS[i].night && list.some(m => MISSIONS[m.i].night)) continue; list.push({ i, base: G.stats[MISSIONS[i].k] || 0, done: false }); }
-  G.mis = { d: dayN(), list, bonus: false };
+  G.mis = { d: dayN(), v: 2, list, bonus: false };
 }
 function misTick() {
-  if (!G.mis || G.mis.d !== dayN()) newMissions();
+  if (!G.mis || G.mis.d !== dayN() || G.mis.v !== 2) newMissions();
   for (const m of G.mis.list) {
     const M0 = MISSIONS[m.i]; if (m.done || (G.stats[M0.k] || 0) - m.base < M0.n) continue;
     m.done = true; G.stats.misDone++; audio.sfx('win');
@@ -4251,41 +4637,25 @@ function goTo(hot) { // fly to a hotspot and open it, or run the special targets
   closeModal();
   if (hot === 'build') return toggleBuild(true);
   if (hot === 'relics') return openRelics();
-  if (hot === 'agape') { $('#phaseBtn').classList.add('tut-glow'); setTimeout(() => G.tut >= TUT.length && $('#phaseBtn').classList.remove('tut-glow'), 4000); return; }
+  if (hot === 'fair') return goTo('market');
+  if (hot === 'agape') { return phaseAction(); setTimeout(() => G.tut >= TUT.length && $('#phaseBtn').classList.remove('tut-glow'), 4000); return; }
   const h = HOT.find(h => h.id === hot); if (!h) return;
   focusOn(h.pos[0], h.pos[2], 20);
   setTimeout(() => { if (modalOpen) return; const [x, y] = toScreen(new THREE.Vector3(h.pos[0], 0.5, h.pos[2])); openHotspot(h, x, y); }, 900);
 }
-function openActs() {
-  tutActs = true; misTick();
-  const status = (hot, idx) => {
-    const h = HOT.find(h => h.id === hot); if (!h || idx === null) return ['', ''];
-    const a = typeof idx === 'string' ? h.actions().find(a => a.cd === idx) : h.actions()[idx]; if (!a) return ['', ''];
-    const w = cdLeft(a.cd); return a.ok() && w <= 0 ? ['now', 'Disponível agora'] : !a.ok() ? ['', a.why] : ['', `Volta em ${fmtWait(w)}`];
-  };
-  const mis = G.mis.list.map(m => { const M0 = MISSIONS[m.i], n = Math.min(M0.n, (G.stats[M0.k] || 0) - m.base);
-    return `<div class="arow ${m.done ? 'done' : ''}" style="--gc:var(--olive)"><div class="ai">${m.done ? '✅' : '🎯'}</div><div><b>${M0.t}</b><div class="mbar"><i style="width:${n / M0.n * 100}%"></i></div><span class="st">${n} de ${M0.n}${M0.night ? ' · à noite' : ''}</span></div><span class="gv">${rewardTxt(M0.r)}</span>${!m.done && M0.hot ? `<button class="go2" data-go="${M0.hot}">Ir</button>` : '<span></span>'}</div>`; }).join('');
-  const groups = GROUPS.map(([g, name, sub, col]) => `<div class="grp" style="--gc:${col}">${name} <small>${sub}</small></div>` + ACTS.filter(a => a[0] === g).map(([, ic, nm, where, gives, hot, idx]) => {
-    const [cls, st] = status(hot, idx);
-    return `<div class="arow ${cls}" style="--gc:${col}"><div class="ai">${ic}</div><div><b>${nm}</b><small>${where}</small>${st ? `<span class="st">${st}</span>` : ''}</div><span class="gv">${gives}</span>${hot ? `<button class="go2" data-go="${hot}">Ir</button>` : '<span></span>'}</div>`;
-  }).join('')).join('');
-  const el = openModal(`<div class="card acts"><button class="x" aria-label="Fechar">✕</button><p class="eyebrow">Dia ${dayN()} · ${SEASONS[seasonIdx()].name}</p><h2>Atividades</h2>
-    ${(C => C ? `<div class="chap"><small>Capítulo ${G.chap + 1} de ${CHAPTERS.length}</small><b>${C.t}</b><span>${C.goal}</span><em>${C.prog()}</em></div>` : '<div class="chap"><small>História</small><b>História concluída</b><span>Antioquia segue viva: missões, eventos e estações continuam.</span></div>')(CHAPTERS[G.chap])}
-    <div class="grp" style="--gc:var(--gold)">${SEASONS[seasonIdx()].name} <small>os 4 dias da estação</small></div>${calendarHTML()}
-    <div class="grp" style="--gc:var(--olive)">Missões de hoje <small>as 3 juntas dão +5 moedas e +5 ✦ · ${G.misStreak % 3} de 3 dias completos para um embrulho de presente</small></div>${mis}
-    ${groups}
-    <div class="grp" style="--gc:var(--gold)">Selos <small>${G.seals.length} de ${SEALS.length}</small></div>
-    <div class="seals">${SEALS.map(([id, ic, nm, how]) => `<div class="seal ${G.seals.includes(id) ? '' : 'off'}" title="${how}"><i>${ic}</i>${nm}<br><span class="dim">${how}</span></div>`).join('')}</div></div>`, null, true);
-  el.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => goTo(b.dataset.go); });
-}
-$('#actBtn').onclick = openActs;
+const openActs = () => openDiary('hoje');
+$('#actBtn').onclick = () => openDiary(diaryTab === 'cartas' && G.newPage ? 'cartas' : 'hoje');
 const RES_INFO = {
-  moeda: ['Moedas', 'Para ampliar a casa da igreja, construir oficinas e comprar no mercado.', ['Coleta de cada amanhecer: 1 moeda a cada 2 irmãos', 'Vender pão, peixe ou azeite no Mercado do cais', 'Oficinas nos terrenos: banca, tecelagem e olaria rendem todo dia', 'Missões do dia e eventos (a caravana paga o dobro pelo peixe)']],
-  pao: ['Pães', 'Cada irmão come um pão no ágape. Também ajuda quem pede pão à noite.', ['Assar no Forno da Cloé (4h–14h)', 'Forno comunitário construído num terreno', 'Comprar no Mercado do cais']],
+  moeda: ['Moedas', 'Para ampliar a casa da igreja, construir oficinas e comprar no mercado.', ['Coleta de cada amanhecer: 1 moeda a cada 2 irmãos', 'Vender pão, peixe ou azeite na Feira do cais', 'Oficinas nos terrenos: banca, tecelagem e olaria rendem todo dia', 'Missões do dia e eventos (a caravana paga o dobro pelo peixe)']],
+  pao: ['Pães', 'Cada irmão come um pão no ágape. Também ajuda quem pede pão à noite.', ['Assar no Forno da Cloé (4h–14h)', 'Forno comunitário construído num terreno', 'Comprar na Feira do cais']],
   peixe: ['Peixes', 'Deixam a mesa do ágape mais farta (+✦) e valem bem no mercado.', ['Pescar no píer do Orontes (5h–19h)', 'Banca de peixe construída num terreno']],
-  azeite: ['Azeite', 'Acende as lamparinas da cidade todo entardecer.', ['Colher azeitonas no Olival (6h–18h)', 'Lagar de azeite construído num terreno', 'Comprar no Mercado do cais']],
-  perg: ['Pergaminhos', 'Para ensinar quem pede um rolo, construir e ampliar a igreja.', ['Copiar versículos na Casa do Copista', 'Sala dos copistas construída num terreno', 'Comprar no Mercado do cais']],
+  azeite: ['Azeite', 'Acende as lamparinas da cidade todo entardecer.', ['Colher azeitonas no Olival (6h–18h)', 'Lagar de azeite construído num terreno', 'Comprar na Feira do cais']],
+  perg: ['Pergaminhos', 'Para ensinar quem pede um rolo, construir e ampliar a igreja.', ['Copiar versículos na Casa do Copista', 'Sala dos copistas construída num terreno', 'Comprar na Feira do cais']],
 };
+{
+  const el = $('#r-comm'), open = () => { const r = el.getBoundingClientRect(), m = members(), cap = LEVELS[G.church].cap; openPop(r.left, r.bottom + 120, `Comunhão: ${G.comm}`, 'Cresce quando a igreja come, canta, ora e acolhe.', '', [{ header: `<div class="news-list"><div>${m} irmãos, ${cap} lugares na casa${m > cap ? ': está pequena, amplie!' : ''}</div><div>${G.joined < JOINERS.length ? `Faltam ${15 - G.comm % 15} ✦ para chegar mais um irmão` : `Faltam ${100 - G.comm % 100} ✦ para o próximo presente da cidade`}</div></div>` }]); };
+  el.onclick = open; el.addEventListener('keydown', e => { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); open(); } });
+}
 for (const k of Object.keys(RES_INFO)) {
   const el = $('#r-' + k); el.setAttribute('role', 'button'); el.tabIndex = 0;
   const open = () => { const [t, use, how] = RES_INFO[k], r = el.getBoundingClientRect(); openPop(r.left, r.bottom + 120, `${t}: ${G.res[k]}`, use, '', [{ header: `<div class="news-list">${how.map(h => `<div>• ${h}</div>`).join('')}</div>` }, { label: 'Ver todas as atividades', sub: 'Mini-games, horários e missões do dia', enabled: true, run: () => { closePop(); openActs(); } }]); };
@@ -4383,7 +4753,7 @@ function calendarHTML() { // the four days of this season: festival on day 3, to
   const sd = seasonDay(), S = SEASONS[seasonIdx()], E = evToday();
   return `<div class="cal">${[1, 2, 3, 4].map(k => {
     const d = dayN() - sd + k, today = k === sd;
-    const what = [k === 3 ? `🎉 ${S.fest}` : '', today && E ? `📣 ${E.name}` : '', today ? (G.rain ? '☂︎ chuva hoje' : '☀︎ sem chuva') : k > sd ? `☂︎ ${Math.round(S.rain * 100)}% de chuva` : ''].filter(Boolean).join('<br>');
+    const what = [k === 3 ? `🎉 ${S.fest}` : '', today && E ? `${EV_E[G.ev.id]} ${E.name}` : '', today ? (G.rain ? '☂︎ chuva hoje' : '☀︎ sem chuva') : k > sd ? `☂︎ ${Math.round(S.rain * 100)}% de chuva` : ''].filter(Boolean).join('<br>');
     return `<div class="${today ? 'today' : k < sd ? 'past' : ''}"><b>Dia ${d}</b>${what || '·'}</div>`;
   }).join('')}</div>`;
 }
@@ -4557,7 +4927,7 @@ const REL_CONN = [ // related memories unlock a larger discovery
   ['Deuses que Não Eram', [25, 39], 'Do bosque de Apolo, em Dafne, às coroas oferecidas em Listra: os missionários falavam a um mundo cheio de deuses. Em vez de aceitar a honra, apontaram para o Deus vivo, que fez o céu, a terra e o mar.', 'Atos 14:8–18'],
 ].map(([t, ids, x, ref]) => ({ t, ids: ids.map(n => n - 1), x, ref }));
 const REL_STORY = [ // [relic number, hint while it is missing, when the story hands it over]
-  [7, 'Chega nos primeiros dias da igreja.', () => true],
+  [7, 'Celebre o primeiro ágape.', s => s.agape >= 1],
   [5, 'Acenda uma lamparina no píer, à noite.', s => s.lantern >= 1],
   [8, 'Conclua o capítulo 1 da história.', () => G.chap >= 1],
   [10, 'Ouça o profeta Ágabo quando ele visitar a cidade.', () => !!G.visits.agaboHeard],
@@ -4577,7 +4947,7 @@ const REL_STORY = [ // [relic number, hint while it is missing, when the story h
   [19, 'Comece a segunda viagem, no Livro 2.', () => G.chap >= 6],
   [20, 'Reúna 30 relíquias.', () => relCount() >= 30],
 ];
-const REL_FINDS = { 0: [-8.8, 1.8, 'perto da fonte'], 2: [11, 13.5, 'no cais do Orontes'], 21: [4, -17, 'ao pé do monte Sílpio'], 22: [4.5, 4, 'na rua das colunas'], 23: [-13.5, 8, 'no mercado do cais'], 26: [14, -4.5, 'perto da Casa do Copista'], 28: [-6.5, -4, 'perto do tear da Irene'], 29: [-7, 11.5, 'entre as bancas do cais'] };
+const REL_FINDS = { 0: [-8.8, 1.8, 'perto da fonte'], 2: [11, 13.5, 'no cais do Orontes'], 21: [4, -17, 'ao pé do monte Sílpio'], 22: [4.5, 4, 'na rua das colunas'], 23: [-13.5, 8, 'na feira do cais'], 26: [14, -4.5, 'perto da Casa do Copista'], 28: [-6.5, -4, 'perto do tear da Irene'], 29: [-7, 11.5, 'entre as bancas do cais'] };
 const REL_IMG = {"1": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/T%C3%A9tradrachme_%C3%A0_l%22effigie_de_S%C3%A9leucus_Ier_Nicator.jpg/960px-T%C3%A9tradrachme_%C3%A0_l%22effigie_de_S%C3%A9leucus_Ier_Nicator.jpg", "Tetradracma de Seleuco I Nicátor, fundador de Antioquia.", "cgb.fr · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tétradrachme_à_l\"effigie_de_Séleucus_Ier_Nicator.jpg"], "2": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/The_Megalopsychia_Hunt_of_Antioch_mosaic%2C_late_5th_century_AD%2C_found_in_the_village_of_Yakto_near_Daphne%2C_Hatay_Archaeology_Museum%2C_Antakya%2C_Turke_-_50735694481.jpg/960px-thumbnail.jpg", "Mosaico de Antioquia (séc. V), hoje no Museu Arqueológico de Hatay. Os mosaicos conhecidos da cidade são posteriores ao tempo de Atos.", "Carole Raddato · CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:The_Megalopsychia_Hunt_of_Antioch_mosaic,_late_5th_century_AD,_found_in_the_village_of_Yakto_near_Daphne,_Hatay_Archaeology_Museum,_Antakya,_Turke_-_50735694481.jpg"], "3": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Titus_Tunnel%2C_Seleucia_Pieria.jpg/960px-Titus_Tunnel%2C_Seleucia_Pieria.jpg", "Túnel de Tito em Selêucia Piéria, o porto de Antioquia, aberto na rocha no século I.", "Htkava · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Titus_Tunnel,_Seleucia_Pieria.jpg"], "4": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Denarius_of_Claudius_%28YORYM_2001_1433%29_obverse.jpg/960px-Denarius_of_Claudius_%28YORYM_2001_1433%29_obverse.jpg", "Denário de Cláudio, imperador de 41 a 54 d.C.", "York Museums Trust · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Denarius_of_Claudius_(YORYM_2001_1433)_obverse.jpg"], "5": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Terracotta_oil_lamp_MET_DP232.jpg/960px-Terracotta_oil_lamp_MET_DP232.jpg", "Lamparina romana de terracota, como as que iluminavam as casas do século I.", "Metropolitan Museum of Art · CC0", "https://commons.wikimedia.org/wiki/File:Terracotta_oil_lamp_MET_DP232.jpg"], "8": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Antakya_Orontes_in_2008_13.jpg/960px-Antakya_Orontes_in_2008_13.jpg", "O rio Orontes em Antakya, a Antioquia de hoje, na Turquia.", "Dosseman · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Antakya_Orontes_in_2008_13.jpg"], "12": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Antioch_Saint_Pierre_Church_Front.JPG/960px-Antioch_Saint_Pierre_Church_Front.JPG", "Gruta-igreja de São Pedro, em Antakya. A tradição que a liga aos primeiros cristãos é posterior; a fachada é medieval.", "Volkan Hatem · CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Antioch_Saint_Pierre_Church_Front.JPG"], "13": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Columns_in_Roman_gymnasium%2C_Salamis%2C_Northern_Cyprus.jpg/960px-Columns_in_Roman_gymnasium%2C_Salamis%2C_Northern_Cyprus.jpg", "Ruínas de Salamina, em Chipre, primeira parada da viagem.", "Michal Klajban · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Columns_in_Roman_gymnasium,_Salamis,_Northern_Cyprus.jpg"], "14": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Antioch_in_Pisidia_Augustus_Temple_2937.jpg/960px-Antioch_in_Pisidia_Augustus_Temple_2937.jpg", "Ruínas da outra Antioquia, a da Pisídia, perto de Yalvaç, na Turquia.", "Dosseman · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Antioch_in_Pisidia_Augustus_Temple_2937.jpg"], "15": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Jerusalem_Modell_BW_2.JPG/960px-Jerusalem_Modell_BW_2.JPG", "Maquete de Jerusalém no século I, com o Segundo Templo (Museu de Israel).", "Berthold Werner · Public domain", "https://commons.wikimedia.org/wiki/File:Jerusalem_Modell_BW_2.JPG"], "21": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Tyche_Antioch_Vatican_Inv2672.jpg/960px-Tyche_Antioch_Vatican_Inv2672.jpg", "A Tique de Antioquia: cópia romana em mármore do bronze de Eutíquides, com o Orontes aos pés.", "Museus Vaticanos · Public domain", "https://commons.wikimedia.org/wiki/File:Tyche_Antioch_Vatican_Inv2672.jpg"], "23": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Apamea_01.jpg/960px-Apamea_01.jpg", "Colunata de Apameia, cidade vizinha fundada pelo mesmo Seleuco. A de Antioquia não sobreviveu, mas era assim.", "Bernard Gagnon · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Apamea_01.jpg"], "25": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Harbiye_waterfalls_-_panoramio.jpg/960px-Harbiye_waterfalls_-_panoramio.jpg", "Cascatas de Harbiye, a antiga Dafne, a poucos quilômetros de Antioquia.", "Ahmet Kaynarpunar · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Harbiye_waterfalls_-_panoramio.jpg"], "30": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Replica_of_roman_wax_writing_tablet_with_stylus.jpg/960px-Replica_of_roman_wax_writing_tablet_with_stylus.jpg", "Réplica de uma tabuinha de cera romana com estilete.", "Peter van der Sluijs · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Replica_of_roman_wax_writing_tablet_with_stylus.jpg"], "32": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Cleopatra%27s_Gate%2C_Tarsus%2C_Mersin_Province.jpg/960px-Cleopatra%27s_Gate%2C_Tarsus%2C_Mersin_Province.jpg", "Porta de Cleópatra, em Tarso, a cidade de Saulo.", "Nedim Ardoğa · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Cleopatra's_Gate,_Tarsus,_Mersin_Province.jpg"], "34": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Caesarea_Maritima_aqueduct.jpg/960px-Caesarea_Maritima_aqueduct.jpg", "Aqueduto romano de Cesareia Marítima, onde vivia o centurião Cornélio.", "Mark87 · Public domain", "https://commons.wikimedia.org/wiki/File:Caesarea_Maritima_aqueduct.jpg"], "36": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Birth_of_Dionysos_-_House_of_Aion_-_Paphos_Archaeological_Park.jpg/960px-Birth_of_Dionysos_-_House_of_Aion_-_Paphos_Archaeological_Park.jpg", "Mosaico de Pafos, capital romana de Chipre (este é do séc. IV). Ali governava o procônsul Sérgio Paulo.", "George M. Groutas · CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Birth_of_Dionysos_-_House_of_Aion_-_Paphos_Archaeological_Park.jpg"], "38": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Colonnade%2C_Perge_02.jpg/960px-Colonnade%2C_Perge_02.jpg", "Rua das colunas de Perge, na Panfília, onde João Marcos deixou a viagem.", "Bernard Gagnon · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Colonnade,_Perge_02.jpg"]}; // real photographs, hot-linked from Wikimedia Commons with their licences
 const MAP_AT = { ant: [36.16, 36.2, 'Antioquia'], sel: [35.93, 36.1, 'Selêucia'], tar: [34.9, 36.92, 'Tarso'], sal: [33.9, 35.18, 'Salamina'], paf: [32.41, 34.76, 'Pafos'], per: [30.85, 36.96, 'Perge'], ata: [30.7, 36.88, 'Atália'], pis: [31.19, 38.3, 'Antioquia da Pisídia'], ico: [32.49, 37.87, 'Icônio'], lis: [32.34, 37.58, 'Listra'], der: [33.36, 37.35, 'Derbe'], jer: [35.22, 31.78, 'Jerusalém'], ces: [34.89, 32.5, 'Cesareia'] };
 const REL_MAP = { // relic number: [caption, routes]; schematic, drawn for the game
@@ -4611,7 +4981,7 @@ const relState = i => G.rel[i] || 0;
 const relIds = () => Object.keys(G.rel).map(Number);
 const relCount = () => relIds().length;
 const relMems = () => relIds().filter(i => G.rel[i] === 2).length;
-const relHint = i => RELICS[i].s === 'm' ? 'O mascate do cais guarda esta entre os seus embrulhos. Procure por ele no Mercado do cais, de 7h a 18h.' : RELICS[i].s === 'f' ? `Às vezes algo brilha ${REL_FINDS[i][2]}. Fique de olho na faixa de notícias e clique no brilho dourado.` : REL_STORY.find(s => s[0] === i + 1)[1];
+const relHint = i => RELICS[i].s === 'm' ? 'O mascate do cais guarda esta entre os seus embrulhos. Procure por ele na Feira do cais, de 7h a 18h.' : RELICS[i].s === 'f' ? `Às vezes algo brilha ${REL_FINDS[i][2]}. Fique de olho na faixa de notícias e clique no brilho dourado.` : REL_STORY.find(s => s[0] === i + 1)[1];
 
 /* ---- acquisition: story, pedlar, finds ---- */
 let relWait = 0;
@@ -4674,10 +5044,6 @@ function buyRelic() { // drawn without repeats, weighted by rarity; every 4th bu
   addRes('moeda', -p); G.relBuys++; G.relPity++; G.stats.relBuy++;
   grantRelic(mascDraw(pool), 'O mascate desfaz o embrulho');
 }
-function mascAct() {
-  const left = mascPool().length, p = mascPrice();
-  return left ? [{ label: 'Embrulho do mascate', sub: `−${p} moedas · uma relíquia embrulhada em pano · restam ${left}`, ok: () => inHours(7, 18.5) && G.res.moeda >= p, why: inHours(7, 18.5) ? `Custa ${p} moedas` : 'O mascate arma a banca de 7h a 18h', cd: null, run: buyRelic }] : [];
-}
 const findFx = new THREE.Group(); findFx.visible = false; scene.add(findFx);
 {
   const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshBasicMaterial({ color: GOLD })); findFx.add(gem);
@@ -4710,7 +5076,7 @@ let RMATS = null;
 function relMats() {
   if (RMATS) return RMATS;
   const m = (color, roughness = 0.8, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide });
-  return RMATS = { bronze: m(0xa9743a, 0.42, 0.9), old: m(0x86794c, 0.55, 0.8), patina: m(0x6f9a84, 0.65, 0.55), gold: m(0xe0b04a, 0.3, 1), silver: m(0xc4c6c8, 0.4, 0.95), lead: m(0x7d8288, 0.6, 0.7),
+  return RMATS = { bronze: m(0xb9823f, 0.42, 0.65), old: m(0xa0925c, 0.55, 0.45), patina: m(0x6f9a84, 0.65, 0.55), gold: m(0xe9b94e, 0.32, 0.75), silver: m(0xdcdcda, 0.42, 0.55), lead: m(0xa2a7ac, 0.6, 0.3),
     clay: m(0xb9683f, 0.85), terra: m(0xc98a5a, 0.9), stone: m(0xa9a493, 0.95), marble: m(0xe6e0d2, 0.6), wood: m(0x8a5a34, 0.8), woodD: m(0x5a3a22, 0.85), parch: m(0xe9dbb4, 0.9), parchD: m(0xcbb686, 0.9),
     linen: m(0xd8cba8, 1), leather: m(0x6e4628, 0.75), leatherD: m(0x4a2e1a, 0.8), seal: m(0x9a2a22, 0.45), wheat: m(0xd9b45a, 0.9), gem: m(0x9a1a2a, 0.15, 0.1), carn: m(0xc9552a, 0.2, 0.1), soot: m(0x2a2019, 1), thread: m(0xb5523a, 0.9), white: m(0xe8e2d0, 0.9),
     flame: new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.4, 0.5) }) };
@@ -4722,7 +5088,7 @@ function relTex(base, w, h, draw, o = {}) { // a worn surface with a drawing tha
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = INK; draw(x, w, h);
   if (o.cut) { x.globalCompositeOperation = 'destination-in'; x.beginPath(); o.cut.forEach(([px, py], i) => x[i ? 'lineTo' : 'moveTo'](px * w, py * h)); x.closePath(); x.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: o.bump ?? 2, roughness: o.rough ?? 0.85, metalness: o.metal ?? 0, side: THREE.DoubleSide, alphaTest: o.cut ? 0.5 : 0 });
+  return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: o.bump ?? 2, roughness: o.rough ?? 0.85, metalness: (o.metal ?? 0) * 0.4, side: THREE.DoubleSide, alphaTest: o.cut ? 0.5 : 0 });
 }
 const D = { // small engraving helpers, drawn on a 256 px face unless a centre is given
   arc(x, str, r, a0, a1, c = 128) { [...str].forEach((ch, i, a) => { const t = a0 + (a1 - a0) * (a.length > 1 ? i / (a.length - 1) : 0.5); x.save(); x.translate(c + Math.sin(t) * r, c - Math.cos(t) * r); x.rotate(t); x.fillText(ch, 0, 0); x.restore(); }); },
@@ -4741,7 +5107,7 @@ const D = { // small engraving helpers, drawn on a 256 px face unless a centre i
 };
 const RELIC_BUILD = [
   (A, M, G, X) => { // 01 Seleucid coin
-    const f = d => X('#8f8b7c', 256, 256, d, { metal: 0.8, rough: 0.5, bump: 4 });
+    const f = d => X('#c9c5b4', 256, 256, d, { metal: 0.8, rough: 0.5, bump: 4 });
     A(G.cyl(0.5, 0.5, 0.07, 40), M.silver, 0, 0, 0, PI / 2);
     A(G.disc(0.48), f(x => { D.rim(x); D.anchor(x); }), 0, 0, 0.037);
     A(G.disc(0.48), f(x => { D.rim(x); x.font = 'bold 30px Georgia,serif'; D.arc(x, 'ΒΑΣΙΛΕΩΣ', 84, -1.15, 1.15); D.arc(x, 'ΣΕΛΕΥΚΟΥ', 84, PI - 1.1, PI + 1.1); x.lineWidth = 7; D.bolt(x, 128, 128, 34); }), 0, 0, -0.037, 0, PI);
@@ -4764,7 +5130,7 @@ const RELIC_BUILD = [
     A(G.disc(0.1), X('#c98a5a', 96, 96, x => { x.font = 'bold 34px Georgia,serif'; x.fillText('ΣΕΛ', 48, 50); x.lineWidth = 4; x.strokeRect(8, 20, 80, 56); }, { bump: 4 }), 0, 0.95, 0.338, -0.1);
   },
   (A, M, G, X) => { // 04 denarius of Claudius
-    const f = d => X('#b3b4b2', 256, 256, d, { metal: 0.9, rough: 0.4, bump: 4 });
+    const f = d => X('#d3d3cf', 256, 256, d, { metal: 0.9, rough: 0.4, bump: 4 });
     A(G.cyl(0.5, 0.5, 0.06, 40), M.silver, 0, 0, 0, PI / 2);
     A(G.disc(0.48), f(x => { D.head(x); x.font = 'bold 22px Georgia,serif'; D.arc(x, 'TI CLAVD CAESAR AVG', 100, -2.3, 2.3); }), 0, 0, 0.032);
     A(G.disc(0.48), f(x => { D.rim(x); x.lineWidth = 8; x.beginPath(); x.arc(128, 128, 78, 0, 7); x.stroke(); x.font = 'bold 44px Georgia,serif'; x.fillText('SPQR', 128, 132); }), 0, 0, -0.032, 0, PI);
@@ -4852,7 +5218,7 @@ const RELIC_BUILD = [
     A(G.cone(0.12, 0.26, 4), M.gold, 0, -0.44, -0.02, 0, 0, PI, 1, 1, 0.3);
   },
   (A, M, G, X) => { // 18 bread token
-    const f = d => X('#8b8f92', 256, 256, d, { metal: 0.6, rough: 0.6, bump: 4 });
+    const f = d => X('#b3b7ba', 256, 256, d, { metal: 0.6, rough: 0.6, bump: 4 });
     A(G.cyl(0.44, 0.44, 0.06, 32), M.lead, 0, 0, 0, PI / 2);
     A(G.disc(0.42), f(x => { x.lineWidth = 7; D.wheat(x, 128, 136, 120); x.font = 'bold 26px Georgia,serif'; D.arc(x, 'ANNONA', 94, -0.8, 0.8); }), 0, 0, 0.032);
     A(G.disc(0.42), f(x => { x.font = 'bold 84px Georgia,serif'; x.fillText('VI', 128, 136); D.rim(x, 108); }), 0, 0, -0.032, 0, PI);
@@ -4891,7 +5257,7 @@ const RELIC_BUILD = [
   (A, M, G, X) => { // 24 merchant's weight
     const S = G.sub(0, 0, 0, 0.7, 0, 0);
     S(G.sph(0.5, 24, 16), M.old, 0, 0, 0, 0, 0, 0, 1, 0.72, 1); S(G.cyl(0.36, 0.36, 0.74, 24), M.old);
-    S(G.disc(0.34), X('#86794c', 128, 128, x => { x.font = 'bold 70px Georgia,serif'; x.fillText('Γ', 64, 62); for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(40 + i * 24, 106, 5, 0, 7); x.fill(); } }, { metal: 0.8, rough: 0.5, bump: 4 }), 0, 0.372, 0, -PI / 2);
+    S(G.disc(0.34), X('#b0a169', 128, 128, x => { x.font = 'bold 70px Georgia,serif'; x.fillText('Γ', 64, 62); for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(40 + i * 24, 106, 5, 0, 7); x.fill(); } }, { metal: 0.8, rough: 0.5, bump: 4 }), 0, 0.372, 0, -PI / 2);
     S(G.tor(0.5, 0.012), M.bronze, 0, 0, 0, PI / 2);
   },
   (A, M) => { // 25 crown of Daphne
@@ -4936,7 +5302,7 @@ const RELIC_BUILD = [
   },
   (A, M, G, X) => { // 32 cargo seal of Tarsus
     A(G.cyl(0.42, 0.46, 0.14, 18), M.lead, 0, 0, 0, PI / 2);
-    A(G.disc(0.4), X('#7d8288', 256, 256, x => { x.font = 'bold 46px Georgia,serif'; x.fillText('ΤΑΡΣΟΣ', 128, 108); x.lineWidth = 7; x.beginPath(); x.moveTo(70, 168); x.quadraticCurveTo(128, 206, 186, 168); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(128, 168); x.lineTo(128, 132); x.lineTo(156, 160); x.stroke(); }, { metal: 0.6, rough: 0.6, bump: 4 }), 0, 0, 0.072);
+    A(G.disc(0.4), X('#aab0b5', 256, 256, x => { x.font = 'bold 46px Georgia,serif'; x.fillText('ΤΑΡΣΟΣ', 128, 108); x.lineWidth = 7; x.beginPath(); x.moveTo(70, 168); x.quadraticCurveTo(128, 206, 186, 168); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(128, 168); x.lineTo(128, 132); x.lineTo(156, 160); x.stroke(); }, { metal: 0.6, rough: 0.6, bump: 4 }), 0, 0, 0.072);
     A(G.tube([[-0.95, 0.32, 0], [-0.4, 0.06, -0.06], [0.4, -0.06, -0.06], [0.95, -0.36, 0.05]], 0.03), M.linen); A(G.sph(0.06), M.linen, -0.72, 0.2, -0.03);
   },
   (A, M) => { // 33 cord of the fast: five knots
@@ -4946,7 +5312,7 @@ const RELIC_BUILD = [
   },
   (A, M, G, X) => { // 34 centurion's emblem
     A(G.box(1.1, 0.72, 0.06), M.old);
-    A(G.plane(1.02, 0.64), X('#8a7a4a', 408, 256, x => { x.fillStyle = x.strokeStyle = '#2e2812'; x.font = 'bold 46px Georgia,serif'; x.fillText('CAESAREA', 204, 62); x.font = 'bold 28px Georgia,serif'; x.fillText('COH · ITALICA', 204, 206); x.lineWidth = 6; x.beginPath(); x.arc(204, 130, 34, 0, 7); x.stroke(); D.eagle(x, 204, 132, 24); }, { metal: 0.8, rough: 0.5, bump: 4 }), 0, 0, 0.032);
+    A(G.plane(1.02, 0.64), X('#b8a566', 408, 256, x => { x.fillStyle = x.strokeStyle = '#2e2812'; x.font = 'bold 46px Georgia,serif'; x.fillText('CAESAREA', 204, 62); x.font = 'bold 28px Georgia,serif'; x.fillText('COH · ITALICA', 204, 206); x.lineWidth = 6; x.beginPath(); x.arc(204, 130, 34, 0, 7); x.stroke(); D.eagle(x, 204, 132, 24); }, { metal: 0.8, rough: 0.5, bump: 4 }), 0, 0, 0.032);
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) A(G.sph(0.035), M.bronze, sx * 0.48, sy * 0.29, 0.035);
     A(G.cyl(0.03, 0.036, 1.4, 8), M.woodD, 0, -0.52, 0.06, 0, 0, PI / 2 + 0.06);
   },
@@ -5009,7 +5375,7 @@ function relModel(i) { // built once, then centred and scaled to fit the viewer
 function rvInit() {
   if (RV.r) return;
   const r = RV.r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.4;
   RV.scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(r); RV.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   RV.cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); RV.cam.position.set(0, 0.5, 5); RV.cam.lookAt(0, 0, 0);
@@ -5103,7 +5469,7 @@ let rqSel = 0, rqTab = 'col', rqPz = false;
 function openRelics(sel) {
   audio.sfx('page');
   if (sel != null) { rqSel = sel; rqTab = 'col'; } else if (G.relNew.length) rqSel = G.relNew[0]; else if (!G.rel[rqSel] && relCount()) rqSel = relIds()[0];
-  renderRelics(openModal('<div class="card reliq" role="dialog" aria-label="Relíquias de Antioquia"></div>', rvStop, true));
+  const rqEl = openModal('<div class="card reliq" role="dialog" aria-label="Relíquias de Antioquia"></div>', rvStop, true); diaryNav('reliquias'); renderRelics(rqEl);
 }
 function renderRelics(el) {
   const R = RELICS[rqSel], st = relState(rqSel), top = el.querySelector('.rq-list')?.scrollTop || 0;
@@ -5119,7 +5485,7 @@ function renderRelics(el) {
   const PZ = REL_PZ[rqSel + 1], pzOpen = PZ && !G.relPz.includes(rqSel);
   const info = !st ? `${head}<h3>Ainda não encontrada</h3><div class="rq-lock">${relHint(rqSel)}</div>`
     : rqPz && PZ ? `${head}<div class="pz"><h3>${R.n}</h3><p class="pz-q">${PZ[1]}</p><div class="pz-body"></div><p class="pz-msg"></p><button class="ghost back">Voltar à leitura</button></div>`
-    : `${head}<h3>${R.n}</h3><p class="rq-era">${R.e}</p><div class="rq-sec">Vestígio · o objeto</div><p>${R.o}</p><div class="rq-sec">Memória · a história</div>${st === 2 ? `<p>${R.m}</p><div class="rq-acts"><button class="ghost say">🔊 Ouvir</button><button class="ghost share">↗ Compartilhar</button></div><div class="rq-tags">${tags}</div><div class="rq-figs">${relFig(rqSel + 1)}</div>`
+    : `${head}<h3>${R.n}</h3><p class="rq-era">${R.e}</p><div class="rq-sec">Vestígio · o objeto</div><p>${R.o}</p><div class="rq-sec">Memória · a história</div>${st === 2 ? `<p>${R.m}</p><div class="rq-acts"><button class="ghost say">Ouvir</button><button class="ghost share">Compartilhar</button></div><div class="rq-tags">${tags}</div><div class="rq-figs">${relFig(rqSel + 1)}</div>`
       : `<div class="rq-lock">A história deste objeto ainda não foi contada. A cada ágape, um irmão conta a memória de uma relíquia.${G.relTell === rqSel ? '<br><b>Esta será a história do próximo ágape.</b>' : '<br><button class="pill tell">Contar esta no próximo ágape</button>'}${pzOpen ? '<br>Ou descubra agora, por conta própria:<br><button class="pill exam">Examinar de perto</button>' : ''}</div>`}${st === 2 && pzOpen ? '<div class="rq-exam"><button class="ghost exam">Examinar de perto · +3 ✦</button></div>' : ''}${mine}`;
   el.innerHTML = `<button class="x" aria-label="Fechar">✕</button>
     <div class="rq-side"><p class="eyebrow">Ecos de Antioquia</p><h2>Relíquias</h2><div class="rq-prog"><b>${relCount()}</b> de ${RELICS.length} vestígios · <b>${relMems()}</b> memórias · <b>${G.relConn.length}</b> de ${REL_CONN.length} conexões</div>
@@ -5211,7 +5577,6 @@ function pzStart(el, i, [kind, , data]) {
     }; });
   }
 }
-$('#relBtn').onclick = () => openRelics();
 
 /* ---- the museum: collected relics on show beside the house of the church ---- */
 // The city scene has no reflection map, so metal would render black; only the museum's own material copies get one.
@@ -5299,6 +5664,273 @@ function museumSync() {
   }
 }
 
+/* ========================= the notebook: one place for goals, places, people, letters and relics ========================= */
+const DTABS = [['hoje', 'Hoje', '#d59a3a', 6], ['lugares', 'Lugares', '#3f7f8c', 42], ['pessoas', 'Pessoas', '#8b9c48', 28], ['cartas', 'Cartas', '#8a669c', 20], ['reliquias', 'Relíquias', '#c0683f', 19], ['selos', 'Selos', '#a34456', 33]];
+function diaryNav(cur) { // the side tabs live next to the open page, so every section feels like the same notebook
+  const n = document.createElement('nav'); n.className = 'dnav'; n.setAttribute('aria-label', 'Seções do Diário');
+  n.innerHTML = DTABS.map(([id, nm, c, k]) => `<button data-t="${id}" class="${id === cur ? 'on' : ''}" style="--tc:${c}">${ic(k)}${nm}${(id === 'reliquias' && G.relNew.length) || (id === 'cartas' && G.newPage) ? '<i class="dot"></i>' : ''}</button>`).join('');
+  n.querySelectorAll('button').forEach(b => { b.onclick = () => openDiary(b.dataset.t); });
+  $('#modal').firstElementChild.classList.add('nb'); $('#modal').append(n);
+}
+let diaryTab = 'hoje', placeSel = 0;
+function openDiary(tab = diaryTab) {
+  diaryTab = tab; tutActs = true; audio.sfx('page');
+  if (tab === 'cartas') return openBook();
+  if (tab === 'reliquias') return openRelics();
+  if (tab === 'pessoas') return openAlbum();
+  const el = openModal('<div class="diary" role="dialog" aria-label="Diário"></div>', null, true);
+  diaryNav(tab); renderDiary(el);
+}
+const actStatus = (hot, idx) => {
+  const h = HOT.find(h => h.id === hot); if (!h || idx === null) return ['', ''];
+  const a = typeof idx === 'string' ? h.actions().find(a => a.cd === idx) : h.actions()[idx]; if (!a) return ['', ''];
+  const w = cdLeft(a.cd); return a.ok() && w <= 0 ? ['now', ''] : ['', a.ok() ? `volta em ${fmtWait(w)}` : a.why];
+};
+function renderDiary(el) {
+  const go = () => { el.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => goTo(b.dataset.go); }); el.querySelector('.x').onclick = closeModal; };
+  if (diaryTab === 'hoje') {
+    misTick(); const C = CHAPTERS[G.chap], E = evToday(), N = nextStep();
+    const now = [], later = [];
+    for (const [, ic, nm, where, gives, hot, idx] of ACTS) { if (!hot || idx === null) continue; const [ok, st] = actStatus(hot, idx); (ok ? now : later).push([ic, nm, gives, hot, st, where]); }
+    el.innerHTML = `<div class="pg"><h2>Dia ${dayN()}, ${SEASONS[seasonIdx()].name.toLowerCase()}</h2>
+      <div class="sticky" style="margin-top:18px">${ic(N.i, 'big')}<b>${N.t}</b>${N.s}</div>
+      <h4>História</h4>${C ? `<div class="chap"><small>Capítulo ${G.chap + 1} de ${CHAPTERS.length}</small><b>${C.t}</b><span>${C.goal}</span><em>${C.prog()}</em></div>` : '<div class="chap"><b>História concluída</b><span>A cidade continua: lugares, relíquias e estações.</span></div>'}
+      <h4>Esta estação</h4>${calendarHTML()}${E ? `<p class="hint">Hoje: ${E.name}, das ${E.h[0]}h às ${Math.floor(E.h[1])}h.</p>` : ''}</div>
+      <div class="pg"><button class="x" aria-label="Fechar">✕</button><h4 style="margin-top:4px">Três tarefas do dia</h4><div class="mis">${G.mis.list.map(m => { const M0 = MISSIONS[m.i], n = Math.min(M0.n, (G.stats[M0.k] || 0) - m.base), tag = m.done || !M0.hot ? 'div' : 'button';
+        return `<${tag} class="${m.done ? 'ok' : ''}" ${tag === 'button' ? `data-go="${M0.hot}"` : ''}>${ic(HOT_N[M0.hot] ?? 40, 'big')}${M0.t}<small>${rewardTxt(M0.r)}</small><i class="pr">${m.done ? 'feito' : `${n} de ${M0.n}`}</i></${tag}>`; }).join('')}</div>
+      <p class="hint">As três juntas: +5 moedas e +5 ✦. Três dias completos rendem uma relíquia (${G.misStreak % 3} de 3).</p>
+      <h4>Dá para fazer agora</h4><div class="todo">${now.map(([ic, nm, gives, hot]) => `<button data-go="${hot}">${ic}<span><b>${nm}</b><small>${gives}</small></span></button>`).join('') || '<p>A cidade descansa. Avance o dia.</p>'}</div>
+      <details><summary>Mais tarde (${later.length})</summary>${later.map(([ic, nm, , , st]) => `<div>${ic} <b>${nm}</b> · ${st}</div>`).join('')}</details></div>`;
+    return go();
+  }
+  if (diaryTab === 'lugares') {
+    const P = PLACES[placeSel], got = placeDone(P.id);
+    el.innerHTML = `<div class="pg"><h2>Lugares</h2><div class="plist">${PLACES.map((p, i) => `<button class="plc ${i === placeSel ? 'sel' : ''}" data-i="${i}" style="--pc:${p.c}">${vig(i)}<b>${p.n}</b><span class="pips4">${p.g.map((_, k) => `<i class="${k < placeDone(p.id) ? 'ok' : ''}"></i>`).join('')}</span></button>`).join('')}</div><p class="hint" style="text-align:center;margin-top:10px">Quatro metas em cada lugar. Cumpra todas e ganhe uma relíquia.</p></div>
+      <button class="x" aria-label="Fechar">✕</button><div class="pg tint" style="--pc:${P.c}"><span class="rib">${P.n}</span>
+      <div class="desc"><div>${P.d} <span style="opacity:.8">${P.h}</span></div><div class="sticky">${P.note}</div></div>
+      <div class="goals">${P.g.map(([t, n, f], k) => k < got ? `<div class="goal done"><span class="medal">${ic(HOT_N[P.id])}</span><small>${t}</small></div>` : k === got ? `<div class="goal now">${t}<small>+${4 + 2 * k} moedas, +${2 + k} ✦</small><i class="pr">${Math.min(n, f(G.stats))} de ${n}</i></div>` : '<div class="goal lock"><span class="q">?</span></div>').join('')}</div>
+      ${HOT.find(h => h.id === P.id)?.g.visible ? `<button class="pill" data-go="${P.id}" style="display:block;margin:20px auto 0">Ir até lá</button>` : '<p class="hint" style="margin-top:24px">Abre quando a casa da igreja chegar ao nível 2 e houver uma relíquia guardada.</p>'}</div>`;
+    el.querySelectorAll('.plc').forEach(b => { b.onclick = () => { const top = el.firstElementChild.scrollTop, all = el.scrollTop; placeSel = +b.dataset.i; audio.sfx('click'); renderDiary(el); el.firstElementChild.scrollTop = top; el.scrollTop = innerWidth < 761 ? el.children[2].offsetTop - 10 : all; }; });
+    return go();
+  }
+  const seal = ([id, ic, nm, how]) => `<div class="seal ${G.seals.includes(id) ? '' : 'off'}">${ic}${nm}<br><span class="dim">${how}</span></div>`;
+  el.innerHTML = `<div class="pg"><h2>Selos</h2><p class="hint">${G.seals.length} de ${SEALS.length} conquistados</p><div class="seals">${SEALS.map(seal).join('')}</div></div>
+    <div class="pg"><button class="x" aria-label="Fechar">✕</button><h4 style="margin-top:4px">Medalhões dos lugares <small>${PLACES.filter(p => placeDone(p.id) >= 4).length} de ${PLACES.length}</small></h4><div class="seals">${PLACES.map(p => `<div class="seal" style="--pc:${p.c}${placeDone(p.id) >= 4 ? '' : ';opacity:.38;filter:grayscale(.8)'}"><span class="medal">${ic(HOT_N[p.id])}</span>${p.n}</div>`).join('')}</div></div>`;
+  go();
+}
+
+/* ---- the single next step shown on screen ---- */
+function nextStep() {
+  const h = hour(), goer = n => ({ go: () => { closeModal(); focusOn(n.g.position.x, n.g.position.z, 16); setTimeout(() => { if (!modalOpen) openNPC(n, innerWidth / 2, innerHeight / 2); }, 800); } });
+  const at = (t, s, hot) => ({ t, s, i: HOT_N[hot] ?? 6, go: () => goTo(hot) });
+  if (ff) return { t: 'O tempo passa…', s: 'A cidade segue o seu ritmo.', i: 35, go: () => {} };
+  const need = npcs.find(n => n.need && !n.away && !n.seat && (!NEEDS[n.need].cost || G.res[NEEDS[n.need].cost[0]] >= 1));
+  if (need) return { t: `Acolha ${need.name}`, s: NEEDS[need.need].label + '.', i: { ora: 40, pao: 1, consolo: 41, ensino: 4 }[need.need], ...goer(need) };
+  const vis = npcs.find(n => n.visitor && !n.curious && !G.visits[n.visitor.id + 'Heard']);
+  if (vis) return { t: `Ouça ${vis.name}`, s: 'Uma visita chegou pelo porto.', i: 23, ...goer(vis) };
+  if (G.letters > G.lettersRead) return at('Leia a carta da viagem', 'Ela espera por você no píer.', 'pier');
+  const E = evNow(); if (E && E.actions().some(a => a.ok())) return { ...at(E.name, 'Está acontecendo agora na cidade.', 'event'), i: EV_N[G.ev.id] };
+  const mouths = Math.min(npcs.filter(n => !n.visitor && !n.away).length, LEVELS[G.church].cap);
+  if (G.res.pao < mouths && actStatus('bakery', 0)[0]) return at('Asse pães para o ágape', `Há ${G.res.pao} de ${mouths} pães para a mesa.`, 'bakery');
+  if (G.res.azeite < 3 && actStatus('grove', 0)[0]) return at('Colha azeitonas', 'O azeite das lamparinas está acabando.', 'grove');
+  if (h >= 17 && h < 18.9) return { t: 'Reúna a igreja', s: 'O sol está baixando. Hora do ágape.', i: 17, go: phaseAction };
+  if (G.church < 4 && !G.churchBuild && G.comm >= LEVELS[G.church + 1].req && canPay(LEVELS[G.church + 1].cost)) return at('Amplie a casa da igreja', LEVELS[G.church + 1].name + ': já dá para começar a obra.', 'church');
+  const m = G.mis?.list.find(m => !m.done && MISSIONS[m.i].hot && HOT.some(h => h.id === MISSIONS[m.i].hot && h.live)); if (m) return at(MISSIONS[m.i].t, `Tarefa do dia · ${rewardTxt(MISSIONS[m.i].r)}`, MISSIONS[m.i].hot);
+  const p = PLACES.find(p => placeDone(p.id) < 4 && HOT.find(h => h.id === p.id)?.live); if (p) return at(p.g[placeDone(p.id)][0], `Meta de ${p.n}`, p.id);
+  return inHours(5, 18.9) ? { t: 'Reúna a igreja', s: 'Tudo pronto por hoje. Avance até o ágape.', i: 17, go: phaseAction } : { t: 'Descanse até amanhã', s: 'Inicie um novo dia quando quiser.', i: 7, go: phaseAction };
+}
+let nextTxt = '';
+function nextTick() {
+  if (menuOn || cine) return;
+  const N = nextStep(), k = N.t + N.s; if (k === nextTxt) return; nextTxt = k;
+  const q = $('#next .ic'); q.style.setProperty('--x', N.i % 8); q.style.setProperty('--y', N.i >> 3); $('#next b').textContent = N.t; $('#next span').textContent = N.s;
+}
+$('#next').onclick = () => nextStep().go();
+
+/* ---- places: four goals each ---- */
+const PLACES = [
+  { id: 'bakery', n: 'Forno da Cloé', i: '🍞', c: '#c07a35', d: 'O forno do bairro acende antes do sol. Daqui sai o pão do ágape.', h: 'Aberto das 4h às 14h.', note: 'Tirar o pão quando estiver dourado!', g: [['Asse pães 2 vezes', 2, s => s.bake], ['Junte 15 pães', 15, () => G.res.pao], ['Asse pães 8 vezes', 8, s => s.bake], ['Asse pães 18 vezes', 18, s => s.bake]] },
+  { id: 'pier', n: 'Píer do Orontes', i: '🎣', c: '#2f7389', d: 'Barcos sobem e descem o rio. É por aqui que chegam as cartas da viagem.', h: 'Pesca das 5h às 19h. À noite, lamparinas pelos que partem.', note: 'Teódoto diz que o peixe gosta de silêncio.', g: [['Pesque 2 vezes', 2, s => s.fish], ['Acenda 3 lamparinas no píer', 3, s => s.lantern], ['Pesque 10 vezes', 10, s => s.fish], ['Sustente 3 igrejas irmãs', 3, s => s.sister]] },
+  { id: 'market', n: 'Feira do cais', i: '⚖️', c: '#c14f43', d: 'Bancas, ofertas do dia e gente de todo o império para conversar.', h: 'Das 7h às 18h30. As ofertas mudam todo amanhecer.', note: 'O mascate sempre traz um embrulho novo.', g: [['Venda 3 vezes', 3, s => s.sold], ['Aproveite 3 ofertas do dia', 3, s => s.offer], ['Enfeite a cidade com 3 peças', 3, () => G.deco.length], ['Converse com 6 pessoas', 6, s => s.talk]] },
+  { id: 'scroll', n: 'Casa do Copista', i: '📜', c: '#7d5f9b', d: 'Aqui se copiam as Escrituras e se empresta o rolo certo a quem procura.', h: 'Aberta a qualquer hora.', note: 'Cada versículo copiado abre um rolo novo na estante.', g: [['Copie 2 versículos', 2, s => s.copy], ['Indique 3 rolos certos', 3, s => s.shelf], ['Copie 8 versículos', 8, s => s.copy], ['Indique 15 rolos certos', 15, s => s.shelf]] },
+  { id: 'grove', v: [30, 8, -3], n: 'Olival', i: '🫒', c: '#6f8437', d: 'As oliveiras mais velhas do bairro. O azeite delas ilumina a cidade.', h: 'Das 6h às 18h30. No outono rende mais.', note: 'As douradas valem três.', g: [['Colha 2 vezes', 2, s => s.olive], ['Junte 15 azeites', 15, () => G.res.azeite], ['Colha 6 vezes', 6, s => s.olive], ['Colha 14 vezes', 14, s => s.olive]] },
+  { id: 'loom', n: 'Tear da Irene', i: '🧵', c: '#b35a7c', d: 'As irmãs tecem toldos e contam as novidades do bairro.', h: 'Das 7h às 20h.', note: 'Prestar atenção na ordem das cores.', g: [['Teça 1 toldo', 1, s => s.weave], ['Teça 4 toldos', 4, s => s.weave], ['Construa uma tecelagem', 1, () => countBuilt('tecelagem')], ['Teça 10 toldos', 10, s => s.weave]] },
+  { id: 'street', n: 'Rua das colunas', i: '🪔', c: '#cf8a26', d: 'O orgulho de Antioquia: uma avenida coberta e iluminada à noite.', h: 'Lamparinas das 15h às 21h.', note: 'Às vezes algo brilha entre as colunas…', g: [['Encha as lamparinas 1 vez', 1, s => s.lamps], ['Ache 3 brilhos pela cidade', 3, s => s.finds], ['Ajude em 2 eventos', 2, s => s.evHelp], ['Encha as lamparinas 7 vezes', 7, s => s.lamps]] },
+  { id: 'church', n: 'Casa da igreja', i: '🍷', c: '#a04a3a', d: 'O pátio onde todos comem à mesma mesa, judeus e gregos.', h: 'Ágape todo entardecer. Hinos à noite, vigília de madrugada.', note: 'Quem não cabe espera no portão. Ampliar!', g: [['Celebre 2 ágapes', 2, s => s.agape], ['Cante hinos 3 vezes', 3, s => s.hymn], ['Acolha 1 pessoa até o batismo', 1, s => s.convert], ['Amplie até a Casa da igreja', 3, () => G.church]] },
+  { id: 'museum', n: 'Museu da igreja', i: '🏺', c: '#94702f', d: 'Objetos que contam a história da cidade e dos primeiros cristãos.', h: 'Sempre aberto, em frente à casa da igreja.', note: 'Examinar de perto revela a memória.', g: [['Guarde 5 relíquias', 5, () => relCount()], ['Examine 3 de perto', 3, s => s.relPz], ['Ouça 12 memórias', 12, () => relMems()], ['Descubra 4 conexões', 4, () => G.relConn.length]] },
+];
+const placeDone = id => G.places[id] || 0;
+function placeTick(silent = false) {
+  for (const P of PLACES) {
+    const k = placeDone(P.id), g = P.g[k]; if (!g || g[2](G.stats) < g[1]) continue;
+    G.places[P.id] = k + 1; if (silent) { placeTick(true); return; }
+    addRes('moeda', 4 + 2 * k); addComm(2 + k); audio.sfx('win'); if (k === 3) G.relGift++;
+    toast(`<b>${P.i} ${P.n}:</b> ${g[0].toLowerCase()} ✓ <span class="dim">+${4 + 2 * k} moedas · +${2 + k} ✦${k === 3 ? ' · lugar completo: uma relíquia!' : ''}</span>`, 5500);
+    return;
+  }
+}
+const EV_N = { incendio: 31, caravana: 32, legiao: 39, casamento: 44 }, EV_E = { incendio: '🪣', caravana: '🧭', legiao: '🪖', casamento: '🎉' };
+const HOT_N = { bakery: 36, pier: 24, grove: 13, scroll: 4, market: 37, street: 15, event: 27, church: 18, museum: 19, loom: 25, agape: 17, relics: 19, build: 10 };
+const PLACE_ART = ['bakery', 'pier', 'market', 'scroll', 'grove', 'loom', 'street', 'church', 'museum']; // order of the vignettes in art/places.webp
+const vig = i => { const k = PLACE_ART.indexOf(PLACES[i].id); return `<i class="vig" style="--x:${k % 3};--y:${Math.floor(k / 3)}"></i>`; };
+
+/* ---- the fair: trades, offers of the day and decorations ---- */
+const TRADES = [['peixe', -3, 7, '🐟'], ['pao', -3, 3, '🍞'], ['azeite', -2, 4, '🫒'], ['perg', 2, -8, '📜'], ['azeite', 3, -8, '🏺'], ['pao', 4, -5, '🥖']];
+const OFFERS = [ // [title, line, price, gives, picture]
+  ['Cesto de pães dormidos', 'Ainda bons para a sopa', 4, { pao: 5 }, '🥖'], ['Rede cheia', 'O pescador quer ir para casa cedo', 7, { peixe: 5 }, '🐟'], ['Azeite de Dafne', 'Primeira prensagem', 7, { azeite: 5 }, '🫒'],
+  ['Folhas de Pérgamo', 'Sobra de um copista rico', 8, { perg: 4 }, '📜'], ['Merenda do barqueiro', 'Pão e peixe na mesma trouxa', 6, { pao: 3, peixe: 3 }, '🧺'], ['Fim de feira', 'Um pouco de cada coisa', 10, { pao: 3, peixe: 2, azeite: 2, perg: 1 }, '🛍️'],
+  ['Azeite e pavios', 'Para as noites compridas', 5, { azeite: 4 }, '🪔'], ['Farinha de Apameia', 'Rende uma fornada inteira', 6, { pao: 7 }, '🌾'], ['Baú do viajante', 'Fechado; ninguém sabe o que tem', 18, { gift: 1 }, '📦'],
+];
+const petals = (g, y, r, cols, n = 9) => { for (let i = 0; i < n; i++) { const a = i * 2.4, q = r * Math.sqrt(i / n); add(SPH, mat(cols[i % cols.length]), Math.cos(a) * q, y + (i % 3) * 0.07, Math.sin(a) * q, g, false).scale.setScalar(0.085); } };
+const DECO = {
+  vaso: ['Vaso de gerânios', 'Um pouco de cor na calçada', 8, g => { add(AMPHORA, M.clay, 0, 0, 0, g).scale.set(1.5, 0.75, 1.5); add(ICO, M.leaf, 0, 0.78, 0, g).scale.setScalar(0.34); petals(g, 0.98, 0.3, [0xd8442f, 0xe8707a]); }],
+  banco: ['Banco de pedra', 'Para quem quer conversar', 10, g => { box(1.5, 0.13, 0.5, M.stone, 0, 0.46, 0, g); for (const x of [-0.55, 0.55]) box(0.2, 0.42, 0.42, M.stoneDark, x, 0.21, 0, g); }],
+  cesto: ['Cestos de figos', 'Cheiro de verão', 9, g => { for (const [x, z, c] of [[-0.32, 0, 0x6a3f63], [0.32, 0.12, 0xd9a440], [0, -0.42, 0x8fa652]]) { cyl(0.3, 0.22, 0.34, M.wood, x, 0.17, z, g, 12); petals(g, 0.36, 0.24, [c], 8); g.children.slice(-8).forEach(m => { m.position.x += x; m.position.z += z; }); } }],
+  tapete: ['Tapete de Tarso', 'Listras da Cilícia', 12, g => { for (let i = 0; i < 7; i++) box(0.3, 0.04, 1.3, i % 2 ? M.cloth[1] : M.cloth[i % 4], -0.9 + i * 0.3, 0.05, 0, g, false); }],
+  figueira: ['Figueira nova', 'Sombra para daqui a uns anos', 14, g => { cyl(0.42, 0.32, 0.42, M.clay, 0, 0.21, 0, g, 14); cyl(0.05, 0.07, 1, M.trunk, 0, 0.85, 0, g, 6); for (const [x, y, z, k] of [[0, 1.55, 0, 0.5], [0.32, 1.3, 0.1, 0.34], [-0.3, 1.32, -0.1, 0.36]]) add(ICO, M.leaf, x, y, z, g).scale.setScalar(k); }],
+  tocha: ['Lampadário de bronze', 'Acende sozinho ao anoitecer', 15, g => { cyl(0.05, 0.07, 1.7, M.woodDark, 0, 0.85, 0, g, 8); cyl(0.32, 0.36, 0.1, M.stone, 0, 0.05, 0, g, 12); for (let i = 0; i < 3; i++) { const a = i * 2.1; add(SPH, M.lamp, Math.cos(a) * 0.24, 1.76, Math.sin(a) * 0.24, g, false).scale.set(0.11, 0.09, 0.11); } }],
+  pombas: ['Bebedouro das pombas', 'Elas aparecem logo', 16, g => { cyl(0.13, 0.2, 0.6, M.stone, 0, 0.3, 0, g, 10); cyl(0.5, 0.28, 0.16, M.stone, 0, 0.68, 0, g, 16); for (const [x, z, r] of [[0.36, 0.1, 0], [-0.28, 0.25, 2]]) { const b = add(SPH, M.cream, x, 0.86, z, g, false); b.scale.set(0.16, 0.12, 0.11); add(SPH, M.cream, x + Math.cos(r) * 0.13, 0.98, z, g, false).scale.setScalar(0.07); } }],
+  sol: ['Relógio de sol', 'Marca a hora do ágape', 20, g => { cyl(0.22, 0.28, 0.8, M.stone, 0, 0.4, 0, g, 10); cyl(0.5, 0.5, 0.1, M.cream, 0, 0.85, 0, g, 24); box(0.05, 0.34, 0.42, M.woodDark, 0, 1.03, 0, g).rotation.x = 0.6; for (let i = 0; i < 8; i++) box(0.04, 0.02, 0.1, M.stoneDark, Math.sin(i * 0.785) * 0.4, 0.91, Math.cos(i * 0.785) * 0.4, g, false).rotation.y = i * 0.785; }],
+  estandarte: ['Estandarte bordado', 'Peixes e pães, obra da Irene', 18, g => { cyl(0.04, 0.05, 2.500, M.wood, 0, 1.25, 0, g, 6); box(1, 0.05, 0.05, M.wood, 0, 2.35, 0, g); box(0.85, 1.25, 0.03, M.cloth[2], 0, 1.7, 0.03, g); const f = new THREE.Mesh(FISH_GEO, M.cream); f.position.set(0, 1.75, 0.06); f.rotation.y = PI / 2; f.scale.setScalar(2); g.add(f); }],
+  jogo: ['Mesa de jogo', 'Os velhos do bairro agradecem', 22, g => { cyl(0.55, 0.55, 0.08, M.wood, 0, 0.55, 0, g, 18); cyl(0.08, 0.14, 0.5, M.woodDark, 0, 0.27, 0, g, 8); for (let i = 0; i < 6; i++) cyl(0.06, 0.06, 0.05, i % 2 ? M.cream : M.stoneDark, -0.25 + (i % 3) * 0.25, 0.62, i < 3 ? -0.15 : 0.15, g, 10, false); for (const x of [-0.95, 0.95]) cyl(0.22, 0.18, 0.36, M.stone, x, 0.18, 0, g, 10); }],
+  cabra: ['Cabrita', 'Come tudo, menos o tapete', 26, g => { const w = mat(0xf0e6d2), d = mat(0x6a4a30); add(SPH, w, 0, 0.55, 0, g).scale.set(0.42, 0.27, 0.25); add(SPH, w, 0.44, 0.82, 0, g).scale.set(0.18, 0.14, 0.12); for (const x of [-0.24, 0.24]) for (const z of [-0.12, 0.12]) cyl(0.04, 0.035, 0.4, d, x, 0.2, z, g, 6); for (const z of [-0.07, 0.07]) { cyl(0.012, 0.028, 0.2, d, 0.38, 1, z, g, 5).rotation.z = 0.5; box(0.06, 0.03, 0.12, d, 0.36, 0.86, z * 2.2, g); } cyl(0.01, 0.04, 0.14, d, 0.56, 0.68, 0, g, 5); }],
+  poco: ['Poço do bairro', 'Água fresca para todos', 34, g => { cyl(0.62, 0.68, 0.6, M.stone, 0, 0.3, 0, g, 14); cyl(0.46, 0.46, 0.04, M.stoneDark, 0, 0.61, 0, g, 14, false); for (const x of [-0.6, 0.6]) box(0.1, 1.5, 0.1, M.wood, x, 1.1, 0, g); const r = add(HIP, M.wood, 0, 2.05, 0, g); r.scale.set(1.15, 0.5, 0.85); cyl(0.05, 0.05, 1.2, M.woodDark, 0, 1.6, 0, g, 6).rotation.z = PI / 2; cyl(0.13, 0.1, 0.2, M.woodDark, 0, 1.1, 0, g, 8); }],
+};
+const decoArt = id => dec(Object.keys(DECO).indexOf(id)); // art/deco.webp follows the order of DECO
+const dayPick = (list, n, salt) => { const r = list.slice(); let s = dayN() * 7919 + salt; const out = []; while (out.length < n && r.length) { s = (s * 1103515245 + 12345) % 2147483648; out.push(r.splice(s % r.length, 1)[0]); } return out; };
+function openFair() {
+  if (!G.offers || G.offers.d !== dayN()) G.offers = { d: dayN(), sold: [] };
+  audio.sfx('page'); const el = openModal('<div class="diary fair nb" role="dialog" aria-label="Feira do cais"></div>', null, true); renderFair(el);
+}
+function renderFair(el) {
+  const open = inHours(7, 18.5), top = [...el.children].map(c => c.scrollTop);
+  const today = dayPick(OFFERS, 2, 11), decos = dayPick(Object.keys(DECO), 4, 77), left = mascPool().length;
+  const card = (k, t, s, pr, pic, ok, col, sold) => `<button class="ofr" data-k="${k}" style="--oc:${col}" ${ok && !sold ? '' : 'disabled'}><b>${t}</b><small>${s}</small><span class="pic">${pic}</span><span class="pr">${pr}</span>${sold ? '<span class="sold">vendido!</span>' : ''}</button>`;
+  const bag = Object.entries(G.bag).filter(([, n]) => n > 0);
+  el.innerHTML = `<div class="pg" style="--pc:#2f6f78"><span class="rib">Feira do cais</span><span class="wallet">${ic(5)}${G.res.moeda} moedas</span>${open ? '' : '<p class="hint">As bancas abrem das 7h às 18h30.</p>'}
+      <h4>Vender e comprar</h4><div class="offers">${TRADES.map(([k, n, c, ic], i) => card('t' + i, `${n < 0 ? 'Vender' : 'Comprar'} ${qty(Math.abs(n), k)}`, `você tem ${G.res[k]}`, `${c > 0 ? '+' : '−'}${Math.abs(c)}`, ic, open && (n < 0 ? G.res[k] >= -n : G.res.moeda >= -c), n < 0 ? '#6f8437' : '#2f7389')).join('')}</div>
+      ${left ? `<h4>O mascate</h4><div class="offers" style="grid-template-columns:1fr">${card('m', 'Embrulho do mascate', `Uma relíquia embrulhada em pano. Restam ${left}.`, `−${mascPrice()}`, '🧺', open && G.res.moeda >= mascPrice(), '#8a6aa5')}</div>` : ''}</div>
+    <button class="x" aria-label="Fechar">✕</button><div class="pg tint" style="--pc:#d9a13f"><span class="rib">Só hoje</span><div class="offers">${today.map((o, i) => card('o' + i, o[0], o[1], `−${o[2]}`, o[4], open && G.res.moeda >= o[2], '#cf8a26', G.offers.sold.includes('o' + i))).join('')}</div>
+      <h4>Para enfeitar a cidade</h4><div class="offers">${decos.map(id => card('d:' + id, DECO[id][0], DECO[id][1], `−${DECO[id][2]}`, decoArt(id), open && G.res.moeda >= DECO[id][2], '#c14f43', G.offers.sold.includes('d:' + id))).join('')}</div>
+      ${bag.length ? `<h4>Guardados</h4><div class="todo">${bag.map(([id, n]) => `<button data-bag="${id}">${decoArt(id)}<span><b>${DECO[id][0]}${n > 1 ? ` ×${n}` : ''}</b><small>Colocar na cidade</small></span></button>`).join('')}</div>` : ''}</div>`;
+  [...el.children].forEach((c, i) => { c.scrollTop = top[i] || 0; });
+  el.querySelector('.x').onclick = closeModal;
+  el.querySelectorAll('[data-bag]').forEach(b => { b.onclick = () => startPlacing(b.dataset.bag); });
+  el.querySelectorAll('.ofr').forEach(b => { b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === 'm') return buyRelic();
+    if (k[0] === 't') { const [r, n, c] = TRADES[+k.slice(1)]; addRes(r, n); addRes('moeda', c); if (n < 0) G.stats.sold++; }
+    else if (k[0] === 'o') { const o = today[+k.slice(1)]; addRes('moeda', -o[2]); G.offers.sold.push(k); G.stats.offer++; for (const [r, n] of Object.entries(o[3])) if (r === 'gift') { if (left) G.relGift++; else addRes('perg', 6); toast(left ? 'Dentro do baú havia um embrulho. Feche a feira para abrir.' : 'O baú estava cheio de pergaminhos.'); } else addRes(r, n); }
+    else { const id = k.slice(2); addRes('moeda', -DECO[id][2]); G.offers.sold.push(k); G.stats.offer++; G.bag[id] = (G.bag[id] || 0) + 1; return startPlacing(id); }
+    renderFair(el);
+  }; });
+}
+let placing = null; const decoObjs = [];
+function spawnDeco(d) { const g = group(d[1], d[2], scene, d[3] || 0); DECO[d[0]][3](g); g.userData.pick = { type: 'deco', ref: { name: DECO[d[0]][0], role: 'Clique para guardar', d } }; decoObjs.push(g); occupy(d[1], d[2], 1, 1); }
+function startPlacing(id) {
+  closeModal(); if (buildMode) toggleBuild(false); stopPlacing();
+  const g = new THREE.Group(); DECO[id][3](g); scene.add(g); placing = { id, g, ry: 0 }; const t = controls.target, s = freeSpot(t.x, t.z, 0.6); g.position.set(s[0], 0, s[1]); focusOn(s[0], s[1], 20);
+  document.body.classList.add('placing'); $('#placeBar').hidden = false; $('#placeBar span').textContent = `${DECO[id][0]}: toque num gramado livre`;
+}
+function stopPlacing() { if (!placing) return; scene.remove(placing.g); placing = null; document.body.classList.remove('placing'); $('#placeBar').hidden = true; }
+function groundAt(x, y) { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); raycaster.setFromCamera(ndc, camera); return raycaster.ray.intersectPlane(GROUND, _v3) ? [_v3.x, _v3.z] : null; }
+function placeAt(x, y) {
+  const p = groundAt(x, y); if (!p) return; const { id, ry } = placing;
+  if (!isFree(p[0], p[1], 0.5)) { audio.sfx('wrong'); return toast('Aqui não cabe. Procure um gramado livre.', 2500); }
+  const d = [id, +p[0].toFixed(2), +p[1].toFixed(2), ry]; stopPlacing(); G.bag[id]--; G.deco.push(d); spawnDeco(d); audio.sfx('knock'); toast(`<b>${DECO[id][0]}</b> enfeita a cidade. <span class="dim">+2 ✦</span>`); addComm(G.deco.length > 40 ? 0 : 2);
+}
+function storeDeco(d) {
+  const i = G.deco.indexOf(d), o = decoObjs.findIndex(g => g.userData.pick.ref.d === d); if (i < 0) return;
+  G.deco.splice(i, 1); scene.remove(decoObjs[o]); decoObjs.splice(o, 1); G.bag[d[0]] = (G.bag[d[0]] || 0) + 1; G.comm = Math.max(0, G.comm - 2);
+  const r = rects.findIndex(r => Math.abs(r[0] - d[1] + 0.5) < 1e-6 && Math.abs(r[1] - d[2] + 0.5) < 1e-6); if (r >= 0) rects.splice(r, 1);
+  audio.sfx('pop'); toast(`${DECO[d[0]][0]} voltou para os seus guardados, na Feira.`);
+}
+$('#placeOk').onclick = stopPlacing; $('#placeRot').onclick = () => { if (placing) { placing.ry += PI / 4; placing.g.rotation.y = placing.ry; } };
+
+/* ---- the reading shelf: listen to someone and pick the right scroll. Only the Scriptures they already had: no New Testament yet ---- */
+const SCAT = [['Lei', '#b5523a'], ['Histórias', '#c08a2c'], ['Salmos', '#3f6f9c'], ['Sabedoria', '#6f8437'], ['Profetas', '#8a5f9e']];
+const SCROLLS = [ // [label, category, reference, what it holds, free rendering of a line]
+  ['O pastor', 2, 'Salmo 23', 'Um canto sobre vales escuros, águas tranquilas e uma mesa preparada.', 'O Senhor é o meu pastor; nada me faltará.'],
+  ['Rute', 1, 'Rute', 'Uma viúva estrangeira segue a sogra, colhe espigas no campo alheio e encontra uma família.', 'O teu povo será o meu povo, e o teu Deus, o meu Deus.'],
+  ['Davi e o gigante', 1, '1 Samuel 17', 'Um pastor menino, cinco pedras lisas e um guerreiro enorme.', 'A batalha é do Senhor.'],
+  ['Jonas', 4, 'Jonas', 'Um profeta foge de barco, passa três dias num peixe e aprende que Deus tem pena até dos inimigos.', 'E eu não teria compaixão desta grande cidade?'],
+  ['A formiga', 3, 'Provérbios 6', 'Conselhos curtos sobre trabalho, preguiça e juntar comida no verão.', 'Observe a formiga e aprenda com ela.'],
+  ['José e os irmãos', 0, 'Gênesis 37–50', 'Um rapaz vendido pelos irmãos vira governador do Egito, guarda trigo para a fome e perdoa.', 'Vocês planejaram o mal, mas Deus o tornou em bem.'],
+  ['Asas de águia', 4, 'Isaías 40', 'Palavras de consolo para um povo cansado e longe de casa.', 'Os que esperam no Senhor renovam as suas forças.'],
+  ['Olho para os montes', 2, 'Salmo 121', 'O canto dos viajantes: quem guarda você não cochila.', 'O Senhor guardará a sua saída e a sua chegada.'],
+  ['A travessia do mar', 0, 'Êxodo 14', 'Escravos saem do Egito à noite, com um exército atrás e o mar na frente.', 'O Senhor lutará por vocês; fiquem firmes.'],
+  ['A resposta branda', 3, 'Provérbios 15', 'Ditados sobre língua, raiva, vizinhos e mesas simples.', 'A resposta branda desvia o furor.'],
+  ['Farinha e azeite', 1, '1 Reis 17', 'Elias pede pão a uma viúva que só tem um punhado de farinha. O pote não se esvazia.', 'A farinha da vasilha não se acabou.'],
+  ['Coração puro', 2, 'Salmo 51', 'O pedido de perdão de um rei que errou muito.', 'Cria em mim, ó Deus, um coração puro.'],
+  ['Tempo para tudo', 3, 'Eclesiastes 3', 'Tempo de plantar e de colher, de chorar e de dançar.', 'Tudo tem o seu tempo debaixo do céu.'],
+  ['Tudo o que respira', 2, 'Salmo 150', 'Trombetas, harpas, tamborins e danças: o último dos salmos.', 'Tudo o que respira louve ao Senhor!'],
+  ['No princípio', 0, 'Gênesis 1', 'A luz, os mares, as estrelas, os bichos e, por fim, as pessoas.', 'E Deus viu que era bom.'],
+  ['A viagem de Abraão', 0, 'Gênesis 12', 'Um velho deixa a sua terra sem saber para onde vai, com uma promessa para todas as famílias.', 'Sai da tua terra e vai para a terra que eu te mostrarei.'],
+  ['As sobras da colheita', 0, 'Levítico 19', 'Leis sobre salários em dia, balanças justas, estrangeiros e espigas deixadas para o pobre.', 'Ame o seu próximo como a si mesmo.'],
+  ['Na cova dos leões', 4, 'Daniel 6', 'Um funcionário do império ora de janela aberta e passa a noite com leões.', 'Deus enviou o seu anjo e fechou a boca dos leões.'],
+  ['O homem das perguntas', 3, 'Jó', 'Um homem bom perde tudo, discute com os amigos e pergunta a Deus o porquê.', 'Eu sei que o meu Redentor vive.'],
+  ['Mais forte que a morte', 2, 'Cântico dos Cânticos 8', 'Versos de dois apaixonados entre vinhas e jardins.', 'As muitas águas não podem apagar o amor.'],
+  ['O servo ferido', 4, 'Isaías 53', 'Um justo sofre calado no lugar dos outros. Os irmãos leem aqui a história de Jesus.', 'Pelas suas feridas fomos curados.'],
+  ['Sonhos e visões', 4, 'Joel 2', 'Uma promessa para velhos, moços, servos e servas.', 'Derramarei o meu Espírito sobre todas as pessoas.'],
+];
+const ASKS = [ // [request, perfect scrolls, close scrolls, thanks, not this one]
+  ['Meu filho não dorme. Queria uma história com bicho grande, e que no fim desse tudo certo.', [3], [17, 14, 2], 'Um peixe que engole um profeta! Ele vai pedir de novo amanhã, tenho certeza.', 'Ele tem cinco anos. Com isso ele dorme, mas de tédio.'],
+  ['Vim de longe, casei aqui e enviuvei. Às vezes acho que esta terra nunca vai ser minha.', [1], [0, 15, 16], 'Uma estrangeira, viúva como eu. E ela ficou. Leia de novo a parte da sogra.', 'É bonito, mas não fala de mim.'],
+  ['Meus irmãos ficaram com a herança e agora vieram pedir ajuda. Tenho vontade de fechar a porta.', [5], [9, 11], 'Ele chorou quando viu os irmãos… Está bem. Vou abrir a porta. Só uma fresta.', 'Você não ouviu? É sobre os meus irmãos.'],
+  ['Embarco amanhã para Chipre. Nunca vi o mar. Tem alguma coisa curta, para decorar?', [7], [0, 15], '“A sua saída e a sua chegada.” Vou repetir isso a cada onda.', 'Comprido demais para decorar até amanhã cedo.'],
+  ['O capataz é o dobro do meu tamanho e grita comigo na frente de todos.', [2], [17, 8, 9], 'Cinco pedras! Não vou jogar pedra em ninguém, mas amanhã levanto a cabeça.', 'Isso não me deixa mais corajoso.'],
+  ['Falei uma coisa horrível para minha mulher. Ela não olha mais para mim.', [11, 9], [19], 'Vou começar pelo perdão. Depois penso na resposta branda.', 'Se eu ler isso para ela, piora.'],
+  ['Trabalho desde menino e meu sobrinho só dorme. Tem algum rolo que eu possa ler bem alto perto dele?', [4], [9, 12], 'A formiga! Perfeito. Vou ler na porta do quarto, ao amanhecer.', 'Com esse ele vira para o lado e continua dormindo.'],
+  ['Sou escravo. Queria ouvir de um Deus que presta atenção em gente como eu.', [8], [21, 16], 'Ele ouviu o clamor deles. Então ouve de noite, no alojamento, também.', 'Isso parece escrito para os senhores.'],
+  ['Estou cansado. Não triste, cansado. Como quem carrega água há anos.', [6], [0, 12], '“Renovam as suas forças.” Só de ouvir, já respirei mais fundo.', 'Hoje não tenho força nem para entender esse.'],
+  ['Minha irmã casa no sábado. Quero ler alguma coisa na festa que faça a avó corar um pouco.', [19], [1, 13], 'Nem as muitas águas! A avó vai fingir que não ouviu.', 'Num casamento? Os convidados vão embora.'],
+  ['Só tenho pão para hoje. E bateu gente na minha porta pedindo comida.', [10], [16, 0], 'O pote não se esvaziou. Vou repartir o meu e ver o que acontece.', 'Bonito. Mas a pessoa ainda está na porta.'],
+  ['Meu pai morreu depois de uma vida correta. Não me diga que foi castigo. Tem alguém aí que pergunte por quê?', [18], [20, 12], 'Ele discute com Deus, e Deus não o manda calar. Obrigada por não explicar nada.', 'Não quero uma lição. Não hoje.'],
+  ['Toco flauta no bairro. Dizem que música não combina com oração.', [13], [0, 12], 'Tamborim, harpa, flauta! Vou mostrar esse rolo a quem reclamou.', 'Nem uma flauta sequer nesse aí?'],
+  ['Meu neto pergunta quem fez as estrelas. Eu respondi: pergunte ao copista.', [14], [13], 'Primeiro a luz, depois as estrelas. Ele vai querer saber dos bichos também.', 'Procurei as estrelas e não achei nenhuma.'],
+  ['Vou mudar de cidade na minha idade. Os vizinhos dizem que é loucura.', [15], [7, 12], 'Setenta e cinco anos! Então ainda sou moço para isso.', 'Meus vizinhos iam gostar desse. Eu, não.'],
+  ['Tenho uma banca de grãos. Dizem que o Deus de vocês se mete até em balança. É verdade?', [16], [4, 9], 'Balança justa, salário no dia. Ele entende mesmo de feira.', 'Nenhuma palavra sobre peso e medida.'],
+  ['Trabalho no palácio do legado. Pedem coisas que a minha consciência não deixa fazer.', [17], [5, 2], 'Um funcionário do rei, como eu. E abriu a janela. Que coragem.', 'Isso ajuda um pastor. Eu vivo entre escribas e espiões.'],
+  ['Vocês dizem que um crucificado salva. Os profetas falaram de alguma coisa assim?', [20], [21, 6], '“Pelas suas feridas.” Preciso sentar. Leia devagar, desde o começo.', 'Não vejo onde isso responde à minha pergunta.'],
+  ['Sou velha e sirvo numa cozinha. Deus fala com gente como eu, ou só com profeta?', [21], [1, 10], 'Servos e servas também! Vou contar isso na cozinha inteira.', 'Aí só tem rei e profeta, meu filho.'],
+  ['A colheita foi boa, o bebê nasceu, a dívida acabou. Quero agradecer e não sei como.', [13], [0, 14], 'Tudo o que respira! Até o bebê, então. Ele grita bastante.', 'Estou feliz demais para esse.'],
+  ['Perdi a paciência com o vizinho do galo. O galo canta às três da manhã. Todo dia.', [9], [12, 4], 'Resposta branda. Certo. Para o vizinho. Para o galo eu não prometo.', 'Isso não vai calar o galo, nem a mim.'],
+  ['Tudo muda depressa demais. Num mês festa, no outro enterro.', [12], [0, 18], 'Tempo de chorar, tempo de dançar. Então não estou ficando louca.', 'Ainda não é isso que eu sinto.'],
+];
+const ASKERS = [["Pai de cinco filhos", 0], ["Viúva de Apameia", 1], ["Irmão mais novo", 0], ["Mercador de primeira viagem", 0], ["Carregador do porto", 0], ["Marido arrependido", 0], ["Tio impaciente", 0], ["Escravo do lagar", 0], ["Aguadeiro", 0], ["Irmã da noiva", 1], ["Mãe do beco dos oleiros", 1], ["Filha de luto", 1], ["Flautista", 0], ["Avô curioso", 0], ["Tecelão de malas prontas", 0], ["Vendedor de grãos", 0], ["Escriba do legado", 0], ["Leitor da sinagoga", 0], ["Cozinheira antiga", 1], ["Mãe de recém-nascido", 1], ["Vizinha do galo", 1], ["Senhora de Dafne", 1]]; const ASK_FACE = [8, 10, 7, 18, 15, 1, 13, 21, 6, 9, 23, 16, 14, 12, -13, 2, 4, 19, 17, 5, -23, -10]; // [who is asking, woman]
+const shelfOwn = () => Math.min(SCROLLS.length, 10 + G.copied.length);
+function openShelf() {
+  const own = shelfOwn(), face = i => ({ name: ASKERS[i][0], face2: ASK_FACE[i] });
+  const qs = shuffle(ASKS.map((_, i) => i).filter(i => ASKS[i][1].some(k => k < own)));
+  const fresh = qs.filter(i => !G.asked.includes(i)), pickQ = [...fresh, ...qs.filter(i => !fresh.includes(i))].slice(0, 3);
+  let r = 0, sel = -1, score = 0, best = 0, done = false;
+  audio.sfx('page');
+  const el = openModal('<div class="diary shelfg nb" role="dialog" aria-label="Estante de rolos"></div>', null, false);
+  const draw = (say = null, pts = 0) => {
+    const Q = ASKS[pickQ[r]], n = face(pickQ[r]), S = SCROLLS[sel];
+    el.innerHTML = `<div class="pg"><h2>Estante de rolos</h2><p class="cap2">Toque num rolo para ver o que há nele. ${own < SCROLLS.length ? `Copie versículos para abrir mais ${SCROLLS.length - own}.` : ''}</p>
+        <div class="niches">${SCROLLS.map(([t, c], i) => i < own ? `<button class="niche ${i === sel ? 'sel' : ''}" data-i="${i}" style="--sc:${SCAT[c][1]}" aria-label="${t}">${ic(4)}<span>${t}</span></button>` : '<div class="niche no"></div>').join('')}${'<div class="niche no"></div>'.repeat(2)}</div>
+        <div class="leg">${SCAT.map(([nm, c]) => `<span style="--sc:${c}"><i></i>${nm}</span>`).join('')}</div></div>
+      <div class="pg"><button class="x" aria-label="Fechar">✕</button><p class="hint" style="margin-bottom:12px">Pessoa ${r + 1} de 3 <span class="stars">${'★'.repeat(best)}</span></p>
+        <div class="ask"><div>${portrait(n)}<b>${n.name}</b></div><div class="bub">${say || Q[0]}</div></div>
+        <div class="scr" style="--pc:${S ? SCAT[S[1]][1] : '#94702f'}">${S ? `<span class="rib">${S[0]}</span>${S[2] === S[0] ? '' : `<span class="ref">${S[2]}</span>`}<p>${done ? `<i>“${S[4]}”</i>` : S[3]}</p>` : '<p style="padding-top:22px;opacity:.7">Escute com calma. Depois procure na estante o rolo que combina com essa pessoa.</p>'}</div>
+        <div class="foot">${done ? `<span>${['Não era esse.', 'Quase! +1 ✦', 'Era exatamente esse! +3 ✦'][pts]}</span><button class="pill nx">${r < 2 ? 'Próxima pessoa' : 'Terminar'}</button>` : `<span></span><button class="pill rd" ${S ? '' : 'disabled'}>Ler este rolo juntos</button>`}</div></div>`;
+    el.querySelector('.x').onclick = closeModal;
+    if (!done) el.querySelectorAll('button.niche').forEach(b => { b.onclick = () => { sel = +b.dataset.i; audio.sfx('click'); const t = el.scrollTop; draw(); el.scrollTop = innerWidth < 761 ? 0 : t; }; });
+    const rd = el.querySelector('.rd'), nx = el.querySelector('.nx');
+    if (rd) rd.onclick = () => {
+      const p = Q[1].includes(sel) ? 2 : Q[2].includes(sel) ? 1 : 0; done = true; score += [0, 1, 3][p]; if (p === 2) { best++; G.stats.shelf++; if (!G.asked.includes(pickQ[r])) G.asked.push(pickQ[r]); }
+      audio.sfx(['wrong', 'pop', 'chime'][p]); draw(p === 2 ? Q[3] : p === 1 ? 'Gostei de ouvir. Não era bem o que eu procurava, mas vou levar comigo.' : Q[4], p);
+    };
+    if (nx) nx.onclick = () => {
+      if (++r < 3) { sel = -1; done = false; return draw(); }
+      setCd('shelf', 4); G.stats.shelfDay++; if (best) addRes('moeda', best * 2); if (score) addComm(score); audio.sfx(best ? 'win' : 'pop'); closeModal();
+      toast(`<b>${best} de 3 rolos certos.</b> <span class="dim">+${score} ✦${best ? ` · +${best * 2} moedas de gratidão` : ''}</span>`);
+    };
+  };
+  draw();
+}
+
 /* ========================= boot ========================= */
 function start(data) {
   G = makeState(data?.save || load());
@@ -5310,6 +5942,7 @@ function start(data) {
   G.loom.forEach(c => addLoomRow(c, false));
   for (const [i, k, w] of G.built) placeBuild(i, k, true, w);
   for (let i = 0; i < Math.min(G.lanterns, 40); i++) spawnLantern(i);
+  G.deco.forEach(spawnDeco); if (!G.places) { G.places = {}; placeTick(true); } // goals already met in older saves are marked without a shower of rewards
   checkUnlocks(true); applySeason(); applyQuality(); setChurchLevel();
   $('#lampMul').value = G.lampMul;
   syncSoundUI();
@@ -5324,7 +5957,7 @@ addEventListener('pagehide', save);
 const hot = window.claude?.hot;
 try { hot?.snapshot?.(() => (resetting ? {} : { save: serial() })); } catch (e) {}
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
-if (new URLSearchParams(location.search).has('debug')) window.__antioquia = { get G() { return G; }, MUSEUM, grantRelic, openRelics, tellRelics, enterMuseum, galLoop, REL_PZ, rvLoop, rollFind, RELICS, RV, relThumb, NEWS, crier, nextNews, tut: i => { G.tut = i; showTut(); }, event: id => { G.ev = { id, d: dayN(), done: [] }; }, setHour: h => { G.time = dayN() * 24 + h; }, npcs, toggleBuild, audio, plots, build: (i, k) => { pay(BUILDS[k].cost); placeBuild(i, k); }, look: (x, z, d = 24) => { const off = camera.position.clone().sub(controls.target).setLength(d); controls.target.set(x, 0, z); camera.position.copy(controls.target).add(off); }, play: (id, i = 0) => HOT.find(h => h.id === id).actions()[i].run(), sim: (sec, fps = 30) => { for (let i = 0; i < sec * fps; i++) { simT += 1 / fps; step(1 / fps, simT); } } };
+if (new URLSearchParams(location.search).has('debug')) window.__antioquia = { get G() { return G; }, MUSEUM, grantRelic, openRelics, tellRelics, enterMuseum, galLoop, openDiary, openFair, openShelf, nextStep, startPlacing, placeAt, placeTick, DECO, SCROLLS, ASKS, PLACES, REL_PZ, rvLoop, rollFind, RELICS, RV, relThumb, NEWS, crier, nextNews, tut: i => { G.tut = i; showTut(); }, event: id => { G.ev = { id, d: dayN(), done: [] }; }, setHour: h => { G.time = dayN() * 24 + h; }, npcs, toggleBuild, audio, plots, build: (i, k) => { pay(BUILDS[k].cost); placeBuild(i, k); }, look: (x, z, d = 24) => { const off = camera.position.clone().sub(controls.target).setLength(d); controls.target.set(x, 0, z); camera.position.copy(controls.target).add(off); }, play: (id, i = 0) => HOT.find(h => h.id === id).actions()[i].run(), sim: (sec, fps = 30) => { for (let i = 0; i < sec * fps; i++) { simT += 1 / fps; step(1 / fps, simT); } } };
 let simT = 0;
 </script>
 
